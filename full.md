@@ -767,9 +767,9 @@ provided that $P(B)>0$.
 
 Conditional probability satisfies the probability axioms
 
-$1. P(A|B)\ge 0$.
-2. P(B|B) = 1.
-3. If A1, A2, A3, $\cdots$ are countable and mutually exclusive events,
+1. $P(A|B)\ge 0$.
+2. $P(B|B)=1$.
+3. If $A_1,A_2,A_3,\cdots$ are countable and mutually exclusive events,
 then
 
 $$
@@ -1255,29 +1255,35 @@ $$
 
 ### A Motivation Example
 
-Red: 2 White: 4 Red: 1 White: 2 Red: 5 White: 4 B1 B2 B3 Experiment: Select a bowl first, and then draw a chip from the selected bowl. Assumption: All chips are “equally likely” and moreover,
+Red: 2                    Red: 1                     Red: 5
+White: 4                  White: 2                   White: 4
+
+$B_1$                     $B_2$                       $B_3$
+
+Experiment: Select a bowl first, and then draw a chip from the selected bowl.
+
+Assumption: All chips are “equally likely” and moreover,
 
 $$
-P(B_1)=1/3, P(B_2)=1/6, P(B_3)=1/2.
+P(B_1)=\frac{1}{3},\quad P(B_2)=\frac{1}{6},\quad P(B_3)=\frac{1}{2}.
 $$
 
-P(Bi ): the probability to select the ith bowl.
+$P(B_i)$: the probability to select the ith bowl.
 
 
-Question 1 Let R={draw a red chip}. What is P(R)?
+Question 1
 
-$$
-P(R)=P(S\cap R), where S=\{all chips\}=P((B_1\cup B_2\cup B_3)\cap R)=P((B_1\cap R)\cup (B_2\cap R)\cup (B_3\cap R))
-$$
-
-$=P(B_1\cap R)+P(B_2\cap R)+P(B_3\cap R)$
+Let $R=\{\text{draw a red chip}\}$. What is $P(R)$?
 
 $$
-=P(B_1)P(R|B_1)+P(B_2)P(R|B_2)+P(B_3)P(R|B_3)
-$$
-
-$$
-=\frac{1}{3}\cdot\frac{2}{6}+\frac{1}{6}\cdot\frac{1}{3}+\frac{1}{2}\cdot\frac{5}{9}=\frac{4}{9}
+\begin{aligned}
+P(R)&=P(S\cap R),\quad \text{where }S=\{\text{all chips}\}\\
+&=P((B_1\cup B_2\cup B_3)\cap R)\\
+&=P((B_1\cap R)\cup (B_2\cap R)\cup (B_3\cap R))\\
+&=P(B_1\cap R)+P(B_2\cap R)+P(B_3\cap R)\\
+&=P(B_1)P(R|B_1)+P(B_2)P(R|B_2)+P(B_3)P(R|B_3)\\
+&=\frac{1}{3}\cdot\frac{2}{6}+\frac{1}{6}\cdot\frac{1}{3}+\frac{1}{2}\cdot\frac{5}{9}=\frac{4}{9}.
+\end{aligned}
 $$
 
 
@@ -1302,24 +1308,25 @@ $$
 
 Assume that
 
-1. S is a sample space, and B1, B2, $\cdots$ , Bm are mutually
-exclusive and exhaustive w.r.t the sample space S.
+1. $S$ is a sample space, and $B_1,B_2,\cdots,B_m$ are mutually exclusive and exhaustive w.r.t the sample space $S$.
 
-2. the prior probabilities of Bi is positive, i.e.,
+2. the prior probabilities of $B_i$ is positive, i.e.,
 $$
-P(B_i) > 0, i=1, \cdots, m.
+P(B_i)>0,\quad i=1,\cdots,m.
 $$
 
 Then we have
 
 
-B1 B2 B3 Bi A Bm (a) For any event A,
+(a) For any event $A$,
 
 $$
 P(A)=\sum_{i=1}^{m} P(A\cap B_i)=\sum_{i=1}^{m} P(B_i)P(A|B_i)
 $$
 
-$\to$ law of total probability (b) If P(A) > 0, then
+$\to$ law of total probability
+
+(b) If $P(A)>0$, then
 
 $$
 P(B_k|A)=\frac{P(B_k\cap A)}{P(A)},\quad k=1,\cdots,m
@@ -1330,39 +1337,35 @@ P(B_k|A)=\frac{P(B_k)P(A|B_k)}{\sum_{i=1}^{m}P(B_i)P(A|B_i)}\to\text{ Bayes' rul
 $$
 
 
-$P(B_k)\to$ prior probability $P(A|B_k)\to$ likelihood of Bk, A is called a data $P(B_k|A)\to$ posterior probability
+$P(B_k)\to$ prior probability
+
+$P(A|B_k)\to$ likelihood of $B_k$, A is called a data
+
+$P(B_k|A)\to$ posterior probability
 
 
 ### Example 2, page 45
 
 A Pap smear is a screening test used to detect cervical cancer. Let
 
-- C+ = {a woman has cervical cancer},
-$$
-C-=\{a woman does not have cervical cancer\}
-$$
-
+- $C^+=\{\text{a woman has cervical cancer}\}$,
+  $C^-=\{\text{a woman does not have cervical cancer}\}$
 - $T^+=\{\text{the test is positive}\}$, $T^-=\{\text{the test is negative}\}$
-- false negative probability $P(T-|C+)=0.16$
-- false positive probability $P(T+|C-)=0.10$
-- cervical cancer probability $P(C+)=0.00008$
+- false negative probability $P(T^-|C^+)=0.16$
+- false positive probability $P(T^+|C^-)=0.10$
+- cervical cancer probability $P(C^+)=0.00008$
 
-Question: What is $P(C+|T+)$?
-
-$$
-P(C+|T+)=\frac{P(C+\cap T+)}{P(T+)}=\frac{P(C+)P(T+|C+)}{P(T+\cap C+)+P(T+\cap C-)}
-$$
+Question: What is $P(C^+|T^+)$?
 
 $$
-=\frac{P(C+)P(T+|C+)}{P(C+)P(T+|C+)+P(C-)P(T+|C-)}
-$$
-
-$$
-=\frac{(0.00008)(0.84)}{(0.00008)(0.84)+(0.99992)(0.10)}
-$$
-
-$$
+\begin{aligned}
+P(C^+|T^+)
+&=\frac{P(C^+\cap T^+)}{P(T^+)}
+=\frac{P(C^+)P(T^+|C^+)}{P(T^+\cap C^+)+P(T^+\cap C^-)}\\
+&=\frac{P(C^+)P(T^+|C^+)}{P(C^+)P(T^+|C^+)+P(C^-)P(T^+|C^-)}\\
+&=\frac{(0.00008)(0.84)}{(0.00008)(0.84)+(0.99992)(0.10)}
 =0.000672
+\end{aligned}
 $$
 
 
@@ -1387,18 +1390,22 @@ Key concepts and/or techniques:
 - A and B are independent, if and only if any pair of the following events are independent (a) A and B’ (b) A’ and B (c) A’ and B’
 - A, B, C are independent, if
 1. pairwise independent
-$2. P(A\cap B\cap C)=P(A)P(B)P(C)$
+2. $P(A\cap B\cap C)=P(A)P(B)P(C)$
 Many properties hold.
 
 
 Key concepts and/or techniques:
 
-- Bayes’ Theorem B1 B2 B3 Bi A Bm (a) For any event A,
+- Bayes’ Theorem
+
+(a) For any event $A$,
 $$
 P(A)=\sum_{i=1}^{m} P(A\cap B_i)=\sum_{i=1}^{m} P(B_i)P(A|B_i)
 $$
 
-$\to$ Law of total probability (b) If P(A) > 0, then
+$\to$ Law of total probability
+
+(b) If $P(A)>0$, then
 
 $$
 P(B_k|A)=\frac{P(B_k\cap A)}{P(A)},\quad k=1,\cdots,m
@@ -1419,11 +1426,18 @@ $$
 
 1. Flip a coin.
 2. Select a color from 256 colors.
-original sample space new and numeric sample space $S\leftrightarrow S$
+
+original sample space                         new and numeric sample space
 
 $$
-S=\{H, T\} \leftrightarrow \{1, 0\} S=\{R, G, \cdots, B\} \leftrightarrow \{1, 2, \cdots, 256\} nonnumeric numeric
+S=\{H,T\}\leftrightarrow \bar S=\{1,0\}
 $$
+
+$$
+S=\{R,G,\cdots,B\}\leftrightarrow \bar S=\{1,2,\cdots,256\}
+$$
+
+nonnumeric                                    numeric
 
 There are other motivations ...
 
@@ -1432,42 +1446,41 @@ There are other motivations ...
 
 **Definition [Random Variable]:**
 
-Given a random experiment with sample space S, a function $X:S\to S\subseteq R$ that assign one real number $X(s)=x$ to each $s\in S$ is called a Random Variable (RV).
+Given a random experiment with sample space $S$, a function $X:S\to \bar S\subseteq R$ that assign one real number $X(s)=x$ to each $s\in S$ is called a Random Variable (RV).
 
-- S denote the range of X: $S=\{x|X(s)=x,\ s\in S\}$.
+- $\bar S$ denote the range of $X$: $\bar S=\{x|X(s)=x,\ s\in S\}$.
 
 ### Understand a RV
 
 **Question:**
 
-What’s the relation between S and X? What’s the relation between S and S? $X:S\to S$
+What’s the relation between $S$ and $X$? What’s the relation between $S$ and $\bar S$?
 
-- RV defines a new random experiment with a numeric sample space S
-- If X is one to one, then old random experiment with $S\Leftrightarrow$ new random experiment with S
-- If X is not one to one, then old random experiment with S $\nLeftrightarrow$ new random experiment with S (example will be given later)
-- Repeat the new random experiment is now to generate a number “randomly” from S
+$$
+X:S\to \bar S
+$$
+
+- RV defines a new random experiment with a numeric sample space $\bar S$
+- If $X$ is one to one, then old random experiment with $S\Leftrightarrow$ new random experiment with $\bar S$
+- If $X$ is not one to one, then old random experiment with $S\nLeftrightarrow$ new random experiment with $\bar S$ (example will be given later)
+- Repeat the new random experiment is now to generate a number “randomly” from $\bar S$
 
 ### Example 1
 
-The old random experiment is to roll a die with a, b, c, d, e, f on
+The old random experiment is to roll a die with $a,b,c,d,e,f$ on each side of the die with sample space $S=\{a,b,c,d,e,f\}$
 
+1. define a RV: $X(a)=1,\cdots,X(f)=6$
 $$
-each side of the die with sample space S=\{a, b, c, d, e, f \}
-$$
-
-1. define a RV: $X(a)=1, \cdots$ , X(f ) = 6
-$$
-X: S=\{a, b, c, d, e, f \}\to S=\{1, 2, 3, 4, 5, 6\}
+X:S=\{a,b,c,d,e,f\}\to \bar S=\{1,2,3,4,5,6\}
 $$
 
 the new random experiment is to roll a die with 1, 2, 3, 4, 5, 6 on each side of the die
 
-2. the old random experiment with sample space $S\Leftrightarrow$ the new
-random experiment with numeric sample space S
+2. the old random experiment with sample space $S\Longleftrightarrow$ the new random experiment with numeric sample space $\bar S$
 
 3. repeat the new random experiment is to generate a number
 $$
-“randomly” from S=\{1, 2, 3, 4, 5, 6\}
+\text{“randomly” from }\bar S=\{1,2,3,4,5,6\}
 $$
 
 
@@ -1476,9 +1489,11 @@ $$
 - uppercase letters, e.g. X,Y,Z $\to$ RVs
 - lowercase letters, e.g. x,y,z $\to$ the numeric values that RV X,Y,Z can take, respectively
 
-For a given random experiment, two probability functions are involved through $X:S\to S$,
-- $PS (\cdot)$: the probability function associated with S
-- $P(\cdot)$: the probability function associated with S For any $x\in S,$
+For a given random experiment, two probability functions are involved through $X:S\to \bar S$,
+- $P_S(\cdot)$: the probability function associated with $S$
+- $P(\cdot)$: the probability function associated with $\bar S$
+
+For any $x\in \bar S$,
 $$
 P(X=x)\triangleq P(\{X=x\})=P_S(\{s|X(s)=x,\ s\in S\})
 $$
@@ -1490,28 +1505,23 @@ $$
 
 ### Example 1, continued
 
-The old random experiment is to roll a die with a, b, c, d, e, f on
+The old random experiment is to roll a die with $a,b,c,d,e,f$ on each side of the die with sample space $S=\{a,b,c,d,e,f\}$
 
+1. define a RV: $X(a)=1,\cdots,X(f)=6$
 $$
-each side of the die with sample space S=\{a, b, c, d, e, f \}
-$$
-
-1. define a RV: $X(a)=1, \cdots$ , X(f ) = 6
-$$
-X: S=\{a, b, c, d, e, f \}\to S=\{1, 2, 3, 4, 5, 6\}
+X:S=\{a,b,c,d,e,f\}\to \bar S=\{1,2,3,4,5,6\}
 $$
 
 the new random experiment is to roll a die with 1, 2, 3, 4, 5, 6 on each side of the die
 
-2. the old random experiment with sample space $S\Leftrightarrow$ the new
-random experiment with numeric sample space S
+2. the old random experiment with sample space $S\Longleftrightarrow$ the new random experiment with numeric sample space $\bar S$
 
 3. repeat the new random experiment is to generate a number
 $$
-randomly from S=\{1, 2, 3, 4, 5, 6\}
+\text{randomly from }\bar S=\{1,2,3,4,5,6\}
 $$
 
-4. Let x = 1 and A = {1, 2}
+4. Let $x=1$ and $A=\{1,2\}$
 $$
 P(X=1)\triangleq P(\{X=1\})=P_S(\{s|X(s)=1,\ s\in S\})=P_S(\{a\})
 $$
@@ -1525,115 +1535,110 @@ $$
 
 **Definition:**
 
-Recall that S denote the range of X: $S=\{x|X(s)=x,\ s\in S\}$. A RV X is said to be discrete if its range S is finite or countably infinite.
+Recall that $\bar S$ denote the range of $X$: $\bar S=\{x|X(s)=x,\ s\in S\}$. A RV $X$ is said to be discrete if its range $\bar S$ is finite or countably infinite.
 
 
 ### Example 1, continued
 
-The old random experiment is to roll a die with a, b, c, d, e, f on
+The old random experiment is to roll a die with $a,b,c,d,e,f$ on each side of the die with sample space $S=\{a,b,c,d,e,f\}$
 
+1. define a RV: $X(a)=1,\cdots,X(f)=6$
 $$
-each side of the die with sample space S=\{a, b, c, d, e, f \}
-$$
-
-1. define a RV: $X(a)=1, \cdots$ , X(f ) = 6
-$$
-X: S=\{a, b, c, d, e, f \}\to S=\{1, 2, 3, 4, 5, 6\}
+X:S=\{a,b,c,d,e,f\}\to \bar S=\{1,2,3,4,5,6\}
 $$
 
-2. X is discrete, because S is finite, i.e., it contains a finite
-number of outcomes Remark: When computing $P(X\in A),$ it is obviously inconvenient
+2. $X$ is discrete, because $\bar S$ is finite, i.e., it contains a finite number of outcomes.
+
+Remark: When computing $P(X\in A)$, it is obviously inconvenient
 
 $$
-to compute as follows P(X\in A)=PS (\{s|X(s)\in A, s\in S\}). To
+\text{to compute as follows }P(X\in A)=P_S(\{s|X(s)\in A,\ s\in S\}).
 $$
 
-address this issue, we introduce a new concept that is irrespective of the specific context of the original random experiment.
+To address this issue, we introduce a new concept that is irrespective of the specific context of the original random experiment.
 
 
 ### Probability Mass Function (pmf)
 
 **Definition:**
 
-Suppose that X is a RV with range S. Then a function $f(x):S\to(0,1]$ is called pmf, if
+Suppose that $X$ is a RV with range $\bar S$. Then a function $f(x):\bar S\to(0,1]$ is called pmf, if
 
-1. $f(x)>0,\ x\in S$.
+1. $f(x)>0,\ x\in \bar S$.
 
-2. $\sum_{x\in S}f(x)=1$.
+2. $\sum_{x\in \bar S}f(x)=1$.
 
-3. $P(X\in A)=\sum_{x\in A}f(x),\ A\subseteq S$, which defines the probability function for an event A.
+3. $P(X\in A)=\sum_{x\in A}f(x),\ A\subseteq \bar S$, which defines the probability function for an event $A$.
 
 $$
 \text{In particular, taking }A=\{x\}\text{ yields the probability of }X=x,\text{ i.e., }P(X=x)=f(x)
 $$
 
 
-We often extend the domain of $f(x)$ from S to R and let
+We often extend the domain of $f(x)$ from $\bar S$ to $R$ and let
 
 $$
-f(x)=0,\quad x\notin S.
+f(x)=0,\quad x\notin \bar S.
 $$
 
-In this case, S is called the support of $f(x)$.
+In this case, $\bar S$ is called the support of $f(x)$.
 
 **Definition:**
 
-Suppose that X is a RV with range S. Then a function $f(x):R\to[0,1]$ is called pmf, if
+Suppose that $X$ is a RV with range $\bar S$. Then a function $f(x):R\to[0,1]$ is called pmf, if
 
 1. $f(x)\ge 0,\ x\in R$.
 
-2. $\sum_{x\in S}f(x)=1$.
+2. $\sum_{x\in \bar S}f(x)=1$.
 
-3. $P(X\in A)=\sum_{x\in A}f(x),\ A\subseteq S$.
+3. $P(X\in A)=\sum_{x\in A}f(x),\ A\subseteq \bar S$.
 
 
 ### Example 1, continued
 
-The old random experiment is to roll a die with a, b, c, d, e, f on
+The old random experiment is to roll a die with $a,b,c,d,e,f$ on each side of the die with sample space $S=\{a,b,c,d,e,f\}$
 
+1. define a RV: $X(a)=1,\cdots,X(f)=6$
 $$
-each side of the die with sample space S=\{a, b, c, d, e, f \}
-$$
-
-1. define a RV: $X(a)=1, \cdots$ , X(f ) = 6
-$$
-X: S=\{a, b, c, d, e, f \}\to S=\{1, 2, 3, 4, 5, 6\}
+X:S=\{a,b,c,d,e,f\}\to \bar S=\{1,2,3,4,5,6\}
 $$
 
-2. X is discrete, because S is finite, i.e., it contains a finite
-number of outcomes
+2. $X$ is discrete, because $\bar S$ is finite, i.e., it contains a finite number of outcomes
 
-3. pmf $f(x)=\frac{1}{6}$, $x\in S$, and $f(x)=0$, $x\notin S$
+3. pmf $f(x)=\frac{1}{6}$, $x\in \bar S$, and $f(x)=0$, $x\notin \bar S$
 
 
 ### Uniform Distribution
 
 **Definition [uniform distribution]:**
 
-A RV X is said to have a uniform distribution if
+A RV $X$ is said to have a uniform distribution if
 
 $$
-f (x)=constant for x\in S
+f(x)=\text{constant for }x\in \bar S
 $$
 
 
 ### Example 2
 
-Question: Roll a fair four-sided die twice and let X be the maximum of the two outcomes. Find the pmf of X, f (x).
+Question: Roll a fair four-sided die twice and let $X$ be the maximum of the two outcomes. Find the pmf of $X$, $f(x)$.
 
-1. The sample space S for rolling a fair four-sided die twice is
+1. The sample space $S$ for rolling a fair four-sided die twice is
 $$
-S=\{(d1, d2)|d1=1, 2, 3, 4; d2=1, 2, 3, 4\}
-$$
-
-2. For any $s=(d1, d2)\in S, X(s)=max\{d1, d2\}$. Clearly, this
-$$
-RV is not one-to-one! and the range of X, i.e., S=\{1, 2, 3, 4\}
+S=\{(d_1,d_2)|d_1=1,2,3,4;\ d_2=1,2,3,4\}
 $$
 
-3. To find f (x), the pmf of X, is to find the value of
+2. For any $s=(d_1,d_2)\in S$, $X(s)=\max\{d_1,d_2\}$. Clearly, this RV is not one-to-one! and the range of $X$, i.e., $\bar S=\{1,2,3,4\}$
+
+3. To find $f(x)$, the pmf of $X$, is to find the value of
 $$
-f (x)=P(X=x) for x\in S, i.e., x=1, 2, 3, 4: f (1)=P(X=1)=PS (\{(1, 1)\})=1/16, f (2)=P(X=2)=PS (\{(1, 2), (2, 1), (2, 2)\})=3/16, f (3)=P(X=3)=PS (\{(1, 3), (3, 1), (2, 3), (3, 2), (3, 3)\})=5/16, f (4)=P(X=4)=PS (\{(1, 4), (4, 1), (2, 4), (4, 2), (3, 4), (4, 3), (4, 4)\})=7/16,
+\begin{aligned}
+&f(x)=P(X=x)\text{ for }x\in \bar S,\text{ i.e., }x=1,2,3,4:\\
+&f(1)=P(X=1)=P_S(\{(1,1)\})=\frac{1}{16},\\
+&f(2)=P(X=2)=P_S(\{(1,2),(2,1),(2,2)\})=\frac{3}{16},\\
+&f(3)=P(X=3)=P_S(\{(1,3),(3,1),(2,3),(3,2),(3,3)\})=\frac{5}{16},\\
+&f(4)=P(X=4)=P_S(\{(1,4),(4,1),(2,4),(4,2),(3,4),(4,3),(4,4)\})=\frac{7}{16}.
+\end{aligned}
 $$
 
 
@@ -1641,11 +1646,11 @@ $$
 
 **Definition [Line Graph]:**
 
-A line graph of the pmf f (x) : $S\to (0, 1]$ of a RV X is a graph having a vertical line segment drawn from (x, 0) to (x, f (x)) at each $x\in S$
+A line graph of the pmf $f(x):\bar S\to(0,1]$ of a RV $X$ is a graph having a vertical line segment drawn from $(x,0)$ to $(x,f(x))$ at each $x\in \bar S$
 
 **Definition [Probability Histogram]:**
 
-If a RV X with range S that only contains integers, then a probability histogram of the pmf f (x) : $S\to (0, 1]$ is a graph having a rectangle of height f (x) and a base of length 1, centered at x, for each $x\in S$.
+If a RV $X$ with range $\bar S$ that only contains integers, then a probability histogram of the pmf $f(x):\bar S\to(0,1]$ is a graph having a rectangle of height $f(x)$ and a base of length 1, centered at $x$, for each $x\in \bar S$.
 
 
 ### Example 2, continued
@@ -1666,7 +1671,7 @@ is called the cumulative distribution function (cdf).
 1. F(x) is nondecreasing and moreover,
 
 $$
-P(X\le x)=\sum_{x'\le x,\ x'\in S}f(x')
+P(X\le x)=\sum_{x'\le x,\ x'\in \bar S}f(x')
 $$
 
 2. relation between the probability function and the cdf
@@ -1677,25 +1682,20 @@ $$
 
 ### Example 1, continued
 
-The old random experiment is to roll a die with a, b, c, d, e, f on
+The old random experiment is to roll a die with $a,b,c,d,e,f$ on each side of the die with sample space $S=\{a,b,c,d,e,f\}$
 
+1. define a RV: $X(a)=1,\cdots,X(f)=6$
 $$
-each side of the die with sample space S=\{a, b, c, d, e, f \}
-$$
-
-1. define a RV: $X(a)=1, \cdots$ , X(f ) = 6
-$$
-X: S=\{a, b, c, d, e, f \}\to S=\{1, 2, 3, 4, 5, 6\}
+X:S=\{a,b,c,d,e,f\}\to \bar S=\{1,2,3,4,5,6\}
 $$
 
-2. X is discrete, because S is finite, i.e., it contains a finite
-number of outcomes
+2. $X$ is discrete, because $\bar S$ is finite, i.e., it contains a finite number of outcomes
 
-3. pmf $f(x)=\frac{1}{6}$, $x\in S$, and $f(x)=0$, $x\notin S$
+3. pmf $f(x)=\frac{1}{6}$, $x\in \bar S$, and $f(x)=0$, $x\notin \bar S$
 
 4. cdf
 $$
-F(x)=P(X\le x)=\sum_{x'\le x,\ x'\in S}f(x')
+F(x)=P(X\le x)=\sum_{x'\le x,\ x'\in \bar S}f(x')
 $$
 
 $$
@@ -1737,9 +1737,9 @@ C=\{6\}\to 3\text{ dollars}
 $$
 
 
-1. This defines explicitly a RV X : $S\to S,$ where
+1. This defines explicitly a RV $X:S\to\bar S$, where
 $$
-S=\{1,2,3,4,5,6\}\quad\text{and}\quad S=\{1,2,3\}.
+S=\{1,2,3,4,5,6\}\quad\text{and}\quad \bar S=\{1,2,3\}.
 $$
 
 $$
@@ -1754,15 +1754,15 @@ $$
 \text{for }s\in C=\{6\},\quad X(s)=3
 $$
 
-The RV X represents the payment the player receives and is NOT one-to-one!
+The RV $X$ represents the payment the player receives and is NOT one-to-one!
 
 
 ### Motivation Example, continued
 
-2. The RV X is discrete.
-3. pmf of X:
+2. The RV $X$ is discrete.
+3. pmf of $X$:
 $$
-f:S\to(0,1],\quad S=\{1,2,3\}
+f:\bar S\to(0,1],\quad \bar S=\{1,2,3\}
 $$
 
 $$
@@ -1778,11 +1778,18 @@ The man charges the player 2 dollars for each play. Can the man make profit if t
 4. payment of
 
 $$
-\begin{array}{c|ccc}
-\text{payment} & 1 & 2 & 3\\
-\hline
-\text{frequency} & \frac{3}{6} & \frac{2}{6} & \frac{1}{6}
-\end{array}
+\left\{\begin{array}{c}
+1\\
+2\\
+3
+\end{array}\right\}
+\text{ occur }
+\left\{\begin{array}{c}
+\frac{3}{6}\\
+\frac{2}{6}\\
+\frac{1}{6}
+\end{array}\right\}
+\text{ of the times.}
 $$
 
 5. average payment is
@@ -1796,11 +1803,15 @@ so the man can earn $2-\frac{5}{3}=\frac{1}{3}$ per play on average
 
 ### Mathematical Expectation
 
-More generally, we are interested in the average value of a function of X, say g(X).
+More generally, we are interested in the average value of a function of $X$, say $g(X)$.
 
 **Definition [Mathematical Expectation]:**
 
-Assume X is a discrete RV with range S and f (x) is its pmf. If $\sum_{x\in S} g(x)f (x)$ exists, then it’s called the mathematical expectation of g(X) and is denoted by $E[g(X)]=\sum_{x\in S} g(x)f (x)$
+Assume $X$ is a discrete RV with range $\bar S$ and $f(x)$ is its pmf. If $\sum_{x\in \bar S}g(x)f(x)$ exists, then it’s called the mathematical expectation of $g(X)$ and is denoted by
+
+$$
+E[g(X)]=\sum_{x\in \bar S}g(x)f(x)
+$$
 
 
 ### Motivation Example, revisited
@@ -1808,11 +1819,18 @@ Assume X is a discrete RV with range S and f (x) is its pmf. If $\sum_{x\in S} g
 4. payment of
 
 $$
-\begin{array}{c|ccc}
-\text{payment} & 1 & 2 & 3\\
-\hline
-\text{frequency} & \frac{3}{6} & \frac{2}{6} & \frac{1}{6}
-\end{array}
+\left\{\begin{array}{c}
+1\\
+2\\
+3
+\end{array}\right\}
+\text{ occur }
+\left\{\begin{array}{c}
+\frac{3}{6}\\
+\frac{2}{6}\\
+\frac{1}{6}
+\end{array}\right\}
+\text{ of the times.}
 $$
 
 5. average payment is
@@ -1825,7 +1843,7 @@ so the man can earn $2-\frac{5}{3}=\frac{1}{3}$ per play on average
 
 6. Formally, the average payment is given by
 $$
-E(X)=\sum_{x\in S} xf(x)=1\cdot\frac{3}{6}+2\cdot\frac{2}{6}+3\cdot\frac{1}{6}=\frac{10}{6}=\frac{5}{3}
+E(X)=\sum_{x\in \bar S}xf(x)=1\cdot\frac{3}{6}+2\cdot\frac{2}{6}+3\cdot\frac{1}{6}=\frac{10}{6}=\frac{5}{3}
 $$
 
 
@@ -1839,10 +1857,10 @@ Key concepts and/or techniques:
 - Mathematical Expectation:
 **Definition [Mathematical Expectation]:**
 
-Assume that X is a discrete RV with range S and f(x) is its pmf. If $\sum_{x\in S}g(x)f(x)$ exists, then it’s called the mathematical expectation of g(X) and is denoted by
+Assume that $X$ is a discrete RV with range $\bar S$ and $f(x)$ is its pmf. If $\sum_{x\in \bar S}g(x)f(x)$ exists, then it’s called the mathematical expectation of $g(X)$ and is denoted by
 
 $$
-E[g(X)]=\sum_{x\in S}g(x)f(x)
+E[g(X)]=\sum_{x\in \bar S}g(x)f(x)
 $$
 
 Property[Mathematical Expectation] Mathematical expectation is a linear operator, i.e.,
@@ -1855,7 +1873,7 @@ $$
 **Definition [Special mathematical expectation]:**
 
 $$
-E[g(X)]=\sum_{x\in S}g(x)f(x)
+E[g(X)]=\sum_{x\in \bar S}g(x)f(x)
 $$
 
 $$
@@ -1889,19 +1907,19 @@ Description: The outcomes can be classified in one of two mutually exclusive and
 
 ### Bernoulli Distribution
 
-Let X be a RV associated with a Bernoulli experiment with the probability of success p.
+Let $X$ be a RV associated with a Bernoulli experiment with the probability of success $p$.
 
-- RV: $X:S\to S$, where $S=\{\text{success},\text{failure}\}$.
+- RV: $X:S\to \bar S$, where $S=\{\text{success},\text{failure}\}$.
 $$
-Define X(success)=1, X(failure)=0, and thus S=\{0, 1\}
-$$
-
-- pmf of X : f (x) : $S\to (0, 1]$
-$$
-f(x)=p^x(1-p)^{1-x},\quad x\in S
+\text{Define }X(\text{success})=1,\quad X(\text{failure})=0,\quad\text{and thus }\bar S=\{0,1\}
 $$
 
-Then we say X has a Bernoulli distribution with probability of success p.
+- pmf of $X$: $f(x):\bar S\to(0,1]$
+$$
+f(x)=p^x(1-p)^{1-x},\quad x\in \bar S
+$$
+
+Then we say $X$ has a Bernoulli distribution with probability of success $p$.
 
 
 Mathematical expectations:
@@ -1915,13 +1933,13 @@ Mathematical expectations:
 1. $E[X]$
 
 $$
-E[X]=\sum_{x\in S}xf(x)=0\cdot(1-p)+1\cdot p=p
+E[X]=\sum_{x\in \bar S}xf(x)=0\cdot(1-p)+1\cdot p=p
 $$
 
 2. $Var[X]$
 
 $$
-Var[X]=E[(X-E[X])^2]=\sum_{x\in S}(x-p)^2f(x)=p^2(1-p)+(1-p)^2p=(1-p)p
+Var[X]=E[(X-E[X])^2]=\sum_{x\in \bar S}(x-p)^2f(x)=p^2(1-p)+(1-p)^2p=(1-p)p
 $$
 
 3. Mgf:
@@ -1967,10 +1985,10 @@ Therefore, the probability is $0.2(0.8)^4$ according to multiplication principle
 
 ### Binomial Distribution
 
-We are interested in the number of successes in n Bernoulli trials. The order of the occurrences is not considered. Let X be the number of successes in n Bernoulli trials with its
+We are interested in the number of successes in n Bernoulli trials. The order of the occurrences is not considered. Let $X$ be the number of successes in n Bernoulli trials with its
 
 $$
-range S=\{0, 1, 2, \cdots, n\}. Find the pmf of X.
+\text{range }\bar S=\{0,1,2,\cdots,n\}.\text{ Find the pmf of }X.
 $$
 
 1. A Bernoulli (success-failure) experiment is performed n times.
@@ -1984,7 +2002,7 @@ where $A_i$ is the event associated with $i$th trial.
 
 3. The probability of success for each trial is p.
 
-4. If $x\in S$ successes occur, the number of ways of selecting
+4. If $x\in \bar S$ successes occur, the number of ways of selecting
 $x$ successes in $n$ Bernoulli trials is $\binom{n}{x}=\frac{n!}{x!(n-x)!}$.
 
 5. Since Bernoulli trials are independent, the probability of each
@@ -1998,10 +2016,10 @@ $$
 
 **Definition [Binomial distribution]:**
 
-A RV X is said to have a binomial distribution, if the range
+A RV $X$ is said to have a binomial distribution, if the range
 
 $$
-S=\{0,1,\cdots,n\}
+\bar S=\{0,1,\cdots,n\}
 $$
 
 and the pmf
@@ -2017,7 +2035,7 @@ $$
 $$
 
 $$
-with a=p, b=1 - p
+\text{with }a=p,\quad b=1-p
 $$
 
 
@@ -2461,15 +2479,19 @@ $$
 
 ### Continuous RV
 
-Recall that a RV X : $S\to S$ is called a discrete RV if S contains finite or countably infinite number of outcomes. Now we consider RVs with S that is an interval or unions of intervals, which are quite common (e.g., velocity of a vehicle traveling along the high way)
+Recall that a RV $X:S\to\bar S$ is called a discrete RV if $\bar S$ contains finite or countably infinite number of outcomes. Now we consider RVs with $\bar S$ that is an interval or unions of intervals, which are quite common (e.g., velocity of a vehicle traveling along the high way)
 
 
 ### Discrete RV vs. Continuous RV
 
-RV X is a function X : $S\to S\subseteq R$ Discrete RV: pmf f (x) : $S\to (0, 1]$
+RV $X$ is a function $X:S\to \bar S\subseteq R$
 
-1. f (x) > 0
-$2. \sum_{x\in S} f (x)=1$
+Discrete RV:
+
+pmf $f(x):\bar S\to(0,1]$
+
+1. $f(x)>0$
+2. $\sum_{x\in \bar S}f(x)=1$
 
 3. $P(X\in A)=\sum_{x\in A}f(x)$
 
@@ -2478,55 +2500,81 @@ Continuous RV:
 
 ### Continuous RV and Probability Density Function
 
-Continuous RV A RV X : $S\to S$ with S being an interval or unions of intervals is said to be a continuous RV. Probability Density Function (pdf) For a continuous RV X with range S, if there exists $a function f (x):S\to (0, \infty)$ such that
+Continuous RV
 
-$1. f (x) > 0, x\in S$
-2. $\int_S f(x)\,dx=1$
+A RV $X:S\to\bar S$ with $\bar S$ being an interval or unions of intervals is said to be a continuous RV.
 
-3. If $[a, b]\subseteq S$
-$P(a\le X\le b)\triangleq\int_a^b f(x)\,dx$ then f is called the probability density function (pdf).
+Probability Density Function (pdf)
+
+For a continuous RV $X$ with range $\bar S$, if there exists a function $f(x):\bar S\to(0,\infty)$ such that
+
+1. $f(x)>0,\quad x\in \bar S$
+2. $\int_{\bar S} f(x)\,dx=1$
+
+3. If $[a,b]\subseteq \bar S$
+
+$$
+P(a\le X\le b)\triangleq\int_a^b f(x)\,dx
+$$
+
+then $f$ is called the probability density function (pdf).
 
 
 ### Discrete RV vs. Continuous RV
 
-RV X is a function X : $S\to S\subseteq R$ Discrete RV: pmf f (x) : $S\to (0, 1]$
+RV $X$ is a function $X:S\to \bar S\subseteq R$
 
-1. f (x) > 0
-$2. \sum_{x\in S} f (x)=1$
+Discrete RV:
+
+pmf $f(x):\bar S\to(0,1]$
+
+1. $f(x)>0$
+2. $\sum_{x\in \bar S}f(x)=1$
 
 3. $P(X\in A)=\sum_{x\in A}f(x)$
 
-Continuous RV: pdf f (x) : $S\to (0, \infty)$
+Continuous RV:
 
-1. f (x) > 0
-2. $\int_S f(x)\,dx=1$
+pdf $f(x):\bar S\to(0,\infty)$
 
-$3. P(X\in A)=$
-$\int_A f(x)\,dx$
+1. $f(x)>0$
+2. $\int_{\bar S}f(x)\,dx=1$
+
+3. $P(X\in A)=\int_A f(x)\,dx$
 
 
 ### Interpretation of pdf
 
 **Interpretation:**
 
-$1. For [a, b]\subseteq S,$
-$P(a\le X\le b)=\int_{a}^{b} f (x)dx f(x) x$ area is $P(a\le X\le b)$
+1. For $[a,b]\subseteq \bar S$,
+
+$$
+P(a\le X\le b)=\int_a^b f(x)\,dx
+$$
+
+area is $P(a\le X\le b)$
 
 
 **Interpretation:**
 
-$2. For [x, x+\delta]\subseteq S$ with $\delta > 0,$
-$P(x\le X\le x+\delta)=\int_{x}^{x+\delta} f (t)dt\approx f (x)\delta f(x) x x x+\delta \delta$ can be viewed as the probability mass per unit length near x f(x)
+2. For $[x,x+\delta]\subseteq \bar S$ with $\delta>0$,
+
+$$
+P(x\le X\le x+\delta)=\int_x^{x+\delta}f(t)\,dt\approx f(x)\delta
+$$
+
+$f(x)$ can be viewed as the probability mass per unit length near $x$
 
 
 ### Remarks
 
-1. We often extend the domain of $f(x)$ from $S$ to $R$ and let
+1. We often extend the domain of $f(x)$ from $\bar S$ to $R$ and let
 $$
-f(x)=0,\quad x\notin S.
+f(x)=0,\quad x\notin \bar S.
 $$
 
-In this case, $f(x):R\to[0,\infty)$ and $S$ is called the support of $X$.
+In this case, $f(x):R\to[0,\infty)$ and $\bar S$ is called the support of $X$.
 
 $$
 f(x)\ge 0,\quad x\in R
@@ -2562,19 +2610,19 @@ $$
 
 **Definition:**
 
-cdf F(x) : $R\to [0, 1]$
+cdf $F(x):R\to[0,1]$
 
 $$
-F(x)=P(X\le x)=\int_{-\infty}^{x} f (t)dt
+F(x)=P(X\le x)=\int_{-\infty}^{x}f(t)\,dt
 $$
 
 1. F(x) is nondecreasing
 2. relation between the probability function and the cdf
-$P(a\le X\le b)=F(b) - F(a)$
+$P(a\le X\le b)=F(b)-F(a)$
 
 3. relation between the pdf and the cdf
 $$
-f (x)=F' (x)
+f(x)=F'(x)
 $$
 
 for those values of x at which F(x) is differentiable
@@ -2654,21 +2702,21 @@ $$
 
 Key concepts and/or techniques:
 
-- Continuous RV: A RV X : $S\to S$ with S being an interval or unions of intervals is said to be a continuous RV.
+- Continuous RV: A RV $X:S\to\bar S$ with $\bar S$ being an interval or unions of intervals is said to be a continuous RV.
 - pdf:
 **Probability Density Function (pdf)**
 
-For a continuous RV X with range S, if there exists a function $f(x):S\to (0,\infty)$ such that
+For a continuous RV $X$ with range $\bar S$, if there exists a function $f(x):\bar S\to(0,\infty)$ such that
 
-1. $f(x)>0,\ x\in S$
-2. $\int_S f(x)dx=1$
-3. If $[a,b]\subseteq S$
+1. $f(x)>0,\ x\in \bar S$
+2. $\int_{\bar S}f(x)\,dx=1$
+3. If $[a,b]\subseteq \bar S$
 
 $$
-P(a\le X\le b)\triangleq \int_a^b f(x)dx
+P(a\le X\le b)\triangleq \int_a^b f(x)\,dx
 $$
 
-then f is called the probability density function (pdf).
+then $f$ is called the probability density function (pdf).
 
 
 Key concepts and/or techniques:
@@ -2676,10 +2724,10 @@ Key concepts and/or techniques:
 - Interpretation of pdf:
 **Interpretation:**
 
-For $[a,b]\subseteq S$,
+For $[a,b]\subseteq \bar S$,
 
 $$
-P(a\le X\le b)=\int_a^b f(x)dx
+P(a\le X\le b)=\int_a^b f(x)\,dx
 $$
 
 area is $P(a\le X\le b)$
@@ -2690,15 +2738,15 @@ Key concepts and/or techniques:
 - cdf:
 **Definition:**
 
-cdf F(x) : $R\to [0, 1]$
+cdf $F(x):R\to[0,1]$
 
 $$
-F(x)=P(X\le x)=\int_{-\infty}^{x} f (t)dt
+F(x)=P(X\le x)=\int_{-\infty}^{x}f(t)\,dt
 $$
 
 1. relation between the pdf and the cdf
 $$
-f (x)=F' (x)
+f(x)=F'(x)
 $$
 
 for those values of x at which F(x) is differentiable
@@ -2711,16 +2759,16 @@ $P(a\le X\le b)=F(b) - F(a)$
 
 **Mathematical Expectation**
 
-Let X be a continuous RV with pdf $f(x):S\to (0,\infty)$. If $\int_S g(x)f(x)dx$ exists, it is called the mathematical expectation for $g(X)$ and denoted by
+Let $X$ be a continuous RV with pdf $f(x):\bar S\to(0,\infty)$. If $\int_{\bar S}g(x)f(x)\,dx$ exists, it is called the mathematical expectation for $g(X)$ and denoted by
 
 $$
-E[g(X)]=\int_S g(x)f(x)dx
+E[g(X)]=\int_{\bar S}g(x)f(x)\,dx
 $$
 
-If the range of X is extended from S to R with $f(x)=0$ for $x\notin S$, then
+If the range of $X$ is extended from $\bar S$ to $R$ with $f(x)=0$ for $x\notin \bar S$, then
 
 $$
-E[g(X)]=\int_{-\infty}^{\infty} g(x)f(x)dx
+E[g(X)]=\int_{-\infty}^{\infty}g(x)f(x)\,dx
 $$
 
 Expectation is a linear operator [Theorem 2.2-1, page 60].
@@ -2732,18 +2780,18 @@ $$
 
 ### Special Mathematical Expectations
 
-1. $[g(X)=X]$: Mean of X, $E[X]=\int_S xf(x)dx$
+1. $[g(X)=X]$: Mean of $X$, $E[X]=\int_{\bar S}xf(x)\,dx$
 
-2. $[g(X)=(X-E[X])^2]$: Variance of X,
+2. $[g(X)=(X-E[X])^2]$: Variance of $X$,
 
 $$
-Var[X]=E[(X-E[X])^2]=\int_S (x-E[X])^2f(x)dx
+Var[X]=E[(X-E[X])^2]=\int_{\bar S}(x-E[X])^2f(x)\,dx
 $$
 
 3. $[g(X)=X^r]$, Moments of X:
 
 $$
-E[X^r]=\int_S x^rf(x)dx
+E[X^r]=\int_{\bar S}x^rf(x)\,dx
 $$
 
 
@@ -2751,7 +2799,7 @@ $$
 exists h > 0, such that
 
 $$
-M(t)=E[e^{tX}]=\int_S e^{tx}f(x)dx,\quad -h<t<h\text{ for some }h>0
+M(t)=E[e^{tX}]=\int_{\bar S}e^{tx}f(x)\,dx,\quad -h<t<h\text{ for some }h>0
 $$
 
 Mgf determines the distribution of X and all moments exist and are finite
@@ -3872,13 +3920,13 @@ Events A and B are independent if $P(A\cap B)=P(A)P(B)$. The occurrence of one o
 - A and B are independent, if and only if any pair of the following events are independent (a) A and B’ (b) A’ and B (c) A’ and B’
 - A, B, C are independent if
 1. pairwise independent
-$2. P(A\cap B\cap C)=P(A)P(B)P(C)$
+2. $P(A\cap B\cap C)=P(A)P(B)P(C)$
 
 ### Bayes’ Theorem
 
-B1 B2 B3 Bi A Bm Assume
+Assume
 
-1. $S=B_1\cup B_2\cup\cdots B_m,\quad B_i\cap B_j=\emptyset$
+1. $S=B_1\cup B_2\cup\cdots\cup B_m,\quad B_i\cap B_j=\emptyset$
 2. $P(B_i)>0$
 Then
 
@@ -3901,47 +3949,51 @@ $$
 
 **Definition [Random Variable]:**
 
-Given a random experiment with sample space S, a function X : $S\to S\subseteq R$ that assign one real number X(s) = x to each $s\in S$ is called Random Variable (RV). Note: repeat a random $experiment\Leftrightarrow generate a$ number from S Depending on the property of S
+Given a random experiment with sample space $S$, a function $X:S\to\bar S\subseteq R$ that assign one real number $X(s)=x$ to each $s\in S$ is called Random Variable (RV).
 
-1. Discrete RV, if S is finite or countably infinite.
-2. Continuous RV, if S is union of intervals.
+Note: repeat a random experiment $\Leftrightarrow$ generate a number from $\bar S$
+
+Depending on the property of $\bar S$
+
+1. Discrete RV, if $\bar S$ is finite or countably infinite.
+2. Continuous RV, if $\bar S$ is union of intervals.
 
 ### Discrete RV Vs. Continuous RV
 
-RV X is a function $X:S\to S\subseteq R$
+RV $X$ is a function $X:S\to\bar S\subseteq R$
 
-Discrete RV: pmf $f(x):S\to (0,1]$
+Discrete RV: pmf $f(x):\bar S\to(0,1]$
 
-1. f (x) > 0
-$2. \sum_{x\in S} f (x)=1$
+1. $f(x)>0$
+2. $\sum_{x\in \bar S}f(x)=1$
 
 3. $P(X\in A)=\sum_{x\in A}f(x)$
 
-Continuous RV: pdf $f(x):S\to (0,\infty)$
+Continuous RV: pdf $f(x):\bar S\to(0,\infty)$
 
-1. f (x) > 0
-2. $\int_S f(x)\,dx=1$
+1. $f(x)>0$
+2. $\int_{\bar S}f(x)\,dx=1$
 
 3. $P(X\in A)=\int_A f(x)\,dx$
 
-Very often, we extend the definition domain of f (x) from S to R by letting $f(x)=0$ for $x\notin S$.
+Very often, we extend the definition domain of $f(x)$ from $\bar S$ to $R$ by letting $f(x)=0$ for $x\notin \bar S$.
 
 
-RV X is a function $X:S\to S\subseteq R$
+RV $X$ is a function $X:S\to\bar S\subseteq R$
 
 Discrete RV: pmf $f(x):R\to [0,1]$
 
-$1. f (x)\ge 0$
-$2. \sum_{x\in S} f (x)=1$
+1. $f(x)\ge 0$
+2. $\sum_{x\in \bar S}f(x)=1$
 
 3. $P(X\in A)=\sum_{x\in A}f(x)$
 
 Continuous RV: pdf $f(x):R\to [0,\infty)$
 
-$1. f (x)\ge 0$
-$2. \int_{-\infty}^{\infty}f(x)\,dx=1$
+1. $f(x)\ge 0$
+2. $\int_{-\infty}^{\infty}f(x)\,dx=1$
 
-3. $P(X\in A)=\int_A f(x)\,dx$ with $f(x)=0$ for $x\notin S$; S is called the support set of f (x).
+3. $P(X\in A)=\int_A f(x)\,dx$ with $f(x)=0$ for $x\notin \bar S$; $\bar S$ is called the support set of $f(x)$.
 
 
 ### Interpretation of pdf
@@ -3949,7 +4001,7 @@ $2. \int_{-\infty}^{\infty}f(x)\,dx=1$
 **Interpretation:**
 
 $$
-P(a\le X\le b)=\int_a^b f(x)dx
+P(a\le X\le b)=\int_a^b f(x)\,dx
 $$
 
 area is $P(a\le X\le b)$
@@ -3959,10 +4011,10 @@ area is $P(a\le X\le b)$
 
 **Definition:**
 
-cdf F(x) : $R\to [0, 1]$
+cdf $F(x):R\to[0,1]$
 
 $$
-F(x)=P(X\le x), nondecreasing function!
+F(x)=P(X\le x),\quad \text{nondecreasing function!}
 $$
 
 1. relation between the probability function and the cdf
@@ -3972,7 +4024,7 @@ $$
 
 2. for continuous RV,
 $$
-f (x)=F' (x)
+f(x)=F'(x)
 $$
 
 for those values of x at which F(x) is differentiable.
@@ -3982,13 +4034,13 @@ for those values of x at which F(x) is differentiable.
 
 **Definition [Mathematical Expectation]:**
 
-Let X be a RV with range S and f (x) be its pmf or pdf. The mathematical expectation of g(X), if exists, is denoted by
+Let $X$ be a RV with range $\bar S$ and $f(x)$ be its pmf or pdf. The mathematical expectation of $g(X)$, if exists, is denoted by
 
 $$
 E[g(X)]=
 \begin{cases}
-\sum_{x\in S}g(x)f(x), & \text{discrete RV}\\
-\int_{x\in S}g(x)f(x)dx, & \text{continuous RV}
+\sum_{x\in \bar S}g(x)f(x), & \text{discrete RV}\\
+\int_{\bar S}g(x)f(x)\,dx, & \text{continuous RV}
 \end{cases}
 $$
 
@@ -4008,8 +4060,8 @@ $$
 $$
 E[g(X)]=
 \begin{cases}
-\sum_{x\in S}g(x)f(x), & \text{discrete RV}\\
-\int_{x\in S}g(x)f(x)dx, & \text{continuous RV}
+\sum_{x\in \bar S}g(x)f(x), & \text{discrete RV}\\
+\int_{\bar S}g(x)f(x)\,dx, & \text{continuous RV}
 \end{cases}
 $$
 
@@ -4069,8 +4121,8 @@ $$
 Y\sim N(0,1)\Leftrightarrow f(y)=\frac{1}{\sqrt{2\pi}}e^{-\frac{y^2}{2}},\quad y\in R
 $$
 
-$3. for Y\sim N(0, 1), P(a\le Y\le b)=\Phi(b) - \Phi(a)$
-4. if $X\sim N(\mu, \sigma^2), (X - \mu)/\sigma\sim N(0, 1)$ and
+3. for $Y\sim N(0,1)$, $P(a\le Y\le b)=\Phi(b)-\Phi(a)$
+4. if $X\sim N(\mu,\sigma^2)$, $(X-\mu)/\sigma\sim N(0,1)$ and
 
 $$
 P(a\le X\le b)=P\left(\frac{a-\mu}{\sigma}\le \frac{X-\mu}{\sigma}\le \frac{b-\mu}{\sigma}\right)
@@ -6605,7 +6657,7 @@ $$
 Let X have the pdf
 
 $$
-f (x)=3(1 - x)^{2}, 0 < x < 1.
+f(x)=3(1-x)^2,\quad 0<x<1.
 $$
 
 Consider $Y=(1-X)^3$ and calculate the pdf of Y, $g(y)$.
@@ -6615,7 +6667,7 @@ $$
 Y=u(X)=(1-X)^3
 $$
 
-$-\to$ continuous, strictly decreasing
+$\to$ continuous, strictly decreasing
 
 $$
 \text{Inverse function}\quad \to\quad X=v(Y)=1-Y^{1/3}
@@ -6657,7 +6709,7 @@ $$
 \text{since }\{y\mid F^{-1}(y)\le x\}=\{y\mid y\le F(x)\}.
 $$
 
-Note that $Y\sim U(0, 1)=\Rightarrow P(Y\le y)$
+Note that $Y\sim U(0,1)\Rightarrow P(Y\le y)$
 
 $$
 P(Y\le y)=\int_0^y 1dz=y,\quad 0<y<1
@@ -6775,7 +6827,7 @@ $$
 Let X have the pdf
 
 $$
-f (x)=3(1 - x)^{2}, 0 < x < 1
+f(x)=3(1-x)^2,\quad 0<x<1
 $$
 
 Consider $Y=(1-X)^3$ and then $Y\sim U(0,1)$.
