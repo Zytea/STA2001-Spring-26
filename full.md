@@ -257,7 +257,7 @@ Key concepts and/or techniques:
 - Probability function is a function that assigns $P(A)$ to an event A, $A\subseteq S$
 1. $P(A)\ge 0$
 2. $P(S)=1$
-3. A1, A2, $\cdots$ are countable and mutually exclusive events
+3. $A_1,A_2,\cdots$ are countable and mutually exclusive events
 $P(A_1\cup A_2\cup\cdots)=P(A_1)+P(A_2)+\cdots$
 
 
@@ -294,7 +294,7 @@ $$
 where N(X) is the number of outcomes in $X\subseteq S$.
 
 - It can be verified P(A) is a well-defined probability function that satisfies the probability axioms.
-- To calculate $P(A)\Leftrightarrow$ to count the number of elements in A and in S under Assumptions 1& $2\Rightarrow$ links to the counting techniques, e.g., the method of enumeration.
+- To calculate $P(A)\Leftrightarrow$ to count the number of elements in A and in S under Assumptions 1 & 2 $\Rightarrow$ links to the counting techniques, e.g., the method of enumeration.
 
 ### Counting Techniques
 
@@ -485,19 +485,21 @@ $$
 
 ### Distinguishable permutation of objects of two types
 
-Motivation Consider permutation of n objects of two types: r of one type and $(n - r)$ of the other type. Instead to solve the problem in a direct way, we solve the problem in an indirect way and we consider permutation of n different objects by multiplication principle.
+Motivation Consider permutation of n objects of two types: r of one type and $(n-r)$ of the other type. Instead to solve the problem in a direct way, we solve the problem in an indirect way and we consider permutation of n different objects by multiplication principle.
 
 
 ### Distinguishable permutation
 
-$1.\to$ pos.1 $\to$ pos.2 $\to \cdots\to$ pos.n $\to$ n!
-$2.\to$ permutation of n objects of two types $\to X$ permutation of r objects of one type $\to$ r! permutation of$(n - r)$ objects of the other type $(n - r)!$
+1. $\to$ pos.1 $\to$ pos.2 $\to\cdots\to$ pos.n $\to n!$
+2. $\to$ permutation of n objects of two types $\to X$
+   permutation of r objects of one type $\to r!$
+   permutation of $(n-r)$ objects of the other type $\to (n-r)!$
 
 $$
 n!=X\cdot r!\cdot(n-r)!\Rightarrow X={}_nC_r=\binom{n}{r}
 $$
 
-Definition: Each of the ${}_nC_r$ permutations of $n$ objects of two types with $r$ of one type and $(n-r)$ of the other type.
+Definition: Each of the ${}_nC_r$ permutations of $n$ objects of two types with $r$ of one type and $(n-r)$ of the other type is called distinguishable permutation.
 
 
 ### Example 4 and a Remark
@@ -517,14 +519,19 @@ $$
 
 ### Distinguishable permutation of objects of m types
 
-Consider a set of n objects of m types: n1 of one type, n2 of one type, $\cdots$ , nm of one type, where n1 + n2 $+\cdots+$ nm = n What’s the number of distinguishable permutation of these n objects?
+Consider a set of n objects of m types: $n_1$ of one type, $n_2$ of one type, $\cdots$, $n_m$ of one type, where $n_1+n_2+\cdots+n_m=n$. What’s the number of distinguishable permutation of these n objects?
 
 
-1. permutation of n different objects n!
-$\to$ pos.1 $\to$ pos.2 $\to \cdots\to$pos.n $\to$ n!$2.\to$ permutation of n objects of m types $\to X$ permutation of n1 objects of type $1\to$ n1! . . . permutation of nm objects of type $m\to$ nm!
+1. permutation of n different objects
+   $\to$ pos.1 $\to$ pos.2 $\to\cdots\to$ pos.n $\to n!$
+
+2. permutation of n objects of m types $\to X$
+   permutation of $n_1$ objects of type 1 $\to n_1!$
+   $\cdots$
+   permutation of $n_m$ objects of type m $\to n_m!$
 
 $$
-n!=X \cdot n_1! \cdots n_m!\Rightarrow X=n! n_1! \cdots n_m!,
+n!=X\cdot n_1!\cdots n_m!\Rightarrow X=\frac{n!}{n_1!\cdots n_m!},
 $$
 
 which is sometimes called the multinomial coefficient.
@@ -532,68 +539,55 @@ which is sometimes called the multinomial coefficient.
 
 ### Unordered Sampling with Replacement, page 24
 
-Motivation Sometimes, we are interested in the number of unordered samples of size r, selected from a set of n different objects, when sampling with replacement. Instead to solve the problem in a direct way, we solve the problem in an indirect way and we convert it to a problem of distinguishable permutation of $n+r - 1$ objects of two types with r objects of one type and $n -1$ objects of the other type.
+Motivation Sometimes, we are interested in the number of unordered samples of size r, selected from a set of n different objects, when sampling with replacement. Instead to solve the problem in a direct way, we solve the problem in an indirect way and we convert it to a problem of distinguishable permutation of $n+r-1$ objects of two types with r objects of one type and $n-1$ objects of the other type.
 
 
-Example We are interested in the number of unordered samples of size
-
-$$
-2 selected from the set A=\{1, 2, 3\}, i.e., a set of 3 different
-$$
-
-objects, when sampling with replacement. Obviously, there are 6 different ways of doing this:
+Example We are interested in the number of unordered samples of size 2 selected from the set $A=\{1,2,3\}$, i.e., a set of 3 different objects, when sampling with replacement. Obviously, there are 6 different ways of doing this:
 
 - 1,1
 - 1,2
 - 1,3
 - 2,2
 - 2,3
-- 3,3 How to get the number 6 without listing all the possibilities?
+- 3,3
 
-Example We are interested in the number of unordered samples of size
+How to get the number 6 without listing all the possibilities?
 
-$$
-2 selected from the set A=\{1, 2, 3\}, i.e., a set of 3 different
-$$
+Example We are interested in the number of unordered samples of size 2 selected from the set $A=\{1,2,3\}$, i.e., a set of 3 different objects, when sampling with replacement. Any of the pairs in the above list can be represented by the number of 1’s (denoted by $x_1$), 2’s (denoted by $x_2$) and 3’s (denoted by $x_3$) it contains.
 
-objects, when sampling with replacement. Any of the pairs in the above list can be represented by the number of 1’s (denoted by x1), 2’s (denoted by x2) and 3’s (denoted by x3) it contains.
+- 1,1 $\to (x_1,x_2,x_3)=(2,0,0)$
+- 1,2 $\to (x_1,x_2,x_3)=(1,1,0)$
+- 1,3 $\to (x_1,x_2,x_3)=(1,0,1)$
+- 2,2 $\to (x_1,x_2,x_3)=(0,2,0)$
+- 2,3 $\to (x_1,x_2,x_3)=(0,1,1)$
+- 3,3 $\to (x_1,x_2,x_3)=(0,0,2)$
 
-- 1,1 $\to (x_1,$ x2, x3) = (2, 0, 0)
-- 1,2 $\to (x_1,$ x2, x3) = (1, 1, 0)
-- 1,3 $\to (x_1,$ x2, x3) = (1, 0, 1)
-- 2,2 $\to (x_1,$ x2, x3) = (0, 2, 0)
-- 2,3 $\to (x_1,$ x2, x3) = (0, 1, 1)
-- 3,3 $\to (x_1,$ x2, x3) = (0, 0, 2) The number of unordered samples of size 2 selected from a set of 3 different objects when sampling with replacement is equal to the number of solutions to
-$$
-x_1+x_2+x_3=2, with xi\in \{0, 1, 2\}.
-$$
-
-
-More generally, the number of unordered samples of size r selected
+The number of unordered samples of size 2 selected from a set of 3 different objects when sampling with replacement is equal to the number of solutions to
 
 $$
-from a set of n different objects, say A=\{a1, a2, \cdots, an\}, when
+x_1+x_2+x_3=2,\quad \text{with }x_i\in\{0,1,2\}.
 $$
 
-sampling with replacement is equal to the number of solutions to
+
+More generally, the number of unordered samples of size r selected from a set of n different objects, say $A=\{a_1,a_2,\cdots,a_n\}$, when sampling with replacement is equal to the number of solutions to
 
 $$
-x_1+x_2+\cdots+xn=r, with xi\in \{0, 1, \cdots, r\}, i=1, \cdots, n,
+x_1+x_2+\cdots+x_n=r,\quad \text{with }x_i\in\{0,1,\cdots,r\},\quad i=1,\cdots,n,
 $$
 
-where xi is the number of times that the ith object ai is selected. To count the number of solutions to the above equation, note that for each solution, we can define the following mapping: for any
+where $x_i$ is the number of times that the ith object $a_i$ is selected. To count the number of solutions to the above equation, note that for each solution, we can define the following mapping: for any
 
 $$
-i=1, \cdots, n, we replace xi\ge 0 by xi vertical lines |, that is,
+i=1,\cdots,n,\text{ we replace }x_i\ge 0\text{ by }x_i\text{ vertical lines }|,\text{ that is,}
 $$
 
-- xi = 0, no vertical line
-- xi = 1, one vertical line, i.e., |
-- xi = 2, two vertical lines, i.e., ||
-- xi = 3, two vertical lines, i.e., |||
+- $x_i=0$, no vertical line
+- $x_i=1$, one vertical line, i.e., |
+- $x_i=2$, two vertical lines, i.e., ||
+- $x_i=3$, three vertical lines, i.e., |||
 - $\cdots$
 
-For example, if r = 6, n = 4, and x1 = 2, x2 = 0, x3 = 3, x4 = 1, then the equation 2 + 0 + 3 + 1 = 6 can be represented by
+For example, if $r=6, n=4$, and $x_1=2,x_2=0,x_3=3,x_4=1$, then the equation $2+0+3+1=6$ can be represented by
 
 $$
 ||++|||+|=||||||.
@@ -1079,7 +1073,7 @@ $$
 P(A\cap B)=\frac{3}{36}=P(A)P(B)=\frac{6}{36}\cdot\frac{18}{36}
 $$
 
-$\Rightarrow A$ and B are independent.
+$\Rightarrow A$ and $B$ are independent.
 
 
 # Lecture 4
@@ -1183,12 +1177,11 @@ So A, B, C are pairwise independent but not mutually independent.
 - Mutual independence can be extended to four or more events: Each pair, triple, quartet of the events are independent and moreover $P(A_1\cap\cdots\cap A_n)=P(A_1) \cdots P(A_n)$
 - If A, B, C are mutually independent, then
 1. A and $(B\cap C)$ independent,
-$2. A'$
-and $(B\cap C' )$ independent,
+2. $A'$ and $(B\cap C')$ independent,
 
 3. A and $(B\cup C)$ independent,
-$4. A'$
-, $B'$ , $C'$ independent
+
+4. $A',B',C'$ independent
 
 
 1 ○A and $(B\cap C)$ independent
@@ -1230,7 +1223,11 @@ P(A'\cap(B'\cap C'))=P(A')P(B'\cap C')=P(A')P(B')P(C')
 $$
 
 
-- Many experiments consist of a sequence of n trials. If the outcomes of ith trial, in fact, does not have anything to do with the others, then events such that each is associated with a different trial should be independent in the probability sense. That is, if the event Ai is associated with the ith trial, $i=1, 2, \cdots$ , n, then A1, A2, $\cdots$ , An are mutually independent and in particular $P(A_1\cap$ A2 $\cap\cdots\cap A_n)=P(A_1) \cdots P(A_n)$
+- Many experiments consist of a sequence of n trials. If the outcomes of ith trial, in fact, does not have anything to do with the others, then events such that each is associated with a different trial should be independent in the probability sense. That is, if the event $A_i$ is associated with the ith trial, $i=1,2,\cdots,n$, then $A_1,A_2,\cdots,A_n$ are mutually independent and in particular
+
+$$
+P(A_1\cap A_2\cap\cdots\cap A_n)=P(A_1)\cdots P(A_n)
+$$
 
 ### Example 4, page 40
 
@@ -1345,7 +1342,7 @@ $$
 C-=\{a woman does not have cervical cancer\}
 $$
 
-- T+ = {the test is $positive}, T-={the$ test is negative}
+- $T^+=\{\text{the test is positive}\}$, $T^-=\{\text{the test is negative}\}$
 - false negative probability $P(T-|C+)=0.16$
 - false positive probability $P(T+|C-)=0.10$
 - cervical cancer probability $P(C+)=0.00008$
@@ -1435,15 +1432,15 @@ There are other motivations ...
 
 **Definition [Random Variable]:**
 
-Given a random experiment with sample space S, a function X : $S\to S\subseteq R$ that assign one real number X(s) = x to each $s\in S$ is called a Random Variable (RV).
+Given a random experiment with sample space S, a function $X:S\to S\subseteq R$ that assign one real number $X(s)=x$ to each $s\in S$ is called a Random Variable (RV).
 
-- S denote the range of $X: S=\{x|X(s)=x, s\in S\}$.
+- S denote the range of X: $S=\{x|X(s)=x,\ s\in S\}$.
 
 ### Understand a RV
 
 **Question:**
 
-What’s the relation between S and X? What’s the relation between S and S? X : $S\to S$
+What’s the relation between S and X? What’s the relation between S and S? $X:S\to S$
 
 - RV defines a new random experiment with a numeric sample space S
 - If X is one to one, then old random experiment with $S\Leftrightarrow$ new random experiment with S
@@ -1528,7 +1525,7 @@ $$
 
 **Definition:**
 
-Recall that S denote the range of $X: S=\{x|X(s)=x, s\in S\}. A RV X$ is said to be discrete if its range S is finite or countably infinite.
+Recall that S denote the range of X: $S=\{x|X(s)=x,\ s\in S\}$. A RV X is said to be discrete if its range S is finite or countably infinite.
 
 
 ### Example 1, continued
@@ -1558,44 +1555,36 @@ address this issue, we introduce a new concept that is irrespective of the speci
 
 **Definition:**
 
-Suppose that X is a RV with range S. Then a function f (x) : $S\to (0, 1]$ is called pmf, if
+Suppose that X is a RV with range S. Then a function $f(x):S\to(0,1]$ is called pmf, if
 
-$1. f (x) > 0, x\in S$.
-$2. \sum_{x\in S}$
+1. $f(x)>0,\ x\in S$.
 
-$$
-f (x)=1.
-$$
+2. $\sum_{x\in S}f(x)=1$.
 
-$3. P(X\in A)=$
-$\sum_{x\in A} f (x), A\subseteq S,$ which defines the probability function for an event A.
+3. $P(X\in A)=\sum_{x\in A}f(x),\ A\subseteq S$, which defines the probability function for an event A.
 
 $$
-I_n particular, taking A=\{x\} yields the probability of X=x, i.e., P(X=x)=f (x)
+\text{In particular, taking }A=\{x\}\text{ yields the probability of }X=x,\text{ i.e., }P(X=x)=f(x)
 $$
 
 
-We often extend the domain of f (x) from S to R and let
+We often extend the domain of $f(x)$ from S to R and let
 
 $$
-f (x)=0, x /
+f(x)=0,\quad x\notin S.
 $$
 
-$\in S$. In this case, S is called the support of f (x).
+In this case, S is called the support of $f(x)$.
 
 **Definition:**
 
-Suppose that X is a RV with range S. Then a function f (x) : $R\to [0, 1]$ is called pmf, if
+Suppose that X is a RV with range S. Then a function $f(x):R\to[0,1]$ is called pmf, if
 
-$1. f (x)\ge 0, x\in R$.
-$2. \sum_{x\in S}$
+1. $f(x)\ge 0,\ x\in R$.
 
-$$
-f (x)=1.
-$$
+2. $\sum_{x\in S}f(x)=1$.
 
-$3. P(X\in A)=$
-$\sum_{x\in A} f (x), A\subseteq S$.
+3. $P(X\in A)=\sum_{x\in A}f(x),\ A\subseteq S$.
 
 
 ### Example 1, continued
@@ -1850,21 +1839,35 @@ Key concepts and/or techniques:
 - Mathematical Expectation:
 **Definition [Mathematical Expectation]:**
 
-Assume that X is a discrete RV with range S and f (x) is its pmf. If $\sum_{x\in S} g(x)f (x)$ exists, then it’s called the mathematical expectation of g(X) and is denoted by $E[g(X)]=\sum_{x\in S} g(x)f (x) Property[Mathematical Expectation] Mathematical expectation$ is a linear operator, i.e., E[c1g1(X) + c2g2(X)] = c1E[g1(X)] + c2E[g2(X)]
+Assume that X is a discrete RV with range S and f(x) is its pmf. If $\sum_{x\in S}g(x)f(x)$ exists, then it’s called the mathematical expectation of g(X) and is denoted by
+
+$$
+E[g(X)]=\sum_{x\in S}g(x)f(x)
+$$
+
+Property[Mathematical Expectation] Mathematical expectation is a linear operator, i.e.,
+
+$$
+E[c_1g_1(X)+c_2g_2(X)]=c_1E[g_1(X)]+c_2E[g_2(X)]
+$$
 
 
 **Definition [Special mathematical expectation]:**
 
-$E[g(X)]=\sum_{x\in S} g(x)f (x)$
-
 $$
-g(X)=X\to Mean (X - E[X])^{2}\to Variance
+E[g(X)]=\sum_{x\in S}g(x)f(x)
 $$
 
-$Xr\to Moment$ etX
+$$
+g(X)=X\to \text{Mean},\quad (X-E[X])^2\to \text{Variance}
+$$
 
 $$
-, for |t| < h, \to Mgf:M(t)=M(0)=1 M' (0)=E[X] M'' (0)=E[X_2
+X^r\to \text{Moment},\quad e^{tX},\ \text{for }|t|<h,\to \text{Mgf}: M(t)
+$$
+
+$$
+M(0)=1,\quad M'(0)=E[X],\quad M''(0)=E[X^2]
 $$
 
 
@@ -1888,7 +1891,7 @@ Description: The outcomes can be classified in one of two mutually exclusive and
 
 Let X be a RV associated with a Bernoulli experiment with the probability of success p.
 
-- RV: X : $S\to S,$ where S = success, failure .
+- RV: $X:S\to S$, where $S=\{\text{success},\text{failure}\}$.
 $$
 Define X(success)=1, X(failure)=0, and thus S=\{0, 1\}
 $$
@@ -1905,7 +1908,7 @@ Mathematical expectations:
 
 1. E[X]
 2. Var[X]
-3. M(t) = E[etX ]
+3. $M(t)=E[e^{tX}]$
 
 Mathematical expectations:
 
@@ -6004,7 +6007,7 @@ $$
 \begin{aligned}
 f_X(x)&=\int_{S_Y(x)}f(x,y)dy=\int_x^1 2dy=2(1-x),\quad 0\le x\le 1\\
 f_Y(y)&=\int_{S_X(y)}f(x,y)dx=\int_0^y 2dy=2y,\quad 0\le y\le 1\\
-E(X)&=\int_{S_X}xf_X(x)dx=\int_0^1 x2(1-x)dx=\frac{1}{3}\\
+E(X)&=\int_{S_X}xf_X(x)dx=\int_0^1 x\,2(1-x)dx=\frac{1}{3}\\
 E(Y)&=\int_{S_Y}yf_Y(y)dy=\int_0^1 2y^2dy=\frac{2}{3}.
 \end{aligned}
 $$
@@ -7460,52 +7463,77 @@ $$
 
 ### Theorem 5.4-2, page 198
 
-[Theorem 5.4-2, page 198] Let $X_1, X_2, \cdots$ , Xn be independent chi-square RVs with r1, r2, $\cdots$ , rn degrees of freedom, respectively, i.e., $X_i\sim \chi^2(ri ), i=1, \cdots$ , n. Then
+[Theorem 5.4-2, page 198] Let $X_1,X_2,\cdots,X_n$ be independent chi-square RVs with $r_1,r_2,\cdots,r_n$ degrees of freedom, respectively, i.e., $X_i\sim \chi^2(r_i), i=1,\cdots,n$. Then
 
 $$
-Y=X_1+X_2+\cdots+X_n is \chi^2 (r1+r2+\cdots+rn)
+Y=X_1+X_2+\cdots+X_n\text{ is }\chi^2(r_1+r_2+\cdots+r_n)
 $$
 
 
 ### Proof of Theorem 5.4-2, page 198
 
-Recall from Thm 5.4-1, if $X_1, \cdots$ , Xn are independent RVs with respective mgfs MXi
+Recall from Thm 5.4-1, if $X_1,\cdots,X_n$ are independent RVs with respective mgfs $M_{X_i}(t), |t|<h_i, i=1,\cdots,n$. Then $Y=\sum_{i=1}^{n}X_i$ has the mgf
 
 $$
-(t), |t| < hi, i=1, \cdots, n. Then Y=
+M_Y(t)=\prod_{i=1}^{n}M_{X_i}(t),\quad |t|<h_i,\quad i=1,\cdots,n.
 $$
 
-Pn i=1 Xi has the mgf MY (t) = n Y i=1 MXi
+Then recall that the mgf for chi-square distribution with degree of freedom $r_i$ is
 
 $$
-(t), |t| < hi, i=1, \cdots, n.
+M_{X_i}(t)=(1-2t)^{-r_i/2}
 $$
 
-Then recall that the mgf for chi-square distribution with degree of freedom ri is $MXi (t)=(1 - 2t)-$ ri 2
+Then we have
 
+$$
+M_Y(t)=\prod_{i=1}^{n}M_{X_i}(t)=(1-2t)^{-r_1/2}(1-2t)^{-r_2/2}\cdots(1-2t)^{-r_n/2}=(1-2t)^{-\frac{1}{2}(r_1+\cdots+r_n)}
+$$
 
-Then we $have MY (t)=n Y i=1 MXi (t)=(1 - 2t)-$ r1 $2 (1 - 2t)-$ r2 $2 \cdots (1 - 2t)-rn 2=(1 - 2t)-1/2 (r1+\cdot\cdot\cdot+rn)\Rightarrow Y\sim \chi^2 (r1+\cdots+rn)$
+$$
+\Rightarrow Y\sim \chi^2(r_1+\cdots+r_n)
+$$
 
 
 ### Corollary 5.4-2, page 198
 
-[Corollary 5.4-2, page 198] Let $Z_1, Z_2, \cdots$ , Zn have standard normal distributions, N(0, 1). If these random variables are independent, then $W=Z_2 1+Z_2 2+\cdots+Z_2 n\sim \chi^2 (n)$
+[Corollary 5.4-2, page 198] Let $Z_1,Z_2,\cdots,Z_n$ have standard normal distributions, $N(0,1)$. If these random variables are independent, then
+
+$$
+W=Z_1^2+Z_2^2+\cdots+Z_n^2\sim \chi^2(n)
+$$
 
 
 ### Proof of Corollary 5.4-2, page 198
 
-Recall from Theorem $3.3-1, X\sim N(\mu, \sigma^2 )$ with $\sigma^2 > 0, \Rightarrow X - \mu \sigma\sim N(0, 1)$ then from Theorem 3.3-2,
+Recall from Theorem 3.3-1, $X\sim N(\mu,\sigma^2)$ with $\sigma^2>0$,
 
 $$
-Z=X - \mu \sigma\sim N(0, 1)\Rightarrow Z_2=(X - \mu)^{2} \sigma^2\sim \chi^2 (1)
+\Rightarrow \frac{X-\mu}{\sigma}\sim N(0,1)
 $$
 
-For the current case, $Z_2 i\sim \chi^2(1), i=1, \cdots$ , n. Then by Theorems 5.4-1, 5.4-2, and the independence of $Z_1, \cdots$ , Zn, $W=\sum_{i=1}^{n} Z_2 i\sim \chi^2 (n)$.
+then from Theorem 3.3-2,
+
+$$
+Z=\frac{X-\mu}{\sigma}\sim N(0,1)\Rightarrow Z^2=\frac{(X-\mu)^2}{\sigma^2}\sim \chi^2(1)
+$$
+
+For the current case, $Z_i^2\sim \chi^2(1), i=1,\cdots,n$. Then by Theorems 5.4-1, 5.4-2, and the independence of $Z_1,\cdots,Z_n$,
+
+$$
+W=\sum_{i=1}^{n}Z_i^2\sim \chi^2(n)
+$$
 
 
 ### Corollary 5.4-3, page 198
 
-[Corollary 5.4-3, page 198] If $X_1, X_2, \cdots$ , Xn are independent and have normal distributions $N(\mui$ , $\sigma^2 i ), i=1, 2,$ ..., n, respectively, then $W=\sum_{i=1}^{n} X_i - \mui \sigmai )^{2}\sim \chi^2 (n)$ Proof: Let $Z_i=X_i -\mui \sigmai$ , obviously, $Z_i\sim N(0, 1)$ and $Z_2 i\sim \chi^2(1), i=1, \cdots$ , n. Then by Theorems 5.4.1, 5.4.2, and the independence of $X_1, \cdots$ , Xn, we complete the proof.
+[Corollary 5.4-3, page 198] If $X_1,X_2,\cdots,X_n$ are independent and have normal distributions $N(\mu_i,\sigma_i^2), i=1,2,\ldots,n$, respectively, then the distribution of
+
+$$
+W=\sum_{i=1}^{n}\left(\frac{X_i-\mu_i}{\sigma_i}\right)^2\sim \chi^2(n)
+$$
+
+Proof: Let $Z_i=\frac{X_i-\mu_i}{\sigma_i}$, obviously, $Z_i\sim N(0,1)$ and $Z_i^2\sim \chi^2(1), i=1,\cdots,n$. Then by Theorems 5.4.1, 5.4.2, and the independence of $X_1,\cdots,X_n$, we complete the proof.
 
 
 # Lecture 22
@@ -7515,39 +7543,45 @@ For the current case, $Z_2 i\sim \chi^2(1), i=1, \cdots$ , n. Then by Theorems 5
 
 Key concepts and/or techniques:
 
-1. Sample mean: Let $X_1, X_2, \cdots$ , Xn be independent and
+1. Sample mean: Let $X_1,X_2,\cdots,X_n$ be independent and
 identically distributed with mean $\mu$. Then the sample mean is defined as
 
 $$
-X=1 n \sum_{i=1}^{n}
+\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i,
 $$
 
-Xi , and a statistic and also an estimator of mean $\mu$.
+and a statistic and also an estimator of mean $\mu$.
 
 2. Mgf technique: Mgf, if exists, uniquely determines the
 distribution of the RV. Therefore, the distribution of a RV can be equivalently found via its mgf. Use the mgf technique to derive the distribution of
 
 $$
-Y=\sum_{i=1}^{n} ai X_i
+Y=\sum_{i=1}^{n}a_iX_i
 $$
 
 
-[Theorem 5.4-1] If $X_1, X_2, \cdots$ , Xn are independent RVs with respective mgfs MXi
+[Theorem 5.4-1] If $X_1,X_2,\cdots,X_n$ are independent RVs with respective mgfs $M_{X_i}(t)$ where $|t|<h_i$ for positive number $h_i$, $i=1,2,\cdots,n$. Then the mgf of $Y=\sum_{i=1}^{n}a_iX_i$ is
 
 $$
-(t) where |t| < hi for positive number hi, i=1, 2, \cdots, n.
+M_Y(t)=\prod_{i=1}^{n}M_{X_i}(a_it),
 $$
 
-Then the mgf of Y = Pn i=1 ai Xi is MY (t) = n Y i=1 MXi (ai t), where |ai t| < hi , $i=1, \cdots$ , n.
+where $|a_it|<h_i, i=1,\cdots,n$.
 
 
-[Theorem 5.4-2] Let $X_1, X_2, \cdots$ , Xn be independent chi-square RVs with r1, r2, $\cdots$ , rn degrees of freedom, respectively, i.e., $X_i\sim \chi^2(ri ), i=1, \cdots$ , n Then
+[Theorem 5.4-2] Let $X_1,X_2,\cdots,X_n$ be independent chi-square RVs with $r_1,r_2,\cdots,r_n$ degrees of freedom, respectively, i.e., $X_i\sim \chi^2(r_i), i=1,\cdots,n$. Then
 
 $$
-Y=X_1+X_2+\cdots+X_n is \chi^2 (r1+r2+\cdots+rn) [Corollary 5.4-3]
+Y=X_1+X_2+\cdots+X_n\text{ is }\chi^2(r_1+r_2+\cdots+r_n)
 $$
 
-If $X_1, X_2, \cdots$ , Xn are independent and have normal distributions $N(\mui$ , $\sigma^2 i ), i=1, 2,$ ..., n, respectively, then the distribution of $\sum_{i=1}^{n} X_i - \mui \sigmai )^{2}\sim \chi^2 (n)$
+[Corollary 5.4-3]
+
+If $X_1,X_2,\cdots,X_n$ are independent and have normal distributions $N(\mu_i,\sigma_i^2), i=1,2,\ldots,n$, respectively, then the distribution of
+
+$$
+\sum_{i=1}^{n}\left(\frac{X_i-\mu_i}{\sigma_i}\right)^2\sim \chi^2(n)
+$$
 
 
 ## Section 5.5 Random function associated with normal
@@ -7557,17 +7591,36 @@ distribution
 
 ### Theorem 5.5-1, page 200
 
-[Theorem 5.5-1] If $X_1, X_2, \cdots$ , Xn are n independent normal variables with means $\mu1, \mu^2, \cdots$ , $\mun$ and variances $\sigma^2 1, \sigma^2 2, \cdots$ , $\sigma^2 n,$ respectively, then Y = Pn i=1 ai Xi has the normal distribution $Y\sim N \sum_{i=1}^{n}$ ai $\mui$ , n X i=1 a2 $i \sigma^2 i$ !
+[Theorem 5.5-1] If $X_1,X_2,\cdots,X_n$ are n independent normal variables with means $\mu_1,\mu_2,\cdots,\mu_n$ and variances $\sigma_1^2,\sigma_2^2,\cdots,\sigma_n^2$, respectively, then $Y=\sum_{i=1}^{n}a_iX_i$ has the normal distribution
+
+$$
+Y\sim N\left(\sum_{i=1}^{n}a_i\mu_i,\sum_{i=1}^{n}a_i^2\sigma_i^2\right)
+$$
 
 
 ### Proof of Theorem 5.5-1, page 200
 
-By Theorem 5.4-1, we $have MY (t)=n Y i=1 MXi (ai t)=n Y i=1 exp(\mui$ ai $t+1/2 \sigma^2 i$ a2 i t2 $=exp ( \sum_{i=1}^{n} \mui$ ai ! t + 1 2 n X i=1 a2 $i \sigma^2 i$ ! t2
+By Theorem 5.4-1, we have
+
+$$
+\begin{aligned}
+M_Y(t)
+&=\prod_{i=1}^{n}M_{X_i}(a_it)\\
+&=\prod_{i=1}^{n}\exp\left(\mu_ia_it+\frac{1}{2}\sigma_i^2a_i^2t^2\right)\\
+&=\exp\left\{\left(\sum_{i=1}^{n}\mu_ia_i\right)t+\frac{1}{2}\left(\sum_{i=1}^{n}a_i^2\sigma_i^2\right)t^2\right\}
+\end{aligned}
+$$
 
 
 ### Example 1, page 201
 
-Let X1 and X2 be the pounds of butter fat produced by 2 cows, respectively. Assume that $X_1\sim N(693.2, 22820), X_2\sim N(631.7, 19205)$ and moreover, X1 and X2 are independent. What’s the probability
+Let $X_1$ and $X_2$ be the pounds of butter fat produced by 2 cows, respectively. Assume that
+
+$$
+X_1\sim N(693.2,22820),\quad X_2\sim N(631.7,19205)
+$$
+
+and moreover, $X_1$ and $X_2$ are independent. What’s the probability
 
 $$
 P(X_1 > X_2)?
@@ -7577,127 +7630,217 @@ $$
 Let $Y=X_1 - X_2$. Then $Y\sim N(693.2 - 631.7, 22820+19205)=N(61.5, 42025)$
 
 $$
-P(X_1 > X_2)=P(Y > 0)=P Y - 61.5 \sqrt\{42025\} > 0 - 61.5 \sqrt\{42025\}=1 - \Phi(-0.3)=0.6179.
+P(X_1>X_2)=P(Y>0)=P\left(\frac{Y-61.5}{\sqrt{42025}}>\frac{0-61.5}{\sqrt{42025}}\right)=1-\Phi(-0.3)=0.6179.
 $$
 
 
 ### Corollary 5.5-1, Page 201
 
-[Corollary 5.5-1] If $X_1, X_2, \cdots$ , Xn is a random sample of size n from the normal distribution $N(\mu, \sigma^2),$ then the sample mean X has the following distribution $X\sim N(\mu, \sigma^2 n )\Leftrightarrow X - \mu \sigma/\sqrt\{n\}\sim N(0, 1)$ Proof: Let ai = 1 n , $\mui=\mu, \sigma^2$
+[Corollary 5.5-1] If $X_1,X_2,\cdots,X_n$ is a random sample of size n from the normal distribution $N(\mu,\sigma^2)$, then the sample mean $\bar X$ has the following distribution
 
 $$
-i=\sigma^2, i=1, \cdots, n. Then by
+\bar X\sim N\left(\mu,\frac{\sigma^2}{n}\right)\Leftrightarrow \frac{\bar X-\mu}{\sigma/\sqrt{n}}\sim N(0,1)
 $$
 
-**Theorem 5.5-1, we obtain the result.:**
+Proof: Let $a_i=\frac{1}{n}, \mu_i=\mu, \sigma_i^2=\sigma^2, i=1,\cdots,n$. Then by Theorem 5.5-1, we obtain the result.
 
 
 ### Example 2, page 201
 
-Let $X_1, X_2, \cdots$ , Xn be a random sample of size n from N(50, 16),
+Let $X_1,X_2,\cdots,X_n$ be a random sample of size n from $N(50,16)$,
 
 $$
-X=1 n \sum_{i=1}^{n}
+\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i\sim N\left(50,\frac{16}{n}\right)
 $$
 
-$X_i\sim N(50, 16 n$
-
-- To illustrate the effect of n: The larger n, the smaller the variance 16 n .
-- pdf of X: The sharper the peak, the more concentrated in a small interval centered at 50.
+- To illustrate the effect of n: The larger n, the smaller the variance $\frac{16}{n}$.
+- pdf of $\bar X$: The sharper the peak, the more concentrated in a small interval centered at 50.
 
 ### Sample Variance
 
 **Definition:**
 
-Let $X_1, X_2, \cdots$ , Xn be independent and identically distributed with mean $\mu$ and variance $\sigma^2$. Then the sample variance is defined as $S_2=1 n - 1 \sum_{i=1}^{n} X_i - X )^{2}$ , and an estimator of the variance $\sigma^2,$ because $E(S_2 )=\sigma^2$ .
-
-
-Note that $\sum_{i=1}^{n} (X_i - \mu)^{2}=\sum_{i=1}^{n} X_i - X+X - \mu )^{2}=\sum_{i=1}^{n} X_i - X )^{2}+2 \sum_{i=1}^{n} (X_i - X)(X - \mu)+\sum_{i=1}^{n} X - \mu )^{2}$ where $\sum_{i=1}^{n} (X_i - X)(X - \mu)=(X - \mu) \sum_{i=1}^{n} (X_i - X)=(X - \mu)( \sum_{i=1}^{n}$
+Let $X_1,X_2,\cdots,X_n$ be independent and identically distributed with mean $\mu$ and variance $\sigma^2$. Then the sample variance is defined as
 
 $$
-X_i - nX)=(X - \mu)(nX - nX)=0
+S^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar X)^2,
 $$
 
-Therefore, $S_2=1 n - 1$ " $\sum_{i=1}^{n} (X_i - \mu)^{2} - \sum_{i=1}^{n} X - \mu )^{2}$ #
+and an estimator of the variance $\sigma^2$, because
+
+$$
+E(S^2)=\sigma^2.
+$$
 
 
-Then note that $E \sum_{i=1}^{n} (X_i - \mu)^{2}$ ! $=\sum_{i=1}^{n} E h (X_i - \mu)^{2} i=n \cdot \sigma^2 E \sum_{i=1}^{n} X - \mu )^{2}$ ! $=\sum_{i=1}^{n} E h X - \mu )^{2} i=n \cdot \sigma^2 n=\sigma^2$ Therefore, $E(S_2 )=1 n - 1 n\sigma^2 - \sigma^2=\sigma^2$
+Note that
+
+$$
+\begin{aligned}
+\sum_{i=1}^{n}(X_i-\mu)^2
+&=\sum_{i=1}^{n}(X_i-\bar X+\bar X-\mu)^2\\
+&=\sum_{i=1}^{n}(X_i-\bar X)^2+2\sum_{i=1}^{n}(X_i-\bar X)(\bar X-\mu)+\sum_{i=1}^{n}(\bar X-\mu)^2
+\end{aligned}
+$$
+
+where
+
+$$
+\sum_{i=1}^{n}(X_i-\bar X)(\bar X-\mu)=(\bar X-\mu)\sum_{i=1}^{n}(X_i-\bar X)=(\bar X-\mu)\left(\sum_{i=1}^{n}X_i-n\bar X\right)=(\bar X-\mu)(n\bar X-n\bar X)=0
+$$
+
+Therefore,
+
+$$
+S^2=\frac{1}{n-1}\left[\sum_{i=1}^{n}(X_i-\mu)^2-\sum_{i=1}^{n}(\bar X-\mu)^2\right]
+$$
+
+Then note that
+
+$$
+E\left(\sum_{i=1}^{n}(X_i-\mu)^2\right)=\sum_{i=1}^{n}E[(X_i-\mu)^2]=n\cdot\sigma^2
+$$
+
+$$
+E\left(\sum_{i=1}^{n}(\bar X-\mu)^2\right)=\sum_{i=1}^{n}E[(\bar X-\mu)^2]=n\cdot\frac{\sigma^2}{n}=\sigma^2
+$$
+
+Therefore,
+
+$$
+E(S^2)=\frac{1}{n-1}(n\sigma^2-\sigma^2)=\sigma^2
+$$
 
 
 ### Example: Understanding the Sample Variance
 
-$$
-Consider the uniform distribution over \{1, 2, 3, 4, 5, 6\}:
-$$
+Consider the uniform distribution over $\{1,2,3,4,5,6\}$:
 
 1. In theory,
-$$
-\sigma^2=Var(X)=(1-3.5)^{2}+(2-3.5)^{2}+\cdot\cdot\cdot+(6-3.5)^{2} 6=2.9167
-$$
-
-2. In practice, the sample variance S2 can be used to estimate
-the variance $\sigma^2=Var(X)$ by performing the random experiment of drawing random sample of size n for large n Table: Values of Random Samples, Sample Mean and $Sample Variance for n=200 N X_1 X_2 \cdots X_199 X_200 X S_2 1/3 5 \cdots 2/6 3.45 2.89 2 1 4 \cdots 5/3 3.52 2.76$ . . . . . . . . . ... . . . . . . . . . . . . $99 6 2 \cdots 4 1/3.48 2.91 100 4 3 \cdots 6 2 3.51 2.85$
-
 
 $$
-Consider the uniform distribution over \{1, 2, 3, 4, 5, 6\}:
+\sigma^2=Var(X)=\frac{(1-3.5)^2+(2-3.5)^2+\cdots+(6-3.5)^2}{6}=2.9167
 $$
 
-1. In theory,
-$$
-\sigma^2=Var(X)=(1-3.5)^{2}+(2-3.5)^{2}+\cdot\cdot\cdot+(6-3.5)^{2} 6=2.9167
-$$
+2. In practice, the sample variance $S^2$ can be used to estimate the variance $\sigma^2=Var(X)$ by performing the random experiment of drawing random sample of size n for large n
 
-2. In practice, the sample variance S2 can be used to estimate
-the variance $\sigma^2=Var(X)$ by performing the random experiment of drawing random sample of size n for large n Table: Values of Random Samples, Sample Mean and $Sample Variance for n=2000 N X_1 X_2 \cdots X_1999 X_2000 X S_2 1/3 5 \cdots 2 4 3.512 2.876 2 1/6 \cdots 3 5/3.498 2.891$ . . . . . . . . . ... . . . . . . . . . . . . $99 4 2 \cdots 6 1/3.505 2.884 100 5/3 \cdots 4 2 3.501 2.879$
+Table: Values of Random Samples, Sample Mean and Sample Variance for n = 200
 
+| N | $X_1$ | $X_2$ | $\cdots$ | $X_{199}$ | $X_{200}$ | $\bar X$ | $S^2$ |
+|---|---:|---:|:---:|---:|---:|---:|---:|
+| 1 | 3 | 5 | $\cdots$ | 2 | 6 | 3.45 | 2.89 |
+| 2 | 1 | 4 | $\cdots$ | 5 | 3 | 3.52 | 2.76 |
+| $\vdots$ | $\vdots$ | $\vdots$ | $\ddots$ | $\vdots$ | $\vdots$ | $\vdots$ | $\vdots$ |
+| 99 | 6 | 2 | $\cdots$ | 4 | 1 | 3.48 | 2.91 |
+| 100 | 4 | 3 | $\cdots$ | 6 | 2 | 3.51 | 2.85 |
 
-$$
-Consider the uniform distribution over \{1, 2, 3, 4, 5, 6\}:
-$$
+Consider the uniform distribution over $\{1,2,3,4,5,6\}$:
 
 1. In theory,
+
 $$
-\sigma^2=Var(X)=(1-3.5)^{2}+(2-3.5)^{2}+\cdot\cdot\cdot+(6-3.5)^{2} 6=2.9167
+\sigma^2=Var(X)=\frac{(1-3.5)^2+(2-3.5)^2+\cdots+(6-3.5)^2}{6}=2.9167
 $$
 
-2. In practice, the sample variance S2 can be used to estimate
+2. In practice, the sample variance $S^2$ can be used to estimate the variance $\sigma^2=Var(X)$ by performing the random experiment of drawing random sample of size n for large n
+
+Table: Values of Random Samples, Sample Mean and Sample Variance for n = 2000
+
+| N | $X_1$ | $X_2$ | $\cdots$ | $X_{1999}$ | $X_{2000}$ | $\bar X$ | $S^2$ |
+|---|---:|---:|:---:|---:|---:|---:|---:|
+| 1 | 3 | 5 | $\cdots$ | 2 | 4 | 3.512 | 2.876 |
+| 2 | 1 | 6 | $\cdots$ | 3 | 5 | 3.498 | 2.891 |
+| $\vdots$ | $\vdots$ | $\vdots$ | $\ddots$ | $\vdots$ | $\vdots$ | $\vdots$ | $\vdots$ |
+| 99 | 4 | 2 | $\cdots$ | 6 | 1 | 3.505 | 2.884 |
+| 100 | 5 | 3 | $\cdots$ | 4 | 2 | 3.501 | 2.879 |
+
+Consider the uniform distribution over $\{1,2,3,4,5,6\}$:
+
+1. In theory,
+
+$$
+\sigma^2=Var(X)=\frac{(1-3.5)^2+(2-3.5)^2+\cdots+(6-3.5)^2}{6}=2.9167
+$$
+
+2. In practice, the sample variance $S^2$ can be used to estimate
 the variance $\sigma^2=Var(X)$ by performing the random experiment of drawing random sample of size n for large n
 
 
 ### Theorem 5.5-2, page 202
 
-[Theorem 5.5-2] Let $X_1, X_2, \cdots$ , Xn be random sample of size n from the normal distribution $N(\mu, \sigma^2)$ with $\sigma^2 > 0$. Then the sample mean X = 1 n Pn
+[Theorem 5.5-2] Let $X_1,X_2,\cdots,X_n$ be random sample of size n from the normal distribution $N(\mu,\sigma^2)$ with $\sigma^2>0$. Then the sample mean $\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i$ and the sample variance $S^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar X)^2$ are independent, and
 
 $$
-i=1 X_i and the sample variance S_2=1 n-1
+\frac{(n-1)S^2}{\sigma^2}=\sum_{i=1}^{n}\left(\frac{X_i-\bar X}{\sigma}\right)^2\sim \chi^2(n-1)
 $$
 
-$P_n i=1(X_i - X)^{2}$ are independent, and $(n - 1)S_2 \sigma^2=\sum_{i=1}^{n} X_i - X \sigma )^{2}\sim \chi^2 (n - 1)$ The independence of X and S2 is not proved here but deferred to Section 6.7 on page 294, and we only prove the second part.
+The independence of $\bar X$ and $S^2$ is not proved here but deferred to Section 6.7 on page 294, and we only prove the second part.
 
 
 ### Proof of Theorem 5.5-2, page 202
 
-Following the proof of $E(S_2)=\sigma^2,$ we $have n - 1 \sigma^2 S_2=\sum_{i=1}^{n} X_i - \mu \sigma )^{2} - \sum_{i=1}^{n} X - \mu \sigma )^{2} Now$ let $W=\sum_{i=1}^{n} X_i - \mu \sigma )^{2}$ , $Z=X - \mu \sigma/\sqrt\{n\}$ Then $W=(n - 1)S_2 \sigma^2+Z_2 Further$ note that $W\sim \chi^2(n), Z_2\sim \chi^2(1),$ and moreover, S2 and X are independent by assumption.
+Following the proof of $E(S^2)=\sigma^2$, we have
+
+$$
+\frac{n-1}{\sigma^2}S^2=\sum_{i=1}^{n}\left(\frac{X_i-\mu}{\sigma}\right)^2-\sum_{i=1}^{n}\left(\frac{\bar X-\mu}{\sigma}\right)^2
+$$
+
+Now let
+
+$$
+W=\sum_{i=1}^{n}\left(\frac{X_i-\mu}{\sigma}\right)^2,\quad Z=\frac{\bar X-\mu}{\sigma/\sqrt{n}}
+$$
+
+Then
+
+$$
+W=\frac{(n-1)S^2}{\sigma^2}+Z^2
+$$
+
+Further note that $W\sim \chi^2(n), Z^2\sim \chi^2(1)$, and moreover, $S^2$ and $\bar X$ are independent by assumption.
 
 
-Note that $W\sim \chi^2(n), Z_2\sim \chi^2(1), S_2$ and X are independent $E[etw ]=E[et( (n-1)S_2 \sigma^2+Z_2) ]=E[et (n-1)S_2 \sigma^2 ]E[etZ2 (1 - 2t)-n 2=E[et (n-1)S_2 \sigma^2 ] \cdot (1 - 2t)-1/2$ , $t < 1/2\Rightarrow E[et (n-1)S_2 \sigma^2 ]=(1 - 2t)-n-1/2$ , $t < 1/2\Rightarrow (n-1)S_2 \sigma^2\sim \chi^2(n - 1)$
+Note that $W\sim \chi^2(n), Z^2\sim \chi^2(1)$, $S^2$ and $\bar X$ are independent
+
+$$
+E[e^{tW}]=E\left[e^{t\left(\frac{(n-1)S^2}{\sigma^2}+Z^2\right)}\right]=E\left[e^{t\frac{(n-1)S^2}{\sigma^2}}\right]E[e^{tZ^2}]
+$$
+
+$$
+(1-2t)^{-n/2}=E\left[e^{t\frac{(n-1)S^2}{\sigma^2}}\right]\cdot(1-2t)^{-1/2},\quad t<\frac{1}{2}
+$$
+
+$$
+\Rightarrow E\left[e^{t\frac{(n-1)S^2}{\sigma^2}}\right]=(1-2t)^{-(n-1)/2},\quad t<\frac{1}{2}
+\Rightarrow \frac{(n-1)S^2}{\sigma^2}\sim \chi^2(n-1)
+$$
 
 
 ### A remark
 
-Combining Corollary 5.4-3 and Thm 5.5-2 leads to the observation: If $X_1, X_2, \cdots$ , Xn is a random sample of size $n from N(\mu, \sigma^2),$ then $\sum_{i=1}^{n} X_i - \mu \sigma )^{2}\sim \chi^2 (n), \sum_{i=1}^{n} X_i - X \sigma )^{2}\sim \chi^2 (n - 1)$ When the mean $\mu$ is replaced by the sample mean X, one degree of freedom is lost. This is because there is an additional constraint
+Combining Corollary 5.4-3 and Thm 5.5-2 leads to the observation:
+
+If $X_1,X_2,\cdots,X_n$ is a random sample of size n from $N(\mu,\sigma^2)$, then
 
 $$
-X=1 n \sum_{i=1}^{n}
+\sum_{i=1}^{n}\left(\frac{X_i-\mu}{\sigma}\right)^2\sim \chi^2(n),\quad \sum_{i=1}^{n}\left(\frac{X_i-\bar X}{\sigma}\right)^2\sim \chi^2(n-1)
 $$
 
-Xi
+When the mean $\mu$ is replaced by the sample mean $\bar X$, one degree of freedom is lost.
+This is because there is an additional constraint
+
+$$
+\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i
+$$
 
 
 ### Example 5.5-3, page 204
 
-Let X1, X2, X3, X4 be a random sample of size 4 from the normal distribution $N(76.4, 383). \sum_{i=1}^{4} (X_i - 76.4)^{2} 383\sim \chi^2 (4), \sum_{i=1}^{4} (X_i - X)^{2} 383\sim \chi^2 (3)$
+Let $X_1,X_2,X_3,X_4$ be a random sample of size 4 from the normal distribution $N(76.4,383)$.
+
+$$
+\sum_{i=1}^{4}\frac{(X_i-76.4)^2}{383}\sim \chi^2(4),\quad \sum_{i=1}^{4}\frac{(X_i-\bar X)^2}{383}\sim \chi^2(3)
+$$
 
 
 ### Student’s t Distribution
@@ -7705,13 +7848,13 @@ Let X1, X2, X3, X4 be a random sample of size 4 from the normal distribution $N(
 [Theorem 5.5-3] Let
 
 $$
-T=\int_{U}^{p}/r,
+T=\frac{Z}{\sqrt{U/r}},
 $$
 
-where $Z\sim N(0, 1), U\sim \chi^2(r),$ and Z and U are independent. Then T has a student’s t distribution
+where $Z\sim N(0,1), U\sim \chi^2(r)$, and Z and U are independent. Then T has a student’s t distribution
 
 $$
-f (t)=\Gamma(r+1/2) \sqrt{} \pir\Gamma(r 2) 1 (1+t2 r) r+1/2, t\in (-\infty, \infty),
+f(t)=\frac{\Gamma\left(\frac{r+1}{2}\right)}{\sqrt{\pi r}\Gamma\left(\frac{r}{2}\right)}\frac{1}{\left(1+\frac{t^2}{r}\right)^{(r+1)/2}},\quad t\in(-\infty,\infty),
 $$
 
 where r is called the degrees of freedom, and we simply write $T\sim t(r)$.
@@ -7719,11 +7862,16 @@ where r is called the degrees of freedom, and we simply write $T\sim t(r)$.
 
 ### Sketch of Proof of Theorem 5.5-3, page 204
 
-Since Z and U are independent, their joint pdf g(z, u) is $g(z, u)=1 / \sqrt\{2\pi\} e-z_2 2 \cdot 1 \Gamma(r 2)^{2} r 2 u r 2 -1 e-u 2$ , $z\in R, u\in [0, \infty)$
+Since Z and U are independent, their joint pdf $g(z,u)$ is
+
+$$
+g(z,u)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2}\cdot\frac{1}{\Gamma\left(\frac{r}{2}\right)2^{r/2}}u^{r/2-1}e^{-u/2},\quad z\in R,\ u\in[0,\infty)
+$$
 
 1. The cdf of T, F(t) is
+
 $$
-F(t)=P(T\le t)=P (\int_{U}^{q} r\le t)=P Z\le r U r t !
+F(t)=P(T\le t)=P\left(\frac{Z}{\sqrt{U/r}}\le t\right)=P\left(Z\le \sqrt{\frac{U}{r}}t\right)
 $$
 
 2. The pdf of T,
@@ -7734,42 +7882,49 @@ $$
 
 ### Student’s t Distribution: Heavy-tailed Distribution
 
-Student’s t distribution is a heavy tailed distribution Standard normal distribution :
+Student’s t distribution is a heavy tailed distribution
+
+Standard normal distribution :
 
 $$
-f (x)=1 / \sqrt\{2\pi\} 1 e 1/2 x_2, x\in (-\infty, \infty)
+f(x)=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^2},\quad x\in(-\infty,\infty)
 $$
 
 Students’ t distribution with r = 1 :
 
 $$
-f (x)=1 \pi(1+x_2), x\in (-\infty, \infty)
+f(x)=\frac{1}{\pi(1+x^2)},\quad x\in(-\infty,\infty)
 $$
 
 Therefore, Student’s t distribution is a better choice than the normal distribution when the data contains outliers.
 
 
-### A Student’s t RV based on Random Samples from
+### A Student’s t RV based on Random Samples from Normal Distribution
 
-Normal Distribution By using the result of Corollary 5.5-1 and Theorems 5.5-2 and 5.5-3, we can construct an important student’s t random variable. Assume that $X_1, X_2, \cdots$ , Xn is a random sample of size n from a normal distribution $N(\mu, \sigma^2)$.
+By using the result of Corollary 5.5-1 and Theorems 5.5-2 and 5.5-3, we can construct an important student’s t random variable.
 
+Assume that $X_1,X_2,\cdots,X_n$ is a random sample of size n from a normal distribution $N(\mu,\sigma^2)$.
 
-Normal Distribution Let
-
-$$
-Z=X - \mu \sigma/ \sqrt\{n\}, U=(n - 1)S_2 \sigma^2
-$$
-
-Then $Z\sim N(0, 1)$ and $U\sim \chi^2(n - 1). Since Z$ and U are independent, then
+Let
 
 $$
-T=\int_{U}^{p}/(n - 1)=X - \mu S/\sqrt\{n\}\sim t(n - 1)
+Z=\frac{\bar X-\mu}{\sigma/\sqrt{n}},\quad U=\frac{(n-1)S^2}{\sigma^2}
+$$
+
+Then $Z\sim N(0,1)$ and $U\sim \chi^2(n-1)$. Since Z and U are independent, then
+
+$$
+T=\frac{Z}{\sqrt{U/(n-1)}}=\frac{\bar X-\mu}{S/\sqrt{n}}\sim t(n-1)
 $$
 
 
 ### A remark
 
-If $X_1, \cdots$ , Xn is a random sample of size n from a normal distribution $N(\mu, \sigma^2),$ then $X - \mu \sigma/\sqrt\{n\}\sim N(0, 1), X - \mu S/\sqrt\{n\}\sim t(n - 1)$
+If $X_1,\cdots,X_n$ is a random sample of size n from a normal distribution $N(\mu,\sigma^2)$, then
+
+$$
+\frac{\bar X-\mu}{\sigma/\sqrt{n}}\sim N(0,1),\quad \frac{\bar X-\mu}{S/\sqrt{n}}\sim t(n-1)
+$$
 
 
 # Lecture 23
@@ -7779,47 +7934,62 @@ If $X_1, \cdots$ , Xn is a random sample of size n from a normal distribution $N
 
 Key concepts and/or techniques:
 
-1. Distribution of functions of $X_1, \cdots$ , Xn, which are
+1. Distribution of functions of $X_1,\cdots,X_n$, which are
 independent and normally distributed
 
 - mgf technique
 - first cdf and then pdf
 
-[Theorem 5.5-1] If $X_1, X_2, \cdots$ , Xn are n independent normal variables with means $\mu1, \mu^2, \cdots$ , $\mun$ and variances $\sigma^2 1, \sigma^2 2, \cdots$ , $\sigma^2 n$ , respectively, then Y = Pn i=1 ai Xi has the normal distribution $Y\sim N \sum_{i=1}^{n}$ ai $\mui$ , n X i=1 a2 $i \sigma^2 i$ !
+[Theorem 5.5-1] If $X_1,X_2,\cdots,X_n$ are n independent normal variables with means $\mu_1,\mu_2,\cdots,\mu_n$ and variances $\sigma_1^2,\sigma_2^2,\cdots,\sigma_n^2$, respectively, then $Y=\sum_{i=1}^{n}a_iX_i$ has the normal distribution
+
+$$
+Y\sim N\left(\sum_{i=1}^{n}a_i\mu_i,\sum_{i=1}^{n}a_i^2\sigma_i^2\right)
+$$
 
 
-[Corollary 5.5-1] If $X_1, X_2, \cdots$ , Xn is a random sample of size n from the normal distribution $N(\mu, \sigma^2),$ then the sample mean X has the following distribution $X\sim N(\mu, \sigma^2 n )\Leftrightarrow X - \mu \sigma/\sqrt\{n\}\sim N(0, 1)$
+[Corollary 5.5-1] If $X_1,X_2,\cdots,X_n$ is a random sample of size n from the normal distribution $N(\mu,\sigma^2)$, then the sample mean $\bar X$ has the following distribution
+
+$$
+\bar X\sim N\left(\mu,\frac{\sigma^2}{n}\right)\Leftrightarrow \frac{\bar X-\mu}{\sigma/\sqrt{n}}\sim N(0,1)
+$$
 
 **Definition:**
 
-Let $X_1, X_2, \cdots$ , Xn be independent and identically distributed with mean $\mu$ and $\sigma^2$. Then the sample variance is defined as $S_2=1 n - 1 \sum_{i=1}^{n} X_i - X )^{2}$ , $E(S_2 )=\sigma^2$ .
-
-
-[Theorem 5.5-2] Let $X_1, X_2, \cdots$ , Xn be random sample of size n from the normal distribution $N(\mu, \sigma^2)$. Then the sample mean X = 1 n Pn
+Let $X_1,X_2,\cdots,X_n$ be independent and identically distributed with mean $\mu$ and $\sigma^2$. Then the sample variance is defined as
 
 $$
-i=1 X_i and the sample variance S_2=1 n-1
+S^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar X)^2,\quad E(S^2)=\sigma^2.
 $$
 
-$P_n i=1(X_i -X)^{2}$ are independent, and $(n - 1)S_2 \sigma^2=\sum_{i=1}^{n} X_i - X \sigma )^{2}\sim \chi^2 (n - 1)$
+
+[Theorem 5.5-2] Let $X_1,X_2,\cdots,X_n$ be random sample of size n from the normal distribution $N(\mu,\sigma^2)$. Then the sample mean $\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i$ and the sample variance $S^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar X)^2$ are independent, and
+
+$$
+\frac{(n-1)S^2}{\sigma^2}=\sum_{i=1}^{n}\left(\frac{X_i-\bar X}{\sigma}\right)^2\sim \chi^2(n-1)
+$$
 
 
 [Student’s t distribution] Let
 
 $$
-T=\int_{U}^{p}/r
+T=\frac{Z}{\sqrt{U/r}}
 $$
 
-where $Z\sim N(0, 1), U\sim \chi^2(r),$ and Z and U are independent. Then T has a student’s t distribution, i.e., $T\sim t(r),$ where r is called the degrees of freedom. Let
+where $Z\sim N(0,1), U\sim \chi^2(r)$, and Z and U are independent. Then T has a student’s t distribution, i.e., $T\sim t(r)$, where r is called the degrees of freedom. Let
 
 $$
-Z=X - \mu \sigma/ \sqrt\{n\}, U=1 \sigma^2 \sum_{i=1}^{n} (X_i - X)^{2}=(n - 1)S_2 \sigma^2 T=\int_{U}^{p}/(n - 1)=X - \mu S/\sqrt\{n\}\sim t(n - 1)
+Z=\frac{\bar X-\mu}{\sigma/\sqrt{n}},\quad U=\frac{1}{\sigma^2}\sum_{i=1}^{n}(X_i-\bar X)^2=\frac{(n-1)S^2}{\sigma^2}
+$$
+
+$$
+T=\frac{Z}{\sqrt{U/(n-1)}}=\frac{\bar X-\mu}{S/\sqrt{n}}\sim t(n-1)
 $$
 
 
-Let $X_1, \cdots$ , Xn be a random sample of size n from a normal distribution $N(\mu, \sigma^2)$. Then we have
+Let $X_1,\cdots,X_n$ be a random sample of size n from a normal distribution $N(\mu,\sigma^2)$. Then we have
 
-- $\sum_{i=1}^{n} X_i - \mu \sigma )^{2}\sim \chi^2 (n), \sum_{i=1}^{n} X_i - X \sigma )^{2}\sim \chi^2 (n - 1) I X - \mu \sigma/\sqrt\{n\}\sim N(0, 1), X - \mu S/\sqrt\{n\}\sim t(n - 1)$
+- $$\sum_{i=1}^{n}\left(\frac{X_i-\mu}{\sigma}\right)^2\sim \chi^2(n),\quad \sum_{i=1}^{n}\left(\frac{X_i-\bar X}{\sigma}\right)^2\sim \chi^2(n-1)$$
+- $$\frac{\bar X-\mu}{\sigma/\sqrt{n}}\sim N(0,1),\quad \frac{\bar X-\mu}{S/\sqrt{n}}\sim t(n-1)$$
 
 
 ## Section 5.6 The Central Limit Theorem
@@ -7827,24 +7997,34 @@ Let $X_1, \cdots$ , Xn be a random sample of size n from a normal distribution $
 
 ### Motivation
 
-Let X be the sample mean of a random sample $X_1, X_2, \cdots$ , Xn of size $n from N(\mu, \sigma^2)$. Then for any $n, X - \mu \sigma/\sqrt\{n\}\sim N(0, 1) \Leftarrow\Rightarrow X\sim N(\mu, \sigma^2 n ) \Leftarrow\Rightarrow \sum_{i=1}^{n} X_i\sim N(n\mu, n\sigma^2$ The result can be extended to more general random distributions: as $n\to\infty$, the sequence $X-\mu \sigma/\sqrt\{n\}$ converges to N(0, 1) in some sense, which concerns the topic of convergence of sequence of random variables!
+Let $\bar X$ be the sample mean of a random sample $X_1,X_2,\cdots,X_n$ of size n from $N(\mu,\sigma^2)$. Then for any n,
+
+$$
+\frac{\bar X-\mu}{\sigma/\sqrt{n}}\sim N(0,1)\Longleftrightarrow \bar X\sim N\left(\mu,\frac{\sigma^2}{n}\right)\Longleftrightarrow \sum_{i=1}^{n}X_i\sim N(n\mu,n\sigma^2)
+$$
+
+The result can be extended to more general random distributions: as $n\to\infty$, the sequence $\frac{\bar X-\mu}{\sigma/\sqrt{n}}$ converges to $N(0,1)$ in some sense, which concerns the topic of convergence of sequence of random variables!
 
 
 ### Convergence of Sequence of Numbers
 
 **Definition:**
 
-$$
-A sequence of numbers \{an\} is said to converge to a limit a,
-$$
+A sequence of numbers $\{a_n\}$ is said to converge to a limit a,
 
 if for any $\epsilon>0$, there exists $N\in N$ such that
 
 $$
-|an - a| < \epsilon, for all n > N.
+|a_n-a|<\epsilon,\quad \text{for all }n>N.
 $$
 
-For simplicity, we write lim $n\to\infty$ an = a. How to define convergence of sequence of random variables?
+For simplicity, we write
+
+$$
+\lim_{n\to\infty}a_n=a.
+$$
+
+How to define convergence of sequence of random variables?
 
 
 ### Convergence of Sequence of Random Variables
@@ -7858,59 +8038,67 @@ Key: How to measure the closeness between two random variables?
 
 **Definition:**
 
-$$
-A sequence of random variables \{Z_n\} is said to converge
-$$
-
-in distribution, or converge weakly, or converge in law to a random variable Z, denoted by $Z_n d -\to Z,$ if lim $n\to\infty$
+A sequence of random variables $\{Z_n\}$ is said to converge in distribution, or converge weakly, or converge in law to a random variable Z, denoted by $Z_n\xrightarrow{d}Z$, if
 
 $$
-F_n(z)=F(z),
+\lim_{n\to\infty}F_n(z)=F(z),
 $$
 
-for every number $z\in R$ at which F(z) is continuous, where Fn(z) and F(z) are the cdfs of random variables Zn and Z, respectively.
+for every number $z\in R$ at which $F(z)$ is continuous, where $F_n(z)$ and $F(z)$ are the cdfs of random variables $Z_n$ and $Z$, respectively.
 
 
 ### Remark
 
-For a given z at which F(z) is continuous, let
+For a given z at which $F(z)$ is continuous, let
 
 $$
-an=F_n(z)=P(Z_n\le z) a=F(z)=P(Z\le z)
+a_n=F_n(z)=P(Z_n\le z),\quad a=F(z)=P(Z\le z)
 $$
 
-The convergence in distribution of sequence of random variables lim $n\to\infty$
+The convergence in distribution of sequence of random variables
 
 $$
-F_n(z)=F(z),
+\lim_{n\to\infty}F_n(z)=F(z),
 $$
 
-can be interpreted as the convergence of sequence of numbers lim $n\to\infty$ an = a, that is, for any $\epsilon>0$, there exists $N\in N$ such that
+can be interpreted as the convergence of sequence of numbers
 
 $$
-|P(Z_n\le z) - P(Z\le z)| < \epsilon, for all n > N.
+\lim_{n\to\infty}a_n=a,
+$$
+
+that is, for any $\epsilon>0$, there exists $N\in N$ such that
+
+$$
+|P(Z_n\le z)-P(Z\le z)|<\epsilon,\quad \text{for all }n>N.
 $$
 
 
 ### Example 1
 
-Let {Zn} be a sequence of random variables such that
+Let $\{Z_n\}$ be a sequence of random variables such that
 
 $$
-F_n(z)=1 - 1 - 1 n)nz, z > 0 0, z\le 0
+F_n(z)=
+\begin{cases}
+1-\left(1-\frac{1}{n}\right)^{nz}, & z>0,\\
+0, & z\le 0.
+\end{cases}
 $$
 
-Then prove that Zn converges in distribution to exponential
+Then prove that $Z_n$ converges in distribution to exponential
 
 $$
-distribution with \theta=1, whose cdf F(z)=0 for z\le 0 and F(z)=1 - e-z for z > 0.
+\text{distribution with }\theta=1,\text{ whose cdf }F(z)=0\text{ for }z\le 0\text{ and }F(z)=1-e^{-z}\text{ for }z>0.
 $$
 
 
-$For z\le 0, F_n(z)=F(z), for n=2, \cdots$ . For z > 0, we have lim $n\to\infty$
+For $z\le 0, F_n(z)=F(z)$, for $n=2,\cdots$.
+
+For $z>0$, we have
 
 $$
-F_n(z)=1 - \lim_{n\to\infty} 1 - 1 n)nz=1 - e-z=F(z)
+\lim_{n\to\infty}F_n(z)=1-\lim_{n\to\infty}\left(1-\frac{1}{n}\right)^{nz}=1-e^{-z}=F(z)
 $$
 
 
@@ -7918,71 +8106,120 @@ $$
 
 **CLT:**
 
-Let X be the sample mean of the random sample of size n, X1,X2 $, \cdots$ ,Xn from a distribution with a finite mean $\mu$ and a finite nonzero variance $\sigma^2,$ then as $n\to\infty$, the sequence of random variables $X-\mu \sigma/\sqrt\{n\} d -\to N(0, 1). Practical$ use of CLT: for large n,
+Let $\bar X$ be the sample mean of the random sample of size n, $X_1,X_2,\cdots,X_n$ from a distribution with a finite mean $\mu$ and a finite nonzero variance $\sigma^2$, then as $n\to\infty$, the sequence of random variables
 
-- $X-\mu \sigma/\sqrt\{n\}$ can be approximated by N(0, 1).
-- X can be approximated by $N(\mu, \sigma^2 n )$.
-- Pn i=1 Xi can be approximated by $N(n\mu, n\sigma^2)$.
+$$
+\frac{\bar X-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}N(0,1).
+$$
+
+Practical use of CLT: for large n,
+
+- $\frac{\bar X-\mu}{\sigma/\sqrt{n}}$ can be approximated by $N(0,1)$.
+- $\bar X$ can be approximated by $N\left(\mu,\frac{\sigma^2}{n}\right)$.
+- $\sum_{i=1}^{n}X_i$ can be approximated by $N(n\mu,n\sigma^2)$.
 
 ### Practical use of CLT
 
-Table: Approximate Probabilities for Large n Probability Approximation Approximate Distribution $P(a\le X-\mu \sigma/\sqrt\{n\}\le b)\approx p(a\le Y\le b) Y\sim N(0, 1) P(a\le X\le b)\approx p(a\le Y\le b) Y\sim N \mu, \sigma^2 n P(a\le P_n i=1 X_i\le b)\approx p(a\le Y\le b) Y\sim N(n\mu, n\sigma^2)$ Then recall that if $Y\sim N(\mu, \sigma^2) P(a\le Y\le b)=P( a - \mu \sigma\le Y - \mu \sigma\le b - \mu \sigma=\Phi( b - \mu \sigma ) - \Phi( a - \mu \sigma$ where $\Phi(\cdot)$ is the cdf of N(0, 1)
+Table: Approximate Probabilities for Large n
+
+| Probability Approximation | Approximate Distribution |
+|---|---|
+| $P\left(a\le \frac{\bar X-\mu}{\sigma/\sqrt{n}}\le b\right)\approx P(a\le Y\le b)$ | $Y\sim N(0,1)$ |
+| $P(a\le \bar X\le b)\approx P(a\le Y\le b)$ | $Y\sim N\left(\mu,\frac{\sigma^2}{n}\right)$ |
+| $P\left(a\le \sum_{i=1}^{n}X_i\le b\right)\approx P(a\le Y\le b)$ | $Y\sim N(n\mu,n\sigma^2)$ |
+
+Then recall that if $Y\sim N(\mu,\sigma^2)$
+
+$$
+P(a\le Y\le b)=P\left(\frac{a-\mu}{\sigma}\le \frac{Y-\mu}{\sigma}\le \frac{b-\mu}{\sigma}\right)=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right)
+$$
+
+where $\Phi(\cdot)$ is the cdf of $N(0,1)$.
 
 
 ### Example 2, page 209
 
 **Question:**
 
-Let $X_1, \cdots$ , X25 be a random sample of size n = 25 from a distribution with mean 15 and variance 4. Q1: Compute P(14.4 < X < 15.6) approximately?
+Let $X_1,\cdots,X_{25}$ be a random sample of size $n=25$ from a distribution with mean 15 and variance 4.
+
+Q1: Compute $P(14.4<\bar X<15.6)$ approximately?
 
 
-Q1: By CLT, X approximately $have N(\mu, \sigma^2 n )=N(15, 4 25=0.42)$
+Q1: By CLT, $\bar X$ approximately have
 
 $$
-P(14.4 < X < 15.6)=P(14.4 - 15 0.4 < X - 15 0.4 < 15.6 - 15 0.4=\Phi(1.5) - \Phi(-1.5)=0.9332 - (1 - 0.9332)=0.8664
+N\left(\mu,\frac{\sigma^2}{n}\right)=N\left(15,\frac{4}{25}=0.4^2\right)
+$$
+
+$$
+\begin{aligned}
+P(14.4<\bar X<15.6)
+&=P\left(\frac{14.4-15}{0.4}<\frac{\bar X-15}{0.4}<\frac{15.6-15}{0.4}\right)\\
+&=\Phi(1.5)-\Phi(-1.5)\\
+&=0.9332-(1-0.9332)\\
+&=0.8664
+\end{aligned}
 $$
 
 
 ### Example 3, page 210
 
-Let $X_1, \cdots$ , Xn be a random sample of size n from the uniform distribution U(0, 1). Recall its pdf, mean and variance are as follows:
+Let $X_1,\cdots,X_n$ be a random sample of size n from the uniform distribution $U(0,1)$.
+
+Recall its pdf, mean and variance are as follows:
 
 $$
-f (x)=1, x\in [0, 1]. E(X)=\mu=1/2, Var(X)=\sigma^2=1 12.
+f(x)=1,\quad x\in[0,1].\quad E(X)=\mu=\frac{1}{2},\quad Var(X)=\sigma^2=\frac{1}{12}.
 $$
 
 
-Consider Y = Pn i=1 Xi . Our goal is to check the difference between the pdf of Y and the pdf of its approximation $N(n\mu, n\sigma^2) from$ CLT.
+Consider $Y=\sum_{i=1}^{n}X_i$. Our goal is to check the difference between the pdf of Y and the pdf of its approximation $N(n\mu,n\sigma^2)$ from CLT.
 
 - check n = 2, pdf of Y ,
+
 $$
-g(y)=y, y\in [0, 1] 2 - y, y\in [1, 2] pdf of N(2 \cdot 1/2, 2 \cdot 1 12)=N(1, 1/6)
+g(y)=
+\begin{cases}
+y, & y\in[0,1],\\
+2-y, & y\in[1,2].
+\end{cases}
 $$
+
+pdf of $N\left(2\cdot\frac{1}{2},2\cdot\frac{1}{12}\right)=N\left(1,\frac{1}{6}\right)$
 
 - check n = 4.
 
-We sketch the derivation of the pdf of Y for n = 2. Clearly, the joint pdf of (X1, X2) is
+We sketch the derivation of the pdf of Y for n = 2.
+
+Clearly, the joint pdf of $(X_1,X_2)$ is
 
 $$
-f (x_1, x_2)=1, 0 < x_1 < 1, 0 < x_2 < 1.
+f(x_1,x_2)=1,\quad 0<x_1<1,\ 0<x_2<1.
 $$
 
 1. cdf of Y , $G(y)=P(Y\le y)=P(X_1+X_2\le y)$
 2. pdf of Y , $g(y)=G'(y)$ at which G(y) is differentiable
 
 1. cdf of Y , $G(y)=P(Y\le y)=P(X_1+X_2\le y)$
-- $y\in (0, 1), G(y)=R y 0 R y-x_1 0$ 1dx2dx1 = 1 2 y2
-- $y\in (1, 2), G(y)=R y-1 0 R 1 0$ 1dx2dx1 $+R 1 y-1 R y-x_1 0$ 1dx2dx1 $=-1+2y - 1/2$ y2
+- $y\in(0,1)$,
+  $$
+  G(y)=\int_{0}^{y}\int_{0}^{y-x_1}1dx_2dx_1=\frac{1}{2}y^2
+  $$
+- $y\in(1,2)$,
+  $$
+  G(y)=\int_{0}^{y-1}\int_{0}^{1}1dx_2dx_1+\int_{y-1}^{1}\int_{0}^{y-x_1}1dx_2dx_1=-1+2y-\frac{1}{2}y^2
+  $$
 2. pdf of Y , $g(y)=G'(y)$ at which G(y) is differentiable
-- $y\in (0, 1), g(y)=y$
-- $y\in (1, 2), g(y)=2 - y$
+- $y\in(0,1), g(y)=y$
+- $y\in(1,2), g(y)=2-y$
 
 ## Section 5.7 Approximations for Discrete Distributions
 
 
 ### Motivation
 
-By CLT, we will use normal distributions to approximate the discrete distribution of X or Pn i=1 Xi , where $X_1, \cdots$ , Xn is a random sample of size n from discrete distributions, in the sense that the pdf of the normal distribution is close to the histogram of the discrete distribution of X or Pn i=1 Xi .
+By CLT, we will use normal distributions to approximate the discrete distribution of $\bar X$ or $\sum_{i=1}^{n}X_i$, where $X_1,\cdots,X_n$ is a random sample of size n from discrete distributions, in the sense that the pdf of the normal distribution is close to the histogram of the discrete distribution of $\bar X$ or $\sum_{i=1}^{n}X_i$.
 
 
 ### Histogram for Discrete Distribution
@@ -7990,15 +8227,25 @@ By CLT, we will use normal distributions to approximate the discrete distributio
 Consider a discrete RV Y with pmf f (y) : $S\to (0, 1]$ with
 
 $$
-S=\{0, 1, \cdots, n\}.Then the histogram for Y is h(y)=f (k), y\in (k - 1/2, k+1/2), k=0, 1, \cdots, n
+S=\{0,1,\cdots,n\}.
 $$
 
-$For k=0, 1, \cdots$ , n, P(Y = k) = f (k) corresponds to the area of the rectangle with a height of P(Y = k) and a base of length 1 centered at k.
+Then the histogram for Y is
+
+$$
+h(y)=f(k),\quad y\in\left(k-\frac{1}{2},k+\frac{1}{2}\right),\quad k=0,1,\cdots,n
+$$
+
+For $k=0,1,\cdots,n$, $P(Y=k)=f(k)$ corresponds to the area of the rectangle with a height of $P(Y=k)$ and a base of length 1 centered at k.
 
 
-### Approximate Discrete Distribution by Continuous
+### Approximate Discrete Distribution by Continuous Distribution
 
-Distribution Key idea: The area below the histogram corresponds to probability, which make the histogram has similar property as the pdf of continuous distribution. Key usage: If it is possible to find a continuous distribution with pdf ”close” to the histogram of the discrete distribution, then we can compute the probability of discrete distribution approximately by using the continuous distribution. However, there is a catch, which is called the half-unit correction!
+Key idea: The area below the histogram corresponds to probability, which make the histogram has similar property as the pdf of continuous distribution.
+
+Key usage: If it is possible to find a continuous distribution with pdf ”close” to the histogram of the discrete distribution, then we can compute the probability of discrete distribution approximately by using the continuous distribution.
+
+However, there is a catch, which is called the half-unit correction!
 
 
 # Lecture 24
@@ -8011,44 +8258,70 @@ Key concepts and/or techniques:
 1. Convergence of sequence of RVs
 - convergence in distribution
 2. CLT: from random samples drawn from a distribution with
-finite mean and finite variance $\sigma^2 > 0 X - \mu \sigma/\sqrt\{n\} d -\to N(0, 1)$
+finite mean and finite variance $\sigma^2>0$
+
+$$
+\frac{\bar X-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}N(0,1)
+$$
 
 3. Application of CLT:
-- $X-\mu \sigma/\sqrt\{n\}$ can be approximated by N(0, 1).
-- X can be approximated by $N(\mu, \sigma^2 n )$.
--  Pn i=1 Xi can be approximated by $N(n\mu, n\sigma^2 )$.
+- $\frac{\bar X-\mu}{\sigma/\sqrt{n}}$ can be approximated by $N(0,1)$.
+- $\bar X$ can be approximated by $N\left(\mu,\frac{\sigma^2}{n}\right)$.
+- $\sum_{i=1}^{n}X_i$ can be approximated by $N(n\mu,n\sigma^2)$.
 4. Histogram of and Approximation for discrete distribution
 
 Convergence in distribution
 
-$$
-A sequence of random variables \{Z_n\} is said to converge
-$$
-
-in distribution, or converge weakly, or converge in law to a random variable Z, denoted by $Z_n d -\to Z,$ if lim $n\to\infty$
+A sequence of random variables $\{Z_n\}$ is said to converge in distribution, or converge weakly, or converge in law to a random variable Z, denoted by $Z_n\xrightarrow{d}Z$, if
 
 $$
-F_n(z)=F(z),
+\lim_{n\to\infty}F_n(z)=F(z),
 $$
 
-for every number $z\in R$ at which F(z) is continuous, where Fn(z) and F(z) are the cdfs of random variables Zn and Z, respectively. Note: convergence of sequence of numbers.
+for every number $z\in R$ at which $F(z)$ is continuous, where $F_n(z)$ and $F(z)$ are the cdfs of random variables $Z_n$ and Z, respectively.
+
+Note: convergence of sequence of numbers.
 
 
 **CLT:**
 
-Let X be the sample mean of the random sample of size n, X1,X2 $, \cdots$ ,Xn from a distribution with a finite mean $\mu$ and a finite nonzero variance $\sigma^2,$ then as $n\to\infty$, the random variable $X-\mu \sigma/\sqrt\{n\}$ converge in distribution to N(0, 1). Practical use of CLT: for large n,
+Let $\bar X$ be the sample mean of the random sample of size n, $X_1,X_2,\cdots,X_n$ from a distribution with a finite mean $\mu$ and a finite nonzero variance $\sigma^2$, then as $n\to\infty$, the random variable $\frac{\bar X-\mu}{\sigma/\sqrt{n}}$ converge in distribution to $N(0,1)$.
 
-- $X-\mu \sigma/\sqrt\{n\}$ can be approximated by N(0, 1).
-- X can be approximated by $N(\mu, \sigma^2 n )$.
--  Pn i=1 Xi can be approximated by $N(n\mu, n\sigma^2)$.
+Practical use of CLT: for large n,
 
-Table: Approximate Probabilities for Large n Probability Approximation Approximate Distribution $P(a\le X-\mu \sigma/\sqrt\{n\}\le b)\approx P(a\le Z\le b) Z\sim N(0, 1) P(a\le X\le b)\approx P(a\le Z\le b) Z\sim N \mu, \sigma^2 n P(a\le P_n i=1 X_i\le b)\approx P(a\le Z\le b) Z\sim N(n\mu, n\sigma^2)$ Then recall that if $Z\sim N(\mu, \sigma^2) P(a\le Z\le b)=P( a - \mu \sigma\le \int_{\mu}^{-} \sigma\le b - \mu \sigma=\Phi( b - \mu \sigma ) - \Phi( a - \mu \sigma$ where $\Phi(\cdot)$ is the cdf of N(0, 1)
+- $\frac{\bar X-\mu}{\sigma/\sqrt{n}}$ can be approximated by $N(0,1)$.
+- $\bar X$ can be approximated by $N\left(\mu,\frac{\sigma^2}{n}\right)$.
+- $\sum_{i=1}^{n}X_i$ can be approximated by $N(n\mu,n\sigma^2)$.
 
+Table: Approximate Probabilities for Large n
 
-Histogram of and Approximation for discrete distribution Consider a discrete RV Y with pmf f (y) : $S\to (0, 1]$ with
+| Probability Approximation | Approximate Distribution |
+|---|---|
+| $P\left(a\le \frac{\bar X-\mu}{\sigma/\sqrt{n}}\le b\right)\approx P(a\le Z\le b)$ | $Z\sim N(0,1)$ |
+| $P(a\le \bar X\le b)\approx P(a\le Z\le b)$ | $Z\sim N\left(\mu,\frac{\sigma^2}{n}\right)$ |
+| $P\left(a\le \sum_{i=1}^{n}X_i\le b\right)\approx P(a\le Z\le b)$ | $Z\sim N(n\mu,n\sigma^2)$ |
+
+Then recall that if $Z\sim N(\mu,\sigma^2)$
 
 $$
-S=\{0, 1, \cdots, n\}.Then the histogram for Y is h(y)=f (k), y\in (k - 1/2, k+1/2), k=0, 1, \cdots, n
+P(a\le Z\le b)=P\left(\frac{a-\mu}{\sigma}\le \frac{Z-\mu}{\sigma}\le \frac{b-\mu}{\sigma}\right)=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right)
+$$
+
+where $\Phi(\cdot)$ is the cdf of $N(0,1)$.
+
+
+Histogram of and Approximation for discrete distribution
+
+Consider a discrete RV Y with pmf $f(y):S\to(0,1]$ with
+
+$$
+S=\{0,1,\cdots,n\}.
+$$
+
+Then the histogram for Y is
+
+$$
+h(y)=f(k),\quad y\in\left(k-\frac{1}{2},k+\frac{1}{2}\right),\quad k=0,1,\cdots,n
 $$
 
 The area below the histogram corresponds to probability, which make the histogram has similar property as the pdf of continuous distribution. If it is possible to find a continuous distribution with pdf ”close” to the histogram of the discrete distribution, then we can compute the probability of discrete distribution approximately by using the continuous distribution.
@@ -8056,49 +8329,79 @@ The area below the histogram corresponds to probability, which make the histogra
 
 ### Half-unit correction for continuity
 
-Now, let Y = Pn i=1 Xi , where $X_1, \cdots$ , Xn are i.i.d. random sample drawn from discrete distribution with mean $\mu$ and variance $\sigma^2,$ then
+Now, let $Y=\sum_{i=1}^{n}X_i$, where $X_1,\cdots,X_n$ are i.i.d. random sample drawn from discrete distribution with mean $\mu$ and variance $\sigma^2$, then
 
 $$
-P(Y=k)\approx P(k - 1/2\le Z\le k+1/2)
+P(Y=k)\approx P\left(k-\frac{1}{2}\le Z\le k+\frac{1}{2}\right)
 $$
 
-discrete RV approximated by continuous RV pmf f (y) by CLT for large n, Y = Pn i=1 Xi can be approximated by $Z\sim N(n\mu, n\sigma^2)$ in the sense that the pdf of Z is close to the histogram of Y hard to calculate easy to calculate
+discrete RV approximated by continuous RV
+
+pmf $f(y)$
+
+by CLT for large n, $Y=\sum_{i=1}^{n}X_i$ can be approximated by $Z\sim N(n\mu,n\sigma^2)$ in the sense that the pdf of Z is close to the histogram of Y
+
+hard to calculate easy to calculate
 
 
 ### Binomial distribution
 
-Let $X_1, \cdots$ , Xn be a random sample of size n from Bernoulli distribution b(1, p), whose mean is p and variance $p(1 - p)$. Then
+Let $X_1,\cdots,X_n$ be a random sample of size n from Bernoulli distribution $b(1,p)$, whose mean is p and variance $p(1-p)$. Then
 
 $$
-Y=\sum_{i=1}^{n}
+Y=\sum_{i=1}^{n}X_i\sim b(n,p)
 $$
 
-$X_i\sim b(n, p)$ with mean np and variance $np(1 - p)$. To calculate P(Y = k) by definition, i.e.,
+with mean np and variance $np(1-p)$.
+
+To calculate $P(Y=k)$ by definition, i.e.,
 
 $$
-P(Y=k)=n k
+P(Y=k)=\binom{n}{k}p^k(1-p)^{n-k}
 $$
 
-$pk(1 - p)n-k$ is complicated.
+is complicated.
 
 
-Now we try to calculate P(Y = k) by CLT, $Y /n - p p p(1 - p)/n d -\to N(0, 1) For$ sufficiently large n , $Y\sim b(n, p)$ can be approximated by $Z\sim N(np, np(1 - p))$ and thus probability for b(n, p) can be approximated by that $for N(np, np(1 - p))$.
+Now we try to calculate $P(Y=k)$ by CLT,
+
+$$
+\frac{Y/n-p}{\sqrt{p(1-p)/n}}\xrightarrow{d}N(0,1)
+$$
+
+For sufficiently large n,
+
+$$
+Y\sim b(n,p)\text{ can be approximated by }Z\sim N(np,np(1-p))
+$$
+
+and thus probability for $b(n,p)$ can be approximated by that for $N(np,np(1-p))$.
 
 
 $$
-P(Y=k)\approx P(k - 1/2\le Z\le k+1/2) \uparrow \uparrow f (k)=n!
+P(Y=k)\approx P\left(k-\frac{1}{2}\le Z\le k+\frac{1}{2}\right)
 $$
 
-$k!(n-k)! pk(1 - p)n-k Z\sim N(np, np(1 - p)) for$ large $n P(k - 1/2\le Z\le k+1/2 )=P k - 1/2 -$ np $p np(1 - p)\le Z -$ np $p np(1 - p)\le k+1/2 -$ np $p np(1 - p)$ ! $=\Phi k+1/2 -$ np $p np(1 - p)$ ! $- \Phi k - 1/2 -$ np $p np(1 - p)$ ! , $\Phi(\cdot)$ is the cdf for N(0, 1)
+$$
+f(k)=\frac{n!}{k!(n-k)!}p^k(1-p)^{n-k},\quad Z\sim N(np,np(1-p))\text{ for large }n
+$$
+
+$$
+\begin{aligned}
+P\left(k-\frac{1}{2}\le Z\le k+\frac{1}{2}\right)
+&=P\left(\frac{k-\frac{1}{2}-np}{\sqrt{np(1-p)}}\le \frac{Z-np}{\sqrt{np(1-p)}}\le \frac{k+\frac{1}{2}-np}{\sqrt{np(1-p)}}\right)\\
+&=\Phi\left(\frac{k+\frac{1}{2}-np}{\sqrt{np(1-p)}}\right)-\Phi\left(\frac{k-\frac{1}{2}-np}{\sqrt{np(1-p)}}\right),
+\end{aligned}
+$$
+
+$\Phi(\cdot)$ is the cdf for $N(0,1)$.
 
 
 ### Example 1, page 216
 
 **Question:**
 
-$$
-Assume Y\sim b(10, 0.5). Q: P(3\le Y < 6)?
-$$
+Assume $Y\sim b(10,0.5)$. Q: $P(3\le Y<6)$?
 
 1. By definition,
 $$
@@ -8106,11 +8409,24 @@ P(3\le Y < 6)=\sum_{k=3}^{5} P(Y=k)=\sum_{k=3}^{5} f (k)=0.5683
 $$
 
 2. By CLT, Y =
-P10 i=1 Xi , $X_1, \cdots$ , X10 are i.i.d. $from b(1, 0.5) Y\sim b(10, 0.5)$ can be approximated by $Z\sim N(np, np(1 - p))=N(5, 2.5)$
+
+$$
+\sum_{i=1}^{10}X_i,
+$$
+
+$X_1,\cdots,X_{10}$ are i.i.d. from $b(1,0.5)$.
+
+$Y\sim b(10,0.5)$ can be approximated by $Z\sim N(np,np(1-p))=N(5,2.5)$
 
 
 $$
-P(3\le Y < 6)=\sum_{k=3}^{5} P(Y=k)\approx \sum_{k=3}^{5} P(k - 1/2\le Z\le k+1/2=P(2.5\le Z\le 5.5)=P(2.5 - 5 \sqrt\{2\}.5\le \int_{5}^{-} \sqrt\{2\}.5\le 5.5 - 5 \sqrt\{2\}.5=\Phi(0.316) - \Phi(-1.581)
+\begin{aligned}
+P(3\le Y<6)
+&=\sum_{k=3}^{5}P(Y=k)\approx\sum_{k=3}^{5}P\left(k-\frac{1}{2}\le Z\le k+\frac{1}{2}\right)\\
+&=P(2.5\le Z\le 5.5)\\
+&=P\left(\frac{2.5-5}{\sqrt{2.5}}\le \frac{Z-5}{\sqrt{2.5}}\le \frac{5.5-5}{\sqrt{2.5}}\right)\\
+&=\Phi(0.316)-\Phi(-1.581)
+\end{aligned}
 $$
 
 $\approx 0.6240 - 0.0570=0.5670$.
@@ -8118,28 +8434,52 @@ $\approx 0.6240 - 0.0570=0.5670$.
 
 ### Example 2, page 217
 
-Let $X_1, X_2, \cdots$ , X20 be a random sample of size 20 drawn from Poisson distribution with mean and variance $\lambda=1$. Then Q1. what is the distribution of Y = P20
+Let $X_1,X_2,\cdots,X_{20}$ be a random sample of size 20 drawn from Poisson distribution with mean and variance $\lambda=1$. Then
+
+Q1. what is the distribution of $Y=\sum_{i=1}^{20}X_i$?
+
+Q2. find $P(16<Y\le 21)$ approximately?
+
+Q1: Recall that the mgf of Poisson distribution with mean $\lambda>0$ is
 
 $$
-i=1 X_i ?
+M(t)=e^{\lambda(e^t-1)},\quad t\in R
 $$
 
-Q2. $find P(16 < Y\le 21)$ approximately? Q1: Recall that the mgf of Poisson distribution with mean $\lambda > 0$ is
+Then by Theorem 5.4-1, the mgf of Y, $M_Y(t)$ takes the form of
 
 $$
-M(t)=e\lambda(et -1), t\in R
+M_Y(t)=\prod_{i=1}^{20}e^{(e^t-1)}=e^{20(e^t-1)},
 $$
 
-Then by Theorem 5.4-1, the mgf of Y , MY (t) takes the form of $MY (t)=20 Y i=1 e(et -1)=e20(et -1)$ , implying that Y has a Poisson distribution with mean equal to 20. Therefore, $P(16 < Y\le 21)=P_21 x=17$ 20x $e-20$ x! = 0.4226.
+implying that Y has a Poisson distribution with mean equal to 20.
 
-
-Q2: Let $X_1, X_2, \cdots$ , Xn be a random sample of size n from the Poisson distribution with mean and variance $\lambda=1$. Then by CLT, $Y /n - 1 1/ \sqrt\{n\} d -\to N(0, 1)$. Therefore, for large n, Y can be approximated by $Z\sim N(n, n)$. When n = 20,
+Therefore,
 
 $$
-P(16 < Y\le 21)=\sum_{k=17}^{21} P(Y=k)\approx \sum_{k=17}^{21} P(k - 1/2\le Z\le k+1/2\approx P(16.5\le Z\le 21.5)=P 16.5 - 20 \sqrt\{20\}\le \int_{20}^{-} \sqrt\{20\}\le 21.5 - 20 \sqrt\{20\}
+P(16<Y\le 21)=\sum_{x=17}^{21}\frac{20^xe^{-20}}{x!}=0.4226.
 $$
 
-$\approx \Phi(0.335) - \Phi(-0.783)=0.4142$
+
+Q2: Let $X_1,X_2,\cdots,X_n$ be a random sample of size n from the Poisson distribution with mean and variance $\lambda=1$. Then by CLT,
+
+$$
+\frac{Y/n-1}{1/\sqrt{n}}\xrightarrow{d}N(0,1).
+$$
+
+Therefore, for large n, Y can be approximated by $Z\sim N(n,n)$.
+
+When n = 20,
+
+$$
+\begin{aligned}
+P(16<Y\le 21)
+&=\sum_{k=17}^{21}P(Y=k)\approx\sum_{k=17}^{21}P\left(k-\frac{1}{2}\le Z\le k+\frac{1}{2}\right)\\
+&\approx P(16.5\le Z\le 21.5)\\
+&=P\left(\frac{16.5-20}{\sqrt{20}}\le \frac{Z-20}{\sqrt{20}}\le \frac{21.5-20}{\sqrt{20}}\right)\\
+&\approx \Phi(0.335)-\Phi(-0.783)=0.4142
+\end{aligned}
+$$
 
 
 ## Section 5.8 Chebyshev’s Inequality and Convergence in
@@ -8149,7 +8489,9 @@ Probability
 
 ### Motivation
 
-CLT: given a random sample of size n, say $X_1, \cdots$ , Xn, from a random distribution (the distribution may be unknown) with its mean and variance known, it is possible to compute approximately the probability of events for X or Pn i=1 Xi . Chebyshev’s inequality: given a RV X (whose distribution may be unknown) with its mean and variance known, it is possible to compute approximately the probability of events for X.
+CLT: given a random sample of size n, say $X_1,\cdots,X_n$, from a random distribution (the distribution may be unknown) with its mean and variance known, it is possible to compute approximately the probability of events for $\bar X$ or $\sum_{i=1}^{n}X_i$.
+
+Chebyshev’s inequality: given a RV X (whose distribution may be unknown) with its mean and variance known, it is possible to compute approximately the probability of events for X.
 
 
 ### Theorem 5.8-1 [Chebyshev’s inequality]
@@ -8159,58 +8501,68 @@ CLT: given a random sample of size n, say $X_1, \cdots$ , Xn, from a random dist
 If a RV X has a finite mean $\mu$ and finite nonzero variance $\sigma^2,$ then for every $k\ge 1,$
 
 $$
-P(|X - \mu|\ge k\sigma)\le 1 k2
+P(|X-\mu|\ge k\sigma)\le \frac{1}{k^2}
 $$
 
 
 ### Proof of Theorem 5.8-1
 
-Consider the discrete RV case. Let f (x) : $S\to (0, 1]$ be the pmf. $\sigma^2=E[(X - \mu)^{2} ]=\sum_{x\in S} (x - \mu)^{2} f (x)=\sum_{x\in A} (x - \mu)^{2} f (x)+\sum_{x\in A}' (x - \mu)^{2} f (x)$ where
+Consider the discrete RV case. Let $f(x):S\to(0,1]$ be the pmf.
 
 $$
-A=\{x||x - \mu|\ge k\sigma\}
+\sigma^2=E[(X-\mu)^2]=\sum_{x\in S}(x-\mu)^2f(x)=\sum_{x\in A}(x-\mu)^2f(x)+\sum_{x\in A'}(x-\mu)^2f(x)
+$$
+
+where
+
+$$
+A=\{x||x-\mu|\ge k\sigma\}
 $$
 
 
-$Since \sum_{x\in A}' (x - \mu)^{2} f (x)\ge 0 \sigma^2\ge \sum_{x\in A} (x - \mu)^{2} f (x)\ge$ k2 $\sigma^2 \sum_{x\in A}$
+Since
 
 $$
-f (x)=k2 \sigma^2 P(X\in A)
+\sum_{x\in A'}(x-\mu)^2f(x)\ge 0
+$$
+
+$$
+\sigma^2\ge \sum_{x\in A}(x-\mu)^2f(x)\ge k^2\sigma^2\sum_{x\in A}f(x)=k^2\sigma^2P(X\in A)
 $$
 
 
 ### Corollary 5.8-1, Page 222
 
-Corollary 5.8-1(Chebyshev’s inequality) If a RV X has a finite mean $\mu$ and finite nonzero variance $\sigma^2,$ then for any $\epsilon>0$,
+Corollary 5.8-1(Chebyshev’s inequality)
+
+If a RV X has a finite mean $\mu$ and finite nonzero variance $\sigma^2$, then for any $\epsilon>0$,
 
 $$
-P(|X - \mu|\ge \epsilon)\le \sigma^2 \epsilon^2
+P(|X-\mu|\ge \epsilon)\le \frac{\sigma^2}{\epsilon^2}
 $$
 
 
 ### Graphical Interpretation of Cheybshev’s Inequality
 
-This links to the interpretation of $\sigma^2: a$ measure of dispersion of the values that X can take with respect to its mean $\mu$.
+This links to the interpretation of $\sigma^2$: a measure of dispersion of the values that X can take with respect to its mean $\mu$.
 
 
 ### Example 1, page 222
 
-Let X be a RV with mean $\mu=25$ and variance $\sigma^2=16$. Question: Find a lower bound for P(17 < X < 33) and an upper
+Let X be a RV with mean $\mu=25$ and variance $\sigma^2=16$.
 
-$$
-bound for P(|X - 25|\ge 12).
-$$
+Question: Find a lower bound for $P(17<X<33)$ and an upper bound for $P(|X-25|\ge 12)$.
 
 Lower bound for:
 
 $$
-P(17 < X < 33)=1 - P(|X - \mu|\ge 2\sigma)\ge 1 - 1 4
+P(17<X<33)=1-P(|X-\mu|\ge 2\sigma)\ge 1-\frac{1}{4}
 $$
 
 Upper bound for:
 
 $$
-P(|X - 25|\ge 12)=P(|X - \mu|\ge 3\sigma)\le 1 9
+P(|X-25|\ge 12)=P(|X-\mu|\ge 3\sigma)\le \frac{1}{9}
 $$
 
 Note: X is arbitrary!
@@ -8220,38 +8572,34 @@ Note: X is arbitrary!
 
 **Definition:**
 
-$$
-A sequence of RVs \{Z_n\} is said to converge in probability to
-$$
-
-a RV Z, often denoted by, $Z_n p -\to Z,$ if for any $\epsilon>0$, lim $n\to\infty$
+A sequence of RVs $\{Z_n\}$ is said to converge in probability to a RV Z, often denoted by, $Z_n\xrightarrow{p}Z$, if for any $\epsilon>0$,
 
 $$
-P(|Z_n - Z|\ge \epsilon)=0.
+\lim_{n\to\infty}P(|Z_n-Z|\ge \epsilon)=0.
 $$
 
 
 ### Example 1
 
-Assume that Zn has an exponential distribution with $\theta=1/n, n=1, 2, \cdots$ . Then show that $Z_n p -\to 0,$ i.e., the sequence of RVs
+Assume that $Z_n$ has an exponential distribution with $\theta=1/n, n=1,2,\cdots$. Then show that $Z_n\xrightarrow{p}0$, i.e., the sequence of RVs
 
 $$
-\{Z_n\} converges in probability to Z=0.
+\{Z_n\}\text{ converges in probability to }Z=0.
 $$
 
 First, recall that the pdf of an exponential distribution with $\theta$ is
 
 $$
-f (x)=1 \theta e- x \theta, x\ge 0.
+f(x)=\frac{1}{\theta}e^{-x/\theta},\quad x\ge 0.
 $$
 
-Then for any $\epsilon>0$, lim $n\to\infty$
+Then for any $\epsilon>0$,
 
 $$
-P |Z_n - 0|\ge \epsilon=\lim_{n\to\infty} P Z_n\ge \epsilon=\lim_{n\to\infty} e-n\epsilon=0,
+\lim_{n\to\infty}P(|Z_n-0|\ge \epsilon)=\lim_{n\to\infty}P(Z_n\ge \epsilon)=\lim_{n\to\infty}e^{-n\epsilon}=0,
 $$
 
-where the first equation is true because $Z_n\ge 0,$ and the second equation is obtained by using the fact that Zn has an exponential distribution with $\theta=1/n$.
+where the first equation is true because $Z_n\ge 0$, and the second equation is obtained by using the fact that $Z_n$ has an exponential distribution with $\theta=1/n$.
 
 
 # Lecture 25
@@ -8262,65 +8610,76 @@ where the first equation is true because $Z_n\ge 0,$ and the second equation is 
 Key concepts and/or techniques:
 
 1. Half-unit correction for continuity
+
 $$
-P(Y=k)\approx P(k - 1/2 < Y < k+1/2
+P(Y=k)\approx P\left(k-\frac{1}{2}<Y<k+\frac{1}{2}\right)
 $$
 
 2. Chebyshev’s inequality: If the RV X has a finite mean $\mu$ and
-finite nonzero variance $\sigma^2,$ then for every $k\ge 1,$
+finite nonzero variance $\sigma^2$, then for every $k\ge 1$,
 
 $$
-P(|X - \mu|\ge k\sigma)\le 1 k2
+P(|X-\mu|\ge k\sigma)\le \frac{1}{k^2}
 $$
 
 3. Convergence of sequence of random variables is defined
-through convergence of sequence of numbers, i.e., lim$n\to\infty$ an = a
-
-- convergence in distribution $(Z_n d -\to Z)$: an $=P(Z_n\le z)$ and $a=P(Z\le z),$ where $P(Z\le z)$ is continuous
-- convergence in probability $(Z_n p -$
-$$
-\to Z): an=P(|Z_n - Z|\ge \epsilon) and a=0, for any \epsilon>0
-$$
-
-
-Half-unit correction for continuity Now, if Y = Pn i=1 Xi , where $X_1, \cdots$ , Xn are i.i.d. random sample drawn from discrete distributions with mean $\mu$ and variance $\sigma^2$.
+through convergence of sequence of numbers, i.e.,
 
 $$
-P(Y=k)\approx P(k - 1/2 < Y < k+1/2)
+\lim_{n\to\infty}a_n=a
 $$
 
-discrete RV approximate by continuous RV pmf f (y) by CLT for large n, Y can be approximated by $N(n\mu, n\sigma^2)$ in the sense that the pdf of the normal distribution is close to the histogram of Y hard to calculate easy to calculate
+- convergence in distribution $(Z_n\xrightarrow{d}Z)$: $a_n=P(Z_n\le z)$ and $a=P(Z\le z)$, where $P(Z\le z)$ is continuous
+- convergence in probability $(Z_n\xrightarrow{p}Z)$: $a_n=P(|Z_n-Z|\ge \epsilon)$ and $a=0$, for any $\epsilon>0$
 
+Half-unit correction for continuity
 
-[Chebyshev’s inequality] If the RV X has a finite mean $\mu$ and finite nonzero variance $\sigma^2,$ then for every $k\ge 1,$
-
-$$
-P(|X - \mu|\ge k\sigma)\le 1 k2
-$$
-
-If $\epsilon$ $=k\sigma,$ then
+Now, if $Y=\sum_{i=1}^{n}X_i$, where $X_1,\cdots,X_n$ are i.i.d. random sample drawn from discrete distributions with mean $\mu$ and variance $\sigma^2$.
 
 $$
-P(|X - \mu|\ge \epsilon)\le \sigma^2 \epsilon^2
+P(Y=k)\approx P\left(k-\frac{1}{2}<Y<k+\frac{1}{2}\right)
+$$
+
+discrete RV approximate by continuous RV
+
+pmf $f(y)$
+
+by CLT for large n, Y can be approximated by $N(n\mu,n\sigma^2)$ in the sense that the pdf of the normal distribution is close to the histogram of Y
+
+hard to calculate easy to calculate
+
+
+[Chebyshev’s inequality] If the RV X has a finite mean $\mu$ and finite nonzero variance $\sigma^2$, then for every $k\ge 1$,
+
+$$
+P(|X-\mu|\ge k\sigma)\le \frac{1}{k^2}
+$$
+
+If $\epsilon=k\sigma$, then
+
+$$
+P(|X-\mu|\ge \epsilon)\le \frac{\sigma^2}{\epsilon^2}
 $$
 
 
 **Definition:**
 
-$$
-A sequence of RVs \{Z_n\} is said to converge in probability to
-$$
-
-a RV Z, often denoted by, $Z_n p -\to Z,$ if for any $\epsilon>0$, lim $n\to\infty$
+A sequence of RVs $\{Z_n\}$ is said to converge in probability to a RV Z, often denoted by, $Z_n\xrightarrow{p}Z$, if for any $\epsilon>0$,
 
 $$
-P(|Z_n - Z|\ge \epsilon)=0.
+\lim_{n\to\infty}P(|Z_n-Z|\ge \epsilon)=0.
 $$
 
 
 ### Theorem [Law of Large Number]
 
-Theorem (Law of Large Numbers) Let $X_1, X_2, \cdots$ , Xn be a random sample of size n drawn from a distribution with finite mean $\mu$ and finite nonzero variance, and let X be the sample mean. Then $X p -\to \mu,$ i.e., for any $\epsilon>0$, lim $n\to\infty$ $P X - \mu\ge$ $\epsilon$ = 0
+Theorem (Law of Large Numbers)
+
+Let $X_1,X_2,\cdots,X_n$ be a random sample of size n drawn from a distribution with finite mean $\mu$ and finite nonzero variance, and let $\bar X$ be the sample mean. Then $\bar X\xrightarrow{p}\mu$, i.e., for any $\epsilon>0$,
+
+$$
+\lim_{n\to\infty}P(|\bar X-\mu|\ge \epsilon)=0
+$$
 
 
 ### Proof of Law of Large Number
@@ -8328,20 +8687,30 @@ Theorem (Law of Large Numbers) Let $X_1, X_2, \cdots$ , Xn be a random sample of
 Note that
 
 $$
-E(X)=\mu, Var(X)=1 n \sigma^2
+E(\bar X)=\mu,\quad Var(\bar X)=\frac{1}{n}\sigma^2
 $$
 
 By the Chebyshev’s inequality, i.e., Corollary 5.8-1, for every $\epsilon>0$.
 
 $$
-P(|X - \mu|\ge \epsilon)\le 1 \epsilon^2 \sigma^2 n
+P(|\bar X-\mu|\ge \epsilon)\le \frac{1}{\epsilon^2}\frac{\sigma^2}{n}
 $$
 
 
-Taking limits on both sides yield $0\le lim$ $n\to\infty$
+Taking limits on both sides yield
 
 $$
-P(|X - \mu|\ge \epsilon)\le \lim_{n\to\infty} \sigma^2 \epsilon^2n=0\Rightarrow \lim_{n\to\infty} P(|X - \mu|\ge \epsilon)=0 or equivalently \lim_{n\to\infty} P(|X - \mu| < \epsilon)=1
+0\le \lim_{n\to\infty}P(|\bar X-\mu|\ge \epsilon)\le \lim_{n\to\infty}\frac{\sigma^2}{\epsilon^2n}=0
+$$
+
+$$
+\Rightarrow \lim_{n\to\infty}P(|\bar X-\mu|\ge \epsilon)=0
+$$
+
+or equivalently
+
+$$
+\lim_{n\to\infty}P(|\bar X-\mu|<\epsilon)=1
 $$
 
 
@@ -8350,19 +8719,22 @@ $$
 
 ### Motivation
 
-Binomial distribution b(n, p) can be approximated by the Poisson distribution with $\lambda=$ np when n is large and p is fairly small:
+Binomial distribution $b(n,p)$ can be approximated by the Poisson distribution with $\lambda=np$ when n is large and p is fairly small:
 
 - the approximation is good if $n\ge 20$ and $p\le 0.05$
 - the approximation is very good if $n\ge 100$ and $p\le 0.01$
-- the approximation becomes better with larger n and smaller p Recall the pmf of b(n, p) is
-$$
-f (x)=n x px (1 - p)n-x, x=0, 1, \cdots, n
-$$
+- the approximation becomes better with larger n and smaller p
 
-and the pmf of $Possion(\lambda)$ is
+Recall the pmf of $b(n,p)$ is
 
 $$
-f (x)=\lambdax e-\lambda x!, x=0, 1, \cdots
+f(x)=\binom{n}{x}p^x(1-p)^{n-x},\quad x=0,1,\cdots,n
+$$
+
+and the pmf of $Poisson(\lambda)$ is
+
+$$
+f(x)=\frac{\lambda^xe^{-\lambda}}{x!},\quad x=0,1,\cdots
 $$
 
 
@@ -8370,29 +8742,34 @@ $$
 
 **Question:**
 
-Let $Y\sim b(50, 1/25). Q: P(Y\le 1)$?
+Let $Y\sim b(50,1/25)$. Q: $P(Y\le 1)$?
 
 1. By definition,
 $$
-P(Y\le 1)=P(Y=0)+P(Y=1)=24 25)^{50}+50 1 25) (24 25)^{49}=0.4
+P(Y\le 1)=P(Y=0)+P(Y=1)=\left(\frac{24}{25}\right)^{50}+50\left(\frac{1}{25}\right)\left(\frac{24}{25}\right)^{49}=0.4
 $$
 
-2. By approximation with Poisson distribution $\lambda=$ np = 2
-$P(Y\le 1)\approx 20e-2$ 0! $+21e-2$ 1! $=3e-2=0.406$
+2. By approximation with Poisson distribution $\lambda=np=2$
+
+$$
+P(Y\le 1)\approx \frac{2^0e^{-2}}{0!}+\frac{2^1e^{-2}}{1!}=3e^{-2}=0.406
+$$
 
 
 ### Why? and an Interesting Observation
 
-First, recall the mgf of b(n, p) is $M(t)=(1 - p+pet)n$. Then, we will consider the limit of $M(t)=(1 - p+pet)n$ as $n\to\infty$ such that np $=\lambda$ is a constant.
+First, recall the mgf of $b(n,p)$ is $M(t)=(1-p+pe^t)^n$.
+
+Then, we will consider the limit of $M(t)=(1-p+pe^t)^n$ as $n\to\infty$ such that $np=\lambda$ is a constant.
 
 $$
-M(t)=(1 - \lambda n+\lambda n et)n=[1+\lambda(et - 1) n ]n
+M(t)=\left(1-\frac{\lambda}{n}+\frac{\lambda}{n}e^t\right)^n=\left[1+\frac{\lambda(e^t-1)}{n}\right]^n
 $$
 
-Since lim$n\to\infty$(1 + b n )n = eb lim $n\to\infty$
+Since $\lim_{n\to\infty}\left(1+\frac{b}{n}\right)^n=e^b$
 
 $$
-M(t)=e\lambda(et -1)
+\lim_{n\to\infty}M(t)=e^{\lambda(e^t-1)}
 $$
 
 $\to$ mgf for Poisson distribution
@@ -8400,96 +8777,151 @@ $\to$ mgf for Poisson distribution
 
 ### Theorem 5.9-1, page 226
 
-Limiting mgf technique Let $\{M_n(t)\}\infty n=1$ be a sequence of mgfs for t in an open in-
+Limiting mgf technique
+
+Let $\{M_n(t)\}_{n=1}^{\infty}$ be a sequence of mgfs for t in an open interval around $t=0$. If $\lim_{n\to\infty}M_n(t)=M(t)$, for t in the open interval around $t=0$. Then the sequence of RVs
 
 $$
-terval around t=0. If \lim_{n\to\infty} M_n(t)=M(t), for t in the
+Z_n\xrightarrow{d}Z,
 $$
 
-open interval around t = 0. Then the sequence of $RVs Z_n d -\to Z,$ where Mn(t) and M(t) are mgfs of Zn and Z, respectively. lim $n\to\infty$
+where $M_n(t)$ and $M(t)$ are mgfs of $Z_n$ and Z, respectively.
 
 $$
-M_n(t)=M(t) l l
+\lim_{n\to\infty}M_n(t)=M(t)\Rightarrow Z_n\xrightarrow{d}Z
 $$
-
-$Z_n d -\to Z$
 
 
 ### Convergence of b(n, p)
 
-b(n, p) converges in distribution to
+$b(n,p)$ converges in distribution to
 
 - a Poisson distribution according to the limiting mgf technique
-- a standard normal distribution in some sense according to CLT How to understand? Convergence of b(n, p)
-1. as $n\to\infty$ with $\lambda=$ np being a constant, and let
-$Z_n\sim b(n, p)$ and $\int_{Poisson}^{\sim }(\lambda),$ then $Z_n d -\to Z$.
+- a standard normal distribution in some sense according to CLT
+
+How to understand?
+
+Convergence of $b(n,p)$
+
+1. as $n\to\infty$ with $\lambda=np$ being a constant, and let $Z_n\sim b(n,p)$ and $Z\sim Poisson(\lambda)$, then $Z_n\xrightarrow{d}Z$.
 
 2. as $n\to\infty$ with p being a constant, and let
-$Z_n\sim b(n, p)$ and $Z\sim N(0, 1),$ then $Z_n/n - p p p(1 - p)/n d -\to Z$
+$Z_n\sim b(n,p)$ and $Z\sim N(0,1)$, then
+
+$$
+\frac{Z_n/n-p}{\sqrt{p(1-p)/n}}\xrightarrow{d}Z
+$$
 
 
 ### Proof of CLT
 
 **CLT:**
 
-Let X be the sample mean of the random sample of size n, X1,X2 $, \cdots$ ,Xn from a distribution with a finite mean $\mu$ and a finite nonzero variance $\sigma^2,$ then $X - \mu \sigma/\sqrt\{n\} d -\to N(0, 1)$. The idea of the proof:
+Let $\bar X$ be the sample mean of the random sample of size n, $X_1,X_2,\cdots,X_n$ from a distribution with a finite mean $\mu$ and a finite nonzero variance $\sigma^2$, then
+
+$$
+\frac{\bar X-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}N(0,1).
+$$
+
+The idea of the proof:
 
 1. Let
-Wn $=X - \mu \sigma/\sqrt\{n\}$ , and then show the mgf of Wn, say Mn(t), converges to the mgf of N(0, 1) for t in an open interval around t = 0
 
-2. By Theorem 5.9-1, Wn
-$d -\to N(0, 1)$
+$$
+W_n=\frac{\bar X-\mu}{\sigma/\sqrt{n}},
+$$
+
+and then show the mgf of $W_n$, say $M_n(t)$, converges to the mgf of $N(0,1)$ for t in an open interval around $t=0$.
+
+2. By Theorem 5.9-1,
+
+$$
+W_n\xrightarrow{d}N(0,1)
+$$
 
 
 ### Proof of CLT, page 208
 
-E[etWn ] = E exp " $t 1 n P_n i=1 (X_i - \mu) \sigma/\sqrt\{n\} #)=E exp t \sqrt\{n\} P_n i=1 (X_i - \mu) \sigma ])=E exp t \sqrt\{n\} X_1 - \mu \sigma \cdots exp t \sqrt\{n\} X_n - \mu \sigma ))=E exp t \sqrt\{n\} X_1 - \mu \sigma )) \cdots E exp t \sqrt\{n\} X_n - \mu \sigma )) [independence]$
+$$
+\begin{aligned}
+E[e^{tW_n}]
+&=E\left[\exp\left\{t\frac{\frac{1}{n}\sum_{i=1}^{n}(X_i-\mu)}{\sigma/\sqrt{n}}\right\}\right]\\
+&=E\left[\exp\left\{\frac{t}{\sqrt{n}}\frac{\sum_{i=1}^{n}(X_i-\mu)}{\sigma}\right\}\right]\\
+&=E\left[\exp\left(\frac{t}{\sqrt{n}}\frac{X_1-\mu}{\sigma}\right)\cdots\exp\left(\frac{t}{\sqrt{n}}\frac{X_n-\mu}{\sigma}\right)\right]\\
+&=E\left[\exp\left(\frac{t}{\sqrt{n}}\frac{X_1-\mu}{\sigma}\right)\right]\cdots E\left[\exp\left(\frac{t}{\sqrt{n}}\frac{X_n-\mu}{\sigma}\right)\right]
+\end{aligned}
+$$
+
+[independence]
 
 
 Let
 
 $$
-Z_i=
+Z_i=\frac{X_i-\mu}{\sigma},\quad i=1,\cdots,n
 $$
 
-$X_i - \mu \sigma$ , $i=1, \cdots$ , n Then $Z_1, \cdots$ , Zn are i.i.d.. Let
+Then $Z_1,\cdots,Z_n$ are i.i.d..
+
+Let
 
 $$
-M(t)=E \{exp (tZi)\}, |t| < h
+M(t)=E\{\exp(tZ_i)\},\quad |t|<h
 $$
 
-be the common mgf for Zi , $i=1, \cdots$ , n. Then E[etWn ] = M t \sqrt{n} )]n , t \sqrt{n} < h.
+be the common mgf for $Z_i$, $i=1,\cdots,n$.
 
-
-Now consider M(t). Actually, Z1, . . . , Zn are i.i.d. with mean 0 and variance 1. Then
-
-$$
-M(0)=1, M' (0)=0, M_00 (0)=1.
-$$
-
-By using Taylor’s expansion, there exists $|t1|\le |t|$ such that
+Then
 
 $$
-M(t)=M(0)+M' (0)t+1/2 M_00 (t1)t2=1+1/2 M_00 (t1)t2=1+1/2 t2+1/2 t2 [M_00 (t1) - 1].
+E[e^{tW_n}]=\left[M\left(\frac{t}{\sqrt{n}}\right)\right]^n,\quad \frac{t}{\sqrt{n}}<h.
 $$
 
 
-Then E(etWn ) = M( t \sqrt{n} ]n = 1 + 1 2 t2 n + 1 2 t2 $n [M_00 (t1) - 1] ]n$ , t \sqrt{n}
+Now consider M(t). Actually, $Z_1,\ldots,Z_n$ are i.i.d. with mean 0 and variance 1. Then
 
 $$
-< h, |t1|\le |t| \sqrt\{n\}.
+M(0)=1,\quad M'(0)=0,\quad M''(0)=1.
 $$
 
-Since M00(t) is continuous at t = 0 and as $n\to\infty$, t1 $\to 0, lim$ $n\to\infty$ M00
+By using Taylor’s expansion, there exists $|t_1|\le |t|$ such that
 
 $$
-(t1) - 1=1 - 1=0.
+M(t)=M(0)+M'(0)t+\frac{1}{2}M''(t_1)t^2=1+\frac{1}{2}M''(t_1)t^2=1+\frac{1}{2}t^2+\frac{1}{2}t^2[M''(t_1)-1].
 $$
 
-Note that lim $n\to\infty$ 1 + b n )n = eb
 
+Then
 
-we have lim $n\to\infty$ E(etWn ) = lim $n\to\infty$ 1 + 1 2 t2 n + 1 2 t2 $n [M_00 (t1) - 1] ]n=e$ t2 $2\to$ mgf of N(0, 1) By Theorem 5.9-7, Wn $=X - \mu \sigma/\sqrt\{n\} d -\to N(0, 1)$
+$$
+E(e^{tW_n})=\left[M\left(\frac{t}{\sqrt{n}}\right)\right]^n=\left[1+\frac{1}{2}\frac{t^2}{n}+\frac{1}{2}\frac{t^2}{n}[M''(t_1)-1]\right]^n,\quad \frac{t}{\sqrt{n}}<h,\ |t_1|\le \frac{|t|}{\sqrt{n}}.
+$$
+
+Since $M''(t)$ is continuous at $t=0$ and as $n\to\infty$, $t_1\to 0$,
+
+$$
+\lim_{n\to\infty}M''(t_1)-1=1-1=0.
+$$
+
+Note that
+
+$$
+\lim_{n\to\infty}\left(1+\frac{b}{n}\right)^n=e^b
+$$
+
+we have
+
+$$
+\lim_{n\to\infty}E(e^{tW_n})=\lim_{n\to\infty}\left[1+\frac{1}{2}\frac{t^2}{n}+\frac{1}{2}\frac{t^2}{n}[M''(t_1)-1]\right]^n=e^{t^2/2}
+$$
+
+$\to$ mgf of $N(0,1)$
+
+By Theorem 5.9-7,
+
+$$
+W_n=\frac{\bar X-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}N(0,1)
+$$
 
 
 # Lecture 26: Full-Time Review
@@ -8521,34 +8953,43 @@ we have lim $n\to\infty$ E(etWn ) = lim $n\to\infty$ 1 + 1 2 t2 n + 1 2 t2 $n [M
 
 Given a pair of discrete or continuous RVs (X,Y) taking values in S, we define accordingly a pmf or pdf:
 
-1. pmf for discrete RV: f (x, y) : $S\to (0, 1]$
-$(1) f (x, y) > 0, (x, y)\in S (2) P (x, y)\inS f (x)=1 (3) P((X, Y )\in A)=P (x, y)\inA f (x, y), A\subseteq S$
+1. pmf for discrete RV: $f(x,y):S\to(0,1]$
+   - $f(x,y)>0,\ (x,y)\in S$
+   - $\sum_{(x,y)\in S}f(x,y)=1$
+   - $P((X,Y)\in A)=\sum_{(x,y)\in A}f(x,y),\quad A\subseteq S$
 
-2. pdf for continuous RV: f (x, y) : $S\to (0, \infty)$
-$(1) f (x, y) > 0, (x, y)\in S (2) \iint_S f (x, y)dxdy=1 (3) P((X, Y )\in A)=RR A f (x, y)dxdy, A\subseteq S$
+2. pdf for continuous RV: $f(x,y):S\to(0,\infty)$
+   - $f(x,y)>0,\ (x,y)\in S$
+   - $\iint_S f(x,y)dxdy=1$
+   - $P((X,Y)\in A)=\iint_A f(x,y)dxdy,\quad A\subseteq S$
 
 
 ### Partial Description: Mathematical Expectation
 
-$E[u(X, Y )]=(P (x, y)\inS u(x, y)f (x, y),$ discrete RV RR S u(x, y)f (x, y)dxdy, continuous RV
-
-- Covariance and Correlation Coefficient $Cov(X, Y )=E[(X - E[X])(Y - E[Y ])] \rho(X, Y )=Cov(X, Y ) p Var(x) p Var(Y )$
 $$
-, |\rho|\le 1
+E[u(X,Y)]=
+\begin{cases}
+\sum_{(x,y)\in S}u(x,y)f(x,y), & \text{discrete RV},\\
+\iint_S u(x,y)f(x,y)dxdy, & \text{continuous RV}.
+\end{cases}
+$$
+
+- Covariance and Correlation Coefficient
+
+$$
+Cov(X,Y)=E[(X-E[X])(Y-E[Y])]
+$$
+
+$$
+\rho(X,Y)=\frac{Cov(X,Y)}{\sqrt{Var(X)}\sqrt{Var(Y)}},\quad |\rho|\le 1
 $$
 
 
 ### Covariance and Correlation Coefficient
 
-$1. Cov(X, Y ) > 0, (X - E[X])$ and $(Y - E[Y ])$ tend to have the
-$$
-same sign; \rho=1\Rightarrow X - E[X]=c(Y - E[Y ]) with c > 0
-$$
+1. $Cov(X,Y)>0$, $(X-E[X])$ and $(Y-E[Y])$ tend to have the same sign; $\rho=1\Rightarrow X-E[X]=c(Y-E[Y])$ with $c>0$
 
-$2. Cov(X, Y ) < 0, (X - E[X])$ and $(Y - E[Y ])$ tend to have the
-$$
-opposite sign; \rho=-1\Rightarrow X - E[X]=c(Y - E[Y ]) with c < 0
-$$
+2. $Cov(X,Y)<0$, $(X-E[X])$ and $(Y-E[Y])$ tend to have the opposite sign; $\rho=-1\Rightarrow X-E[X]=c(Y-E[Y])$ with $c<0$
 
 
 ### How to Derive Joint Distributions
@@ -8562,10 +9003,18 @@ marginal ones
 
 ### Independent RVs
 
-X and Y are said to be independent if f (x, y) = fX (x)fY (y) The implication of independent RVs: for any A $\subset$ SX and B $\subset$ SY , the two events $X\in A$ and $Y\in B$ are independent. A necessary condition for X and Y to be independent
+X and Y are said to be independent if
 
 $$
-S=SX\times SY
+f(x,y)=f_X(x)f_Y(y)
+$$
+
+The implication of independent RVs: for any $A\subset S_X$ and $B\subset S_Y$, the two events $X\in A$ and $Y\in B$ are independent.
+
+A necessary condition for X and Y to be independent
+
+$$
+S=S_X\times S_Y
 $$
 
 Independence $\Rightarrow$ Uncorrelation
@@ -8577,48 +9026,79 @@ Independence $\Rightarrow$ Uncorrelation
 
 ### How to Derive Marginal Distributions
 
-Given two discrete or continuous RVs (X,Y) taking values in S and their joint pmf or joint pdf f (x, y), define accordingly the marginal pmf or marginal pdf to assign the probability for RV X:
+Given two discrete or continuous RVs (X,Y) taking values in S and their joint pmf or joint pdf $f(x,y)$, define accordingly the marginal pmf or marginal pdf to assign the probability for RV X:
 
 $$
-SX=\{all possible values of X\}, SY (x)=y|(x, y)\in S, for x\in SX SY=\{all possible values of Y \}, SX (y)=x|(x, y)\in S, for y\in SY
+S_X=\{\text{all possible values of }X\},\quad S_Y(x)=\{y|(x,y)\in S\},\quad \text{for }x\in S_X
 $$
 
-1. marginal pmf for discrete RV: fX (x) : $SX\to (0, 1]$
-$f_X (x)=\sum_{y\in SY} (x) f (x, y)$
+$$
+S_Y=\{\text{all possible values of }Y\},\quad S_X(y)=\{x|(x,y)\in S\},\quad \text{for }y\in S_Y
+$$
 
-2. marginal pdf for continuous RV: fX (x) : $SX\to (0, \infty)$
-fX (x) = Z SY (x) f (x, y)dy
+1. marginal pmf for discrete RV: $f_X(x):S_X\to(0,1]$
+
+$$
+f_X(x)=\sum_{y\in S_Y(x)}f(x,y)
+$$
+
+2. marginal pdf for continuous RV: $f_X(x):S_X\to(0,\infty)$
+
+$$
+f_X(x)=\int_{S_Y(x)}f(x,y)dy
+$$
 
 
 ### How to Derive Conditional Distributions
 
-Conditional pmf and pdf Given two discrete or continuous RVs (X,Y) taking values in S and their joint pmf or joint pdf f (x, y), and marginal pmf or marginal pdf fX (x), define accordingly the conditional pmf or conditional pdf to assign the probability of events for RV Y given that X = x:
+Conditional pmf and pdf
+
+Given two discrete or continuous RVs (X,Y) taking values in S and their joint pmf or joint pdf $f(x,y)$, and marginal pmf or marginal pdf $f_X(x)$, define accordingly the conditional pmf or conditional pdf to assign the probability of events for RV Y given that X = x:
 
 $$
-h(y|x)=f (x, y) f_X (x), f_X (x) > 0, y\in SY (x)
+h(y|x)=\frac{f(x,y)}{f_X(x)},\quad f_X(x)>0,\quad y\in S_Y(x)
 $$
 
-In particular, $for A\subseteq SY (x),$
+In particular, for $A\subseteq S_Y(x)$,
 
 $$
-P(Y \inA|X=x)=\sum_{y\in A} h(y|x), or \int_{h}^{y\inA}(y|x)dy
+P(Y\in A|X=x)=\sum_{y\in A}h(y|x),\quad \text{or}\quad \int_{y\in A}h(y|x)dy
 $$
 
 Conditional mathematical expectation
 
 $$
-E[u(Y)|X=x]=(P
+E[u(Y)|X=x]=
+\begin{cases}
+\sum_{y\in S_Y(x)}u(y)h(y|x), & \text{discrete RV},\\
+\int_{S_Y(x)}u(y)h(y|x)dy, & \text{continuous RV}.
+\end{cases}
 $$
-
-$y\inSY (x) u(y)h(y|x),$ discrete RV R SY (x) u(y)h(y|x)dy, continuous RV
 
 
 ### How to Calculate Mathematical Expectations?
 
 - by definition
-- by using the marginal and conditional distributions and their mathematical expectations Recall that $Cov(X, Y )=E(XY ) - E(X)E(Y ) Suppose$ that E(X) and E(Y ) can be computed. Then, we can calculate E(XY ) through the conditional the marginal distribution. $E(XY )=(\sum_{x\in SX}$
+- by using the marginal and conditional distributions and their mathematical expectations
+
+Recall that
+
 $$
-xE(Y |X=x)f_X (x), discrete RV R SX xE(Y |X=x)f_X (x)dx, continuous RV=E(XE(Y |X))=E(YE(X|Y))
+Cov(X,Y)=E(XY)-E(X)E(Y)
+$$
+
+Suppose that $E(X)$ and $E(Y)$ can be computed. Then, we can calculate $E(XY)$ through the conditional the marginal distribution.
+
+$$
+E(XY)=
+\begin{cases}
+\sum_{x\in S_X}xE(Y|X=x)f_X(x), & \text{discrete RV},\\
+\int_{S_X}xE(Y|X=x)f_X(x)dx, & \text{continuous RV}.
+\end{cases}
+$$
+
+$$
+=E(XE(Y|X))=E(YE(X|Y))
 $$
 
 
@@ -8628,47 +9108,77 @@ Description: The random experiment has three mutually exclusive and exhaustive o
 
 - “perfect”,
 - “second”
-- “defective” We repeat the experiment n independent times, and moreover, the probabilities
-- pX : the probability of “perfect”,
-- pY : the probability of “second”
-- pZ : the probability of “defective” remain the same for each repetition. Such n repetitions can be called a trinomial experiment. For the trinomial experiment, we are interested in the number of perfects, the number of seconds and the number of defectives.
+- “defective”
 
-If $(X, Y )\sim Trinomial(n,$ pX , pY ), then
+We repeat the experiment n independent times, and moreover, the probabilities
+
+- $p_X$: the probability of “perfect”,
+- $p_Y$: the probability of “second”
+- $p_Z$: the probability of “defective”
+
+remain the same for each repetition. Such n repetitions can be called a trinomial experiment.
+
+For the trinomial experiment, we are interested in the number of perfects, the number of seconds and the number of defectives.
+
+If $(X,Y)\sim Trinomial(n,p_X,p_Y)$, then
 
 1. Joint pmf:
-f (x, y) = n! $x!y!(n - x - y)!$ px X py $Y (1 -$ pX $-$ pY $)n-x-y$ , $(x, y)\in S,$
 
 $$
-S=\{(x, y)|x+y\le n, x=0, 1, \cdots, n, y=0, 1, \cdots, n\}
+f(x,y)=\frac{n!}{x!y!(n-x-y)!}p_X^xp_Y^y(1-p_X-p_Y)^{n-x-y},\quad (x,y)\in S,
 $$
 
-2. Marginal distribution is binomial: $X\sim b(n,$ pX ) and
-$Y\sim b(n,$ pY )
+$$
+S=\{(x,y)|x+y\le n,\ x=0,1,\cdots,n,\ y=0,1,\cdots,n\}
+$$
+
+2. Marginal distribution is binomial: $X\sim b(n,p_X)$ and $Y\sim b(n,p_Y)$
 
 3. Conditional distribution is binomial:
+
 $$
-Y |X=x\sim b(n - x, p_Y 1 - p_X), X|Y=y\sim b(n - y, p_X 1 - p_Y
+Y|X=x\sim b\left(n-x,\frac{p_Y}{1-p_X}\right),\quad X|Y=y\sim b\left(n-y,\frac{p_X}{1-p_Y}\right)
 $$
 
 4. Covariance and correlation coefficient:
-$Cov(X, Y )=-npX$ pY
+
+$$
+Cov(X,Y)=-np_Xp_Y
+$$
 
 
 ### Typical Bivariate Distribution: Normal Distribution
 
 **Definition:**
 
-Let X and Y be 2 continuous RVs and have the joint pdf $f (x, y)=1/2\pi\sigmaX \sigmaY p 1 - \rho^2 exp[- 1/2 q(x, y)], x\in R, y\in R$ where $|\rho| < 1$ and $q(x, y)=1 1 - \rho^2$ " $x - \muX \sigmaX$ !2 $- 2\rho x - \muX \sigmaX$ ! $y - \muY \sigmaY$ ! $+y - \muY \sigmaY$ !2# $\ge 0$ Then X and Y are said to be bivariate normally distributed. Key components: Scaled exponential function with a quadratic and negative function as its exponent.
+Let X and Y be 2 continuous RVs and have the joint pdf
+
+$$
+f(x,y)=\frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}\exp\left[-\frac{1}{2}q(x,y)\right],\quad x\in R,\ y\in R
+$$
+
+where $|\rho|<1$ and
+
+$$
+q(x,y)=\frac{1}{1-\rho^2}\left[\left(\frac{x-\mu_X}{\sigma_X}\right)^2-2\rho\left(\frac{x-\mu_X}{\sigma_X}\right)\left(\frac{y-\mu_Y}{\sigma_Y}\right)+\left(\frac{y-\mu_Y}{\sigma_Y}\right)^2\right]\ge 0
+$$
+
+Then X and Y are said to be bivariate normally distributed.
+
+Key components: Scaled exponential function with a quadratic and negative function as its exponent.
 
 
 1. Marginal distribution is normal
-$X\sim N(\muX$ , $\sigma^2 X )$ and $Y\sim N(\muY$ , $\sigma^2 Y )$
+
+$$
+X\sim N(\mu_X,\sigma_X^2)\quad \text{and}\quad Y\sim N(\mu_Y,\sigma_Y^2)
+$$
 
 2. Conditional distribution is normal
 given X = x, Y is normally distribution with
 
 $$
-E[Y |X=x]=\muY+\rho\sigmaY x - \muX \sigmaX, Var(Y |X=x)=(1 - \rho^2)\sigma^2 Y.
+E[Y|X=x]=\mu_Y+\rho\sigma_Y\frac{x-\mu_X}{\sigma_X},\quad Var(Y|X=x)=(1-\rho^2)\sigma_Y^2.
 $$
 
 3. Uncorrelation is equivalent to independence
@@ -8690,7 +9200,7 @@ $$
 independent RVs?
 
 - by definition or by mgf technique
-- $for finite n\in N$ and for $n\to\infty$
+- for finite $n\in N$ and for $n\to\infty$
 
 ### Why to Study Multivariate RV?
 
@@ -8701,11 +9211,27 @@ independent RVs?
 
 Full Description: Joint pmf and pdf
 
-1. pmf for discrete RV: $f (x_1, \cdots$ , xn) : $S\to (0, 1]$
-$(1) f (x_1, \cdots$ , $xn) > 0, (x_1, \cdots$ , $xn)\in S (2) P (x_1, \cdot\cdot\cdot, xn)\inS f (x_1, \cdots$ , $xn)=1 (3) P((X_1, \cdots$ , $X_n)\in A)=P (x_1, \cdot\cdot\cdot, xn)\inA f (x_1, \cdots$ , xn), A $\subset$ S
+1. pmf for discrete RV: $f(x_1,\cdots,x_n):S\to(0,1]$
+   - $f(x_1,\cdots,x_n)>0,\ (x_1,\cdots,x_n)\in S$
+   - $\sum_{(x_1,\cdots,x_n)\in S}f(x_1,\cdots,x_n)=1$
+   - $P((X_1,\cdots,X_n)\in A)=\sum_{(x_1,\cdots,x_n)\in A}f(x_1,\cdots,x_n),\quad A\subset S$
 
-2. pdf for continuous RV: $f (x_1, \cdots$ , xn) : $S\to (0, \infty)$
-$(1) f (x_1, \cdots$ , $xn) > 0, (x_1, \cdots$ , $xn)\in S (2) R S f (x_1, \cdots$ , $xn)dx1, \cdots$ , dxn $=1 (3) P((X_1, \cdots$ , $X_n)\in A)=R A f (x_1, \cdots$ , $xn)dx1, \cdots$ , dxn, A $\subset$ S Partial Description: Mathematical expectation of $a function u(X_1, X_2, \cdots$ , $X_n) E[u(X_1, X_2, \cdots$ , $X_n)]=P (x_1, \cdot\cdot\cdot, xn)\inS u(x_1, \cdots$ , $xn) \cdot f (x_1, \cdots$ , xn) “discrete RVs” $R S u(x_1, \cdots$ , $xn)f (x_1, \cdots$ , $xn)dx1, \cdots$ , dxn “continuous RV” Note: Mathematical Expectation is a linear operator.
+2. pdf for continuous RV: $f(x_1,\cdots,x_n):S\to(0,\infty)$
+   - $f(x_1,\cdots,x_n)>0,\ (x_1,\cdots,x_n)\in S$
+   - $\int_S f(x_1,\cdots,x_n)dx_1,\cdots,dx_n=1$
+   - $P((X_1,\cdots,X_n)\in A)=\int_A f(x_1,\cdots,x_n)dx_1,\cdots,dx_n,\quad A\subset S$
+
+Partial Description: Mathematical expectation of a function $u(X_1,X_2,\cdots,X_n)$
+
+$$
+E[u(X_1,X_2,\cdots,X_n)]=
+\begin{cases}
+\sum_{(x_1,\cdots,x_n)\in S}u(x_1,\cdots,x_n)\cdot f(x_1,\cdots,x_n), & \text{discrete RVs},\\
+\int_S u(x_1,\cdots,x_n)f(x_1,\cdots,x_n)dx_1,\cdots,dx_n, & \text{continuous RV}.
+\end{cases}
+$$
+
+Note: Mathematical Expectation is a linear operator.
 
 
 ### How to Derive Joint Distributions
@@ -8714,39 +9240,42 @@ $(1) f (x_1, \cdots$ , $xn) > 0, (x_1, \cdots$ , $xn)\in S (2) R S f (x_1, \cdot
 the probability, and then derive the joint pmf or pdf, which is in general very complicated
 
 2. independent RV: the joint pmf or pdf is the product of the
-marginal ones and it is thus in general assumed that the multivariate $RVs X_1, \cdots$ , Xn are independent As a result of the independence of $X_1, \cdots$ , Xn, it is easier to derive
+marginal ones and it is thus in general assumed that the multivariate RVs $X_1,\cdots,X_n$ are independent
+
+As a result of the independence of $X_1,\cdots,X_n$, it is easier to derive
 
 - marginal and conditional distributions, which are same
 - mathematical expectation, which involves single summation or integral
 
 ### Independent RVs
 
-$RVs X_1, X_2, \cdots$ , Xn are said to be independent if f (x1, x2, $\cdots$ , $xn)=fX1 (x_1)fX2 (x_2) \cdots fXn (xn) A$ necessary condition $for X_1, X_2, \cdots$ , Xn to be independent
+RVs $X_1,X_2,\cdots,X_n$ are said to be independent if
 
 $$
-S=SX1\times \cdots SXn
+f(x_1,x_2,\cdots,x_n)=f_{X_1}(x_1)f_{X_2}(x_2)\cdots f_{X_n}(x_n)
 $$
 
-Random sample of size n from a common distribution: n independent and identically distributed, i.i.d., $RVs X_1, X_2, \cdots$ , Xn.
+A necessary condition for $X_1,X_2,\cdots,X_n$ to be independent
+
+$$
+S=S_{X_1}\times\cdots\times S_{X_n}
+$$
+
+Random sample of size n from a common distribution: n independent and identically distributed, i.i.d., RVs $X_1,X_2,\cdots,X_n$.
 
 
 ### Functions of One RV
 
 - by definition
-$$
-Assume Y=u(X) have an inverse function X=v(Y) and for
-$$
 
-continuous case, further assume Y = u(X) is strictly increasing or decreasing and $v'(y)$ exists. Then the pmf or pdf of Y is
+Assume $Y=u(X)$ have an inverse function $X=v(Y)$ and for continuous case, further assume $Y=u(X)$ is strictly increasing or decreasing and $v'(y)$ exists. Then the pmf or pdf of Y is
 
 $$
 g(y)=
-$$
-
-$f (v(y)), y\in u(S)$ discrete RV
-
-$$
-f (v(y))|v'(y)|, y\in u(S) continuous RV
+\begin{cases}
+f(v(y)), & y\in u(S)\quad \text{discrete RV},\\
+f(v(y))|v'(y)|, & y\in u(S)\quad \text{continuous RV}.
+\end{cases}
 $$
 
 For continuous RV:
@@ -8762,93 +9291,116 @@ Note: You need to check whether the assumptions hold before you apply the above 
 - by mgf technique
 **Theorem 5.3-1:**
 
-Assume $X_1, X_2, \cdots$ , Xn are independent and $Y=u1(X_1) u2(X_2) \cdots un(X_n)$. If $E[ui (X_i )], i=1, 2, \cdots$ , n, exist, then
+Assume $X_1,X_2,\cdots,X_n$ are independent and $Y=u_1(X_1)u_2(X_2)\cdots u_n(X_n)$. If $E[u_i(X_i)], i=1,2,\cdots,n$, exist, then
 
 $$
-E(Y)=E[u1(X_1) \cdots un(X_n)]=E[u1(X_1)] \cdots E[un(X_n)]
+E(Y)=E[u_1(X_1)\cdots u_n(X_n)]=E[u_1(X_1)]\cdots E[u_n(X_n)]
 $$
 
 
 **Theorem 5.3-2:**
 
-If $X_1, X_2, \cdots$ , Xn are independent RVs with respective means $\mu1, \mu^2, \cdots \mun$ and variances $\sigma^2 1, \sigma^2 2, \cdots$ , $\sigma^2 n,$ then the mean and the variance of
+If $X_1,X_2,\cdots,X_n$ are independent RVs with respective means $\mu_1,\mu_2,\cdots,\mu_n$ and variances $\sigma_1^2,\sigma_2^2,\cdots,\sigma_n^2$, then the mean and the variance of
 
 $$
-Y=\sum_{i=1}^{n} ai X_i,
+Y=\sum_{i=1}^{n}a_iX_i,
 $$
 
-where a1, a2, $\cdots$ , an are constants, are, respectively, E(Y ) = n X i=1 ai $\mui$ and Var(Y ) = n X i=1 a2 $i \sigma^2 i$ .
+where $a_1,a_2,\cdots,a_n$ are constants, are, respectively,
+
+$$
+E(Y)=\sum_{i=1}^{n}a_i\mu_i\quad \text{and}\quad Var(Y)=\sum_{i=1}^{n}a_i^2\sigma_i^2.
+$$
 
 
 ### Sample Mean and Sample Variance
 
-Let $X_1, X_2, \cdots$ , Xn be independent and identically distributed with mean $\mu$ and variance $\sigma^2$. Then
+Let $X_1,X_2,\cdots,X_n$ be independent and identically distributed with mean $\mu$ and variance $\sigma^2$. Then
 
 - the sample mean is defined as
+
 $$
-X=1 n \sum_{i=1}^{n}
+\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i,
 $$
 
-Xi , and an estimator of mean $\mu,$ because $E(X)=\mu$.
+and an estimator of mean $\mu$, because $E(\bar X)=\mu$.
 
-- the sample variance is defined as $S_2=1 n - 1 \sum_{i=1}^{n} X_i - X )^{2}$ , and an estimator of the variance $\sigma^2,$ because $E(S_2)=\sigma^2$.
+- the sample variance is defined as
+
+$$
+S^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar X)^2,
+$$
+
+and an estimator of the variance $\sigma^2$, because $E(S^2)=\sigma^2$.
 
 ### Functions of $n\in N$ Independent RVs: Moment Generating
 
-Function Technique Mgf, if exists, uniquely determines the distribution of the RV. So distribution of a RV can be found through its mgf, e.g., normal or $Gaussian N(\mu, \sigma^2): M(t)=exp(\mut+1/2\sigma2t2)$
+Function Technique
+
+Mgf, if exists, uniquely determines the distribution of the RV. So distribution of a RV can be found through its mgf, e.g., normal or Gaussian $N(\mu,\sigma^2)$:
+
+$$
+M(t)=\exp\left(\mu t+\frac{1}{2}\sigma^2t^2\right)
+$$
 
 **Theorem 5.4-1:**
 
-If $X_1, X_2, \cdots$ , Xn are independent RVs with respective moment $generating functions MXi (t), i=1, 2, 3, \cdots$ , n, where
+If $X_1,X_2,\cdots,X_n$ are independent RVs with respective moment generating functions $M_{X_i}(t), i=1,2,3,\cdots,n$, where $-h_i<t<h_i, i=1,2,\cdots,n$, for positive numbers $h_i, i=1,2,\cdots,n$, then the moment-generating function of
 
 $$
--hi < t < hi, i=1, 2, \cdots, n, for positive numbers
+Y=\sum_{i=1}^{n}a_iX_i
 $$
 
-hi , $i=1, 2, \cdots$ , n, then the moment-generating function of
+is
 
 $$
-Y=
-$$
-
-Pn i=1 ai Xi is MY (t) = n Y i=1 MXi
-
-$$
-(ai t), where-hi < ai t < hi, i=1, 2, \cdots, n.
+M_Y(t)=\prod_{i=1}^{n}M_{X_i}(a_it),\quad \text{where }-h_i<a_it<h_i,\ i=1,2,\cdots,n.
 $$
 
 
-### Functions of $n\in N$ Independent $\chi^2$
-
-RVs
+### Functions of $n\in N$ Independent $\chi^2$ RVs
 
 **Theorem 5.4-2:**
 
-Let $X_1, X_2, \cdots$ , Xn be independent chi-square RVs with r1, r2, $\cdots$ , rn degrees of freedom, respectively. Then $Y=X_1+X_2+\cdots+X_n$ is $\chi^2(r1+$ r2 $+\cdots+rn)$. Corollary 5.4-2 Let $Z_1, Z_2, \cdots$ , Zn have standard normal distributions, N(0, 1). If these RVs are independent, then $W=Z_2 1+Z_2 2+\cdots+Z_2 n has a$ distribution that is $\chi^2(n)$.
+Let $X_1,X_2,\cdots,X_n$ be independent chi-square RVs with $r_1,r_2,\cdots,r_n$ degrees of freedom, respectively. Then $Y=X_1+X_2+\cdots+X_n$ is $\chi^2(r_1+r_2+\cdots+r_n)$.
+
+Corollary 5.4-2
+
+Let $Z_1,Z_2,\cdots,Z_n$ have standard normal distributions, $N(0,1)$. If these RVs are independent, then $W=Z_1^2+Z_2^2+\cdots+Z_n^2$ has a distribution that is $\chi^2(n)$.
 
 
 ### Functions of $n\in N$ Independent Normal RVs(1/2)
 
 **Theorem 5.5-1:**
 
-If $X_1, X_2, \cdots$ , Xn are n independent normal variables with means $\mu1, \mu^2, \cdots$ , $\mun$ and variances $\sigma^2 1, \sigma^2 2, \cdots$ , $\sigma^2 n$ , respectively, then
+If $X_1,X_2,\cdots,X_n$ are n independent normal variables with means $\mu_1,\mu_2,\cdots,\mu_n$ and variances $\sigma_1^2,\sigma_2^2,\cdots,\sigma_n^2$, respectively, then
 
 $$
-Y=\sum_{i=1}^{n} ai X_i
+Y=\sum_{i=1}^{n}a_iX_i
 $$
 
-has the normal distribution $Y\sim N \sum_{i=1}^{n}$ ai $\mui$ , n X i=1 a2 $i \sigma^2 i$ !
+has the normal distribution
+
+$$
+Y\sim N\left(\sum_{i=1}^{n}a_i\mu_i,\sum_{i=1}^{n}a_i^2\sigma_i^2\right)
+$$
 
 
 **Theorem 5.5-2:**
 
-Let $X_1, X_2, \cdots$ , Xn be a random sample of size n from the normal distribution $N(\mu, \sigma^2)$. Then the sample mean X = 1 n Pn
+Let $X_1,X_2,\cdots,X_n$ be a random sample of size n from the normal distribution $N(\mu,\sigma^2)$. Then the sample mean $\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i$ and the sample variance $S^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar X)^2$ are independent, and
 
 $$
-i=1 X_i and the sample variance S_2=1 n-1
+\frac{(n-1)S^2}{\sigma^2}=\sum_{i=1}^{n}\left(\frac{X_i-\bar X}{\sigma}\right)^2\sim \chi^2(n-1)
 $$
 
-$P_n i=1(X_i -X)^{2}$ are independent, and $(n - 1)S_2 \sigma^2=\sum_{i=1}^{n} X_i - X \sigma )^{2}\sim \chi^2 (n - 1) \sum_{i=1}^{n} X_i - X \sigma )^{2}\sim \chi^2 (n - 1) \sum_{i=1}^{n} X_i - \mu \sigma )^{2}\sim \chi^2 (n)$
+$$
+\sum_{i=1}^{n}\left(\frac{X_i-\bar X}{\sigma}\right)^2\sim \chi^2(n-1)
+$$
+
+$$
+\sum_{i=1}^{n}\left(\frac{X_i-\mu}{\sigma}\right)^2\sim \chi^2(n)
+$$
 
 
 ### Functions of $n\in N$ Independent Normal RVs(2/2)
@@ -8858,20 +9410,24 @@ $P_n i=1(X_i -X)^{2}$ are independent, and $(n - 1)S_2 \sigma^2=\sum_{i=1}^{n} X
 Let
 
 $$
-T=\int_{U}^{p}/r
+T=\frac{Z}{\sqrt{U/r}}
 $$
 
-where $Z\sim N(0, 1), U\sim \chi^2(r),$ and Z and U are independent. Then T has a student’s t distribution
+where $Z\sim N(0,1), U\sim \chi^2(r)$, and Z and U are independent. Then T has a student’s t distribution
 
 $$
-f (t)=\Gamma(r+1/2) \sqrt{} \pir\Gamma(r 2) 1 (1+t2 r) r+1/2, -\infty < t < \infty
+f(t)=\frac{\Gamma\left(\frac{r+1}{2}\right)}{\sqrt{\pi r}\Gamma\left(\frac{r}{2}\right)}\frac{1}{\left(1+\frac{t^2}{r}\right)^{(r+1)/2}},\quad -\infty<t<\infty
 $$
 
 Student’s t distribution is a heavy tailed distribution in contrast with the normal distribution.
 
 
 $$
-T=X-\mu \sigma/ \sqrt\{n\} q (n-1)S_2 \sigma^2 /(n - 1)=X - \mu S/\sqrt\{n\}\sim t(n - 1) X - \mu \sigma/ \sqrt\{n\}\sim N(0, 1)
+T=\frac{\frac{\bar X-\mu}{\sigma/\sqrt{n}}}{\sqrt{\frac{(n-1)S^2}{\sigma^2}/(n-1)}}=\frac{\bar X-\mu}{S/\sqrt{n}}\sim t(n-1)
+$$
+
+$$
+\frac{\bar X-\mu}{\sigma/\sqrt{n}}\sim N(0,1)
 $$
 
 
@@ -8879,83 +9435,125 @@ $$
 
 How to measure the closeness between two RVs? Probability or mathematical expectation
 
+Convergence of sequence of RVs $\{Z_n\}$ is defined through convergence of sequence of numbers, i.e.,
+
 $$
-Convergence of sequence of RVs \{Z_n\} is defined through
+\lim_{n\to\infty}a_n=a
 $$
 
-convergence of sequence of numbers, i.e., lim $n\to\infty$ an = a
-
-- convergence in distribution $(Z_n d -\to Z)$: an $=P(Z_n\le z)$ and $a=P(Z\le z), for z\in R$ at which $P(Z\le z)$ is continuous
-- convergence in probability $(Z_n p -$
-$$
-\to Z): an=P(|Z_n - Z|\ge \epsilon) and a=0, for any \epsilon>0
-$$
+- convergence in distribution $(Z_n\xrightarrow{d}Z)$: $a_n=P(Z_n\le z)$ and $a=P(Z\le z)$, for $z\in R$ at which $P(Z\le z)$ is continuous
+- convergence in probability $(Z_n\xrightarrow{p}Z)$: $a_n=P(|Z_n-Z|\ge \epsilon)$ and $a=0$, for any $\epsilon>0$
 
 
 ### Central Limit Theorem (CLT)
 
 **CLT:**
 
-Let X be the sample mean of the random sample of size n, X1,X2 $, \cdots$ ,Xn from a distribution with a finite mean $\mu$ and a finite nonzero variance $\sigma^2,$ then as $n\to\infty$, the sequence of $RVs X-\mu \sigma/\sqrt\{n\} d -\to N(0, 1). Practical$ use of CLT: for large n,
+Let $\bar X$ be the sample mean of the random sample of size n, $X_1,X_2,\cdots,X_n$ from a distribution with a finite mean $\mu$ and a finite nonzero variance $\sigma^2$, then as $n\to\infty$, the sequence of RVs
 
-- $X-\mu \sigma/\sqrt\{n\}$ can be approximated by N(0, 1).
-- X can be approximated by $N(\mu, \sigma^2 n )$.
--  Pn i=1 Xi can be approximated by $N(n\mu, n\sigma^2)$.
+$$
+\frac{\bar X-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}N(0,1).
+$$
+
+Practical use of CLT: for large n,
+
+- $\frac{\bar X-\mu}{\sigma/\sqrt{n}}$ can be approximated by $N(0,1)$.
+- $\bar X$ can be approximated by $N\left(\mu,\frac{\sigma^2}{n}\right)$.
+- $\sum_{i=1}^{n}X_i$ can be approximated by $N(n\mu,n\sigma^2)$.
 
 ### Practical use of CLT
 
-Table: Approximate Probabilities for Large n Probability Approximation Approximate Distribution $P(a\le X-\mu \sigma/\sqrt\{n\}\le b)\approx P(a\le Z\le b) Z\sim N(0, 1) P(a\le X\le b)\approx P(a\le Z\le b) Z\sim N \mu, \sigma^2 n P(a\le P_n i=1 X_i\le b)\approx P(a\le Z\le b) Z\sim N(n\mu, n\sigma^2)$ Then recall that if $Z\sim N(\mu, \sigma^2) P(a\le Z\le b)=P( a - \mu \sigma\le \int_{\mu}^{-} \sigma\le b - \mu \sigma=\Phi( b - \mu \sigma ) - \Phi( a - \mu \sigma$ where $\Phi(\cdot)$ is the cdf of N(0, 1)
+Table: Approximate Probabilities for Large n
+
+| Probability Approximation | Approximate Distribution |
+|---|---|
+| $P\left(a\le \frac{\bar X-\mu}{\sigma/\sqrt{n}}\le b\right)\approx P(a\le Z\le b)$ | $Z\sim N(0,1)$ |
+| $P(a\le \bar X\le b)\approx P(a\le Z\le b)$ | $Z\sim N\left(\mu,\frac{\sigma^2}{n}\right)$ |
+| $P\left(a\le \sum_{i=1}^{n}X_i\le b\right)\approx P(a\le Z\le b)$ | $Z\sim N(n\mu,n\sigma^2)$ |
+
+Then recall that if $Z\sim N(\mu,\sigma^2)$
+
+$$
+P(a\le Z\le b)=P\left(\frac{a-\mu}{\sigma}\le \frac{Z-\mu}{\sigma}\le \frac{b-\mu}{\sigma}\right)=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right)
+$$
+
+where $\Phi(\cdot)$ is the cdf of $N(0,1)$.
 
 
 ### Approximation for discrete distribution
 
-To find a continuous distribution whose pdf is “close” to the histogram of the discrete distribution. Let Y = Pn i=1 Xi , where $X_1, \cdots$ , Xn are i.i.d. random sample drawn from discrete distribution with mean $\mu$ and variance $\sigma^2,$ then
+To find a continuous distribution whose pdf is “close” to the histogram of the discrete distribution.
+
+Let $Y=\sum_{i=1}^{n}X_i$, where $X_1,\cdots,X_n$ are i.i.d. random sample drawn from discrete distribution with mean $\mu$ and variance $\sigma^2$, then
 
 $$
-P(Y=k)\approx P(k - 1/2\le Z\le k+1/2)
+P(Y=k)\approx P\left(k-\frac{1}{2}\le Z\le k+\frac{1}{2}\right)
 $$
 
-discrete RV approximated by continuous RV pmf f (y) by CLT for large n, Y = Pn i=1 Xi can be approximated by $Z\sim N(n\mu, n\sigma^2)$ in the sense that the pdf of Z is close to the histogram of Y hard to calculate easy to calculate
+discrete RV approximated by continuous RV
+
+pmf $f(y)$
+
+by CLT for large n, $Y=\sum_{i=1}^{n}X_i$ can be approximated by $Z\sim N(n\mu,n\sigma^2)$ in the sense that the pdf of Z is close to the histogram of Y
+
+hard to calculate easy to calculate
 
 
 ### Chebyshev’s inequality
 
-Chebyshev’s Inequality If the RV X has a finite mean $\mu$ and finite nonzero variance $\sigma^2,$ then for every $k\ge 1,$
+Chebyshev’s Inequality
+
+If the RV X has a finite mean $\mu$ and finite nonzero variance $\sigma^2$, then for every $k\ge 1$,
 
 $$
-P(|X - \mu|\ge k\sigma)\le 1 k2
+P(|X-\mu|\ge k\sigma)\le \frac{1}{k^2}
 $$
 
-Or equivalently, if $\epsilon$ $=k\sigma,$ then
+Or equivalently, if $\epsilon=k\sigma$, then
 
 $$
-P(|X - \mu|\ge \epsilon)\le \sigma^2 \epsilon^2
+P(|X-\mu|\ge \epsilon)\le \frac{\sigma^2}{\epsilon^2}
 $$
 
 
-Graphical interpretation: This links to the interpretation of $\sigma^2: a$ measure of dispersion of the values that X can take with respect to its mean $\mu$.
+Graphical interpretation:
+
+This links to the interpretation of $\sigma^2$: a measure of dispersion of the values that X can take with respect to its mean $\mu$.
 
 
 ### Law of Large Numbers (LLN)
 
-Law of Large Numbers Let $X_1, X_2, \cdots$ , Xn be a random sample of size n drawn from a distribution with finite mean $\mu$ and finite nonzero variance, and let X be the sample mean. Then $X p -\to \mu,$ i.e., for any $\epsilon>0$, lim $n\to\infty$ $P X - \mu\ge$ $\epsilon$ = 0
+Law of Large Numbers
+
+Let $X_1,X_2,\cdots,X_n$ be a random sample of size n drawn from a distribution with finite mean $\mu$ and finite nonzero variance, and let $\bar X$ be the sample mean. Then $\bar X\xrightarrow{p}\mu$, i.e., for any $\epsilon>0$,
+
+$$
+\lim_{n\to\infty}P(|\bar X-\mu|\ge \epsilon)=0
+$$
 
 
 ### Limiting mgf technique
 
-Limiting mgf technique Let $\{M_n(t)\}\infty n=1$ be a sequence of mgfs for t in an open in-
+Limiting mgf technique
+
+Let $\{M_n(t)\}_{n=1}^{\infty}$ be a sequence of mgfs for t in an open interval around $t=0$. If $\lim_{n\to\infty}M_n(t)=M(t)$, for t in the open interval around $t=0$. Then the sequence of RVs
 
 $$
-terval around t=0. If \lim_{n\to\infty} M_n(t)=M(t), for t in the
+Z_n\xrightarrow{d}Z,
 $$
 
-open interval around t = 0. Then the sequence of $RVs Z_n d -\to Z,$ where Mn(t) and M(t) are mgfs of Zn and Z, respectively. Convergence of b(n, p)
+where $M_n(t)$ and $M(t)$ are mgfs of $Z_n$ and Z, respectively.
 
-1. as $n\to\infty$ with $\lambda=$ np being a constant, and let
-$Z_n\sim b(n, p)$ and $\int_{Poisson}^{\sim }(\lambda),$ then $Z_n d -\to Z$.
+Convergence of $b(n,p)$
+
+1. as $n\to\infty$ with $\lambda=np$ being a constant, and let $Z_n\sim b(n,p)$ and $Z\sim Poisson(\lambda)$, then $Z_n\xrightarrow{d}Z$.
 
 2. as $n\to\infty$ with p being a constant, and let
-$Z_n\sim b(n, p)$ and $Z\sim N(0, 1),$ then $Z_n/n - p p p(1 - p)/n d -\to Z$
+$Z_n\sim b(n,p)$ and $Z\sim N(0,1)$, then
+
+$$
+\frac{Z_n/n-p}{\sqrt{p(1-p)/n}}\xrightarrow{d}Z
+$$
 
 
 ### Backbone of Probability Theory
@@ -8964,7 +9562,11 @@ $Z_n\sim b(n, p)$ and $Z\sim N(0, 1),$ then $Z_n/n - p p p(1 - p)/n d -\to Z$
 2. Probability Axioms
 3. Conditional Probability and Independent Events
 4. RV
-4.1 Univariate RV: pmf or pdf, cdf, mathematical expectations (mean, variance, mgf), typical distributions including the normal distribution 4.2 Bivariate RV: joint pmf or pdf, marginals, and conditionals, mathematical expectations (covariance, correlation coefficient), typical distributions including the normal distribution 4.3 Multivariate RV (n independent RVs): Theorem 5.3-1, functions of $n\in N$ independent RVs, convergence of sequence of RVs, functions of $n\to\infty$ independent RVs, CLT, LLN
+4.1 Univariate RV: pmf or pdf, cdf, mathematical expectations (mean, variance, mgf), typical distributions including the normal distribution
+
+4.2 Bivariate RV: joint pmf or pdf, marginals, and conditionals, mathematical expectations (covariance, correlation coefficient), typical distributions including the normal distribution
+
+4.3 Multivariate RV (n independent RVs): Theorem 5.3-1, functions of $n\in N$ independent RVs, convergence of sequence of RVs, functions of $n\to\infty$ independent RVs, CLT, LLN
 
 
 ### Final Exam
