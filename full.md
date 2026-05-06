@@ -2281,40 +2281,76 @@ Description: There are experiments that result in counting the number of times t
 
 **Definition [Approximate Poisson Process (APP)]:**
 
-Let the number of occurrences of some event in a given continuous interval be counted. Then we have an APP with parameter $\lambda > 0$ if (a) The number of occurrences in non-overlapping subintervals are independent. (b) The probability of exactly one occurrence in a sufficiently short subinterval of length h is approximately $\lambdah. (c)$ The probability of two or more occurrences in a sufficiently short subinterval is essentially 0.
+Let the number of occurrences of some event in a given continuous interval be counted. Then we have an APP with parameter $\lambda>0$ if
+
+(a) The number of occurrences in non-overlapping subintervals are independent.
+
+(b) The probability of exactly one occurrence in a sufficiently short subinterval of length h is approximately $\lambda h$.
+
+(c) The probability of two or more occurrences in a sufficiently short subinterval is essentially 0.
 
 
 ### Poisson Distribution
 
-Consider a random experiment described by APP. Let X denote the number of occurrences in an interval with length 1. We aim
+Consider a random experiment described by APP. Let X denote the number of occurrences in an interval with length 1. We aim to find an approximation for
 
 $$
-to find an approximation for f (x)=P(X=x) with x=0, 1, 2, \cdots.
+f(x)=P(X=x)\quad \text{with }x=0,1,2,\cdots.
 $$
 
 To this goal,
 
 1. Partition the unit interval into n equally spaced subintervals.
-1 n 1 n 1 n
 
 2. If n is sufficiently large (n >> x), P(X = x) can be
 approximated by the probability that exactly x of these n subintervals each has one occurrence.
 
 
-2.1 By condition (c), the probability of two or more occurrences in any sufficiently short subinterval is 0. [n Bernoulli experiments.] 2.2 By condition (b), the probability of one occurrence in any subinterval (with length 1 n ) is approximately $\lambda1 n$ . [Same probability of success $\lambda1 n .] 2.3$ By condition (a), the n Bernoulli experiments are independent. [n Bernoulli trials with probability of success $\lambda1 n .]$ Therefore occurrence and nonoccurrence in the n subintervals are n Bernoulli trials with probability of success $\lambda n$
+2.1 By condition (c), the probability of two or more occurrences in any sufficiently short subinterval is 0. [n Bernoulli experiments.]
+
+2.2 By condition (b), the probability of one occurrence in any subinterval (with length $\frac{1}{n}$) is approximately $\lambda\frac{1}{n}$. [Same probability of success $\lambda\frac{1}{n}$.]
+
+2.3 By condition (a), the n Bernoulli experiments are independent. [n Bernoulli trials with probability of success $\lambda\frac{1}{n}$.]
+
+Therefore occurrence and nonoccurrence in the n subintervals are n Bernoulli trials with probability of success $\frac{\lambda}{n}$
 
 
-3. Therefore, P(X = x) can be approximated by the probability
-of having x successes in these n Bernoulli trials $for b(n, p=\lambda n )$ n! $x!(n - x)! \lambda n )x (1 - \lambda n )n-x$
-
-4. Let $n\to\infty$. Then
-lim $n\to\infty$ n! $x!(n - x)! \lambda n )x (1 - \lambda n )n-x=lim$ $n\to\infty$ n! $(n - x)!nx \cdot \lambdax$ x! $(1 - \lambda n )n (1 - \lambda n )-x$
-
-
-Noting lim $n\to\infty$ n! $(n - x)!nx=1 lim$ $n\to\infty$ $(1 - \lambda n )n=e-\lambda$ , lim $n\to\infty$ $(1 - \lambda n )-x=1$ We have
+3. Therefore, P(X = x) can be approximated by the probability of having x successes in these n Bernoulli trials for $b(n,p=\frac{\lambda}{n})$
 
 $$
-P(X=x)=\lim_{n\to\infty} n! (n - x)!nx \cdot \lambdax x! (1 - \lambda n)n (1 - \lambda n)-x=\lambdax e-\lambda x!
+\frac{n!}{x!(n-x)!}\left(\frac{\lambda}{n}\right)^x\left(1-\frac{\lambda}{n}\right)^{n-x}
+$$
+
+4. Let $n\to\infty$. Then
+
+$$
+\lim_{n\to\infty}\frac{n!}{x!(n-x)!}\left(\frac{\lambda}{n}\right)^x\left(1-\frac{\lambda}{n}\right)^{n-x}
+$$
+
+$$
+=\lim_{n\to\infty}\frac{n!}{(n-x)!n^x}\cdot \frac{\lambda^x}{x!}\left(1-\frac{\lambda}{n}\right)^n\left(1-\frac{\lambda}{n}\right)^{-x}
+$$
+
+
+Noting
+
+$$
+\lim_{n\to\infty}\frac{n!}{(n-x)!n^x}=1
+$$
+
+$$
+\lim_{n\to\infty}\left(1-\frac{\lambda}{n}\right)^n=e^{-\lambda},
+$$
+
+$$
+\lim_{n\to\infty}\left(1-\frac{\lambda}{n}\right)^{-x}=1
+$$
+
+We have
+
+$$
+P(X=x)=\lim_{n\to\infty}\frac{n!}{(n-x)!n^x}\cdot \frac{\lambda^x}{x!}\left(1-\frac{\lambda}{n}\right)^n\left(1-\frac{\lambda}{n}\right)^{-x}
+=\frac{\lambda^x e^{-\lambda}}{x!}
 $$
 
 
@@ -2616,16 +2652,20 @@ $$
 Key concepts and/or techniques:
 
 - Continuous RV: A RV X : $S\to S$ with S being an interval or unions of intervals is said to be a continuous RV.
-- pdf: Probability Density Function (pdf) For a continuous RV X with range S, if there exists $a function f (x):S\to (0, \infty)$ such that
-$1. f (x) > 0, x\in S$
-2. R S
+- pdf:
+**Probability Density Function (pdf)**
+
+For a continuous RV X with range S, if there exists a function $f(x):S\to (0,\infty)$ such that
+
+1. $f(x)>0,\ x\in S$
+2. $\int_S f(x)dx=1$
+3. If $[a,b]\subseteq S$
 
 $$
-f (x)dx=1
+P(a\le X\le b)\triangleq \int_a^b f(x)dx
 $$
 
-3. If $[a, b]\subseteq S$
-$P(a\le X\le b)$ $\triangleq$ = Z b a f (x)dx then f is called the probability density function (pdf).
+then f is called the probability density function (pdf).
 
 
 Key concepts and/or techniques:
@@ -2633,7 +2673,13 @@ Key concepts and/or techniques:
 - Interpretation of pdf:
 **Interpretation:**
 
-$For [a, b]\subseteq S, P(a\le X\le b)=\int_{a}^{b} f (x)dx f(x) x$ area is $P(a\le X\le b)$
+For $[a,b]\subseteq S$,
+
+$$
+P(a\le X\le b)=\int_a^b f(x)dx
+$$
+
+area is $P(a\le X\le b)$
 
 
 Key concepts and/or techniques:
@@ -2660,29 +2706,62 @@ $P(a\le X\le b)=F(b) - F(a)$
 
 ### Mathematical Expectation
 
-Mathematical Expectation Let X be a continuous RV with pdf f (x) : $S\to (0, \infty)$. If R S g(x)f (x)dx exists, it is called the mathematical expectation for g(X) and denoted by E[g(X)] = Z S g(x)f (x)dx If the range of X is extended from S to R with $f (x)=0 for x /\in S,$ then $E[g(X)]=\int_{-\infty}^{\infty} g(x)f (x)dx Expectation$ is a linear operator [Theorem 2.2-1, page 60]. E[c1g1(X) + c2g2(X)] = c1E[g1(X)] + c2E[g2(X)]
+**Mathematical Expectation**
+
+Let X be a continuous RV with pdf $f(x):S\to (0,\infty)$. If $\int_S g(x)f(x)dx$ exists, it is called the mathematical expectation for $g(X)$ and denoted by
+
+$$
+E[g(X)]=\int_S g(x)f(x)dx
+$$
+
+If the range of X is extended from S to R with $f(x)=0$ for $x\notin S$, then
+
+$$
+E[g(X)]=\int_{-\infty}^{\infty} g(x)f(x)dx
+$$
+
+Expectation is a linear operator [Theorem 2.2-1, page 60].
+
+$$
+E[c_1g_1(X)+c_2g_2(X)]=c_1E[g_1(X)]+c_2E[g_2(X)]
+$$
 
 
 ### Special Mathematical Expectations
 
-1. [g(X) = X]: Mean of X, E[X] =
-R S xf (x)dx
+1. $[g(X)=X]$: Mean of X, $E[X]=\int_S xf(x)dx$
 
-$2. [g(X)=(X - E[X])^{2}]: Variance$ of X,
-$Var[X]=E[(X - E[X])^{2} ]=Z S (x - E[X])^{2} f (x)dx$
+2. $[g(X)=(X-E[X])^2]$: Variance of X,
 
-3. [g(X) = Xr ], Moments of X:
-E[Xr ] = Z S xr f (x)dx
+$$
+Var[X]=E[(X-E[X])^2]=\int_S (x-E[X])^2f(x)dx
+$$
+
+3. $[g(X)=X^r]$, Moments of X:
+
+$$
+E[X^r]=\int_S x^rf(x)dx
+$$
 
 
-4. [g(X) = etX ]: Moment generating function (mgf). If there
+4. $[g(X)=e^{tX}]$: Moment generating function (mgf). If there
 exists h > 0, such that
 
 $$
-M(t)=E[etX ]=\int_{etx}^{S} f (x)dx, -h < t < h for some h > 0
+M(t)=E[e^{tX}]=\int_S e^{tx}f(x)dx,\quad -h<t<h\text{ for some }h>0
 $$
 
-Mgf determines the distribution of X and all moments exist and are finite M(r) (0) = E[Xr which can be used to derive the mean and variance of $a RV X E[X]=M' (0), Var[X]=M'' (0) - (M' (0))^{2}$
+Mgf determines the distribution of X and all moments exist and are finite
+
+$$
+M^{(r)}(0)=E[X^r]
+$$
+
+which can be used to derive the mean and variance of a RV X
+
+$$
+E[X]=M'(0),\quad Var[X]=M''(0)-(M'(0))^2
+$$
 
 
 ### Example 3, page 98
@@ -2690,20 +2769,42 @@ Mgf determines the distribution of X and all moments exist and are finite M(r) (
 Let X have the pdf
 
 $$
-f (x)=1 100, 0 < x < 100 0, otherwise.\Leftrightarrow X\sim U(0, 100) E[X]=\int_{-\infty}^{\infty} xf (x)dx=\int_{0}^{100} x 1 100 dx=1 100 \cdot 1/2 x_2 100 0=50
+f(x)=
+\begin{cases}
+\frac{1}{100}, & 0<x<100\\
+0, & \text{otherwise}.
+\end{cases}
+\Leftrightarrow X\sim U(0,100)
 $$
 
-$Var[X]=E[(X - E[X])^{2} ]=\int_{0}^{100} (x - 50)^{2} 1 100$ dx = 2500 3 .
+$$
+E[X]=\int_{-\infty}^{\infty}xf(x)dx=\int_0^{100}x\frac{1}{100}dx=\frac{1}{100}\cdot \frac{1}{2}x^2\Big|_0^{100}=50
+$$
+
+$$
+Var[X]=E[(X-E[X])^2]=\int_0^{100}(x-50)^2\frac{1}{100}dx=\frac{2500}{3}.
+$$
 
 
 ### Mean and Variance for U(a, b)
 
-Actually, $for X\sim U(a, b) E[X]=a+b 2$ , $Var[X]=(b - a)^{2} 12$ , They can be derived by
+Actually, for $X\sim U(a,b)$
+
+$$
+E[X]=\frac{a+b}{2},\quad Var[X]=\frac{(b-a)^2}{12},
+$$
+
+They can be derived by
 
 1. the definition
 2. the mgf technique?
+
 $$
-M(t)=etb-eta t(b-a), t \ne0 1, t=0
+M(t)=
+\begin{cases}
+\frac{e^{tb}-e^{ta}}{t(b-a)}, & t\ne 0\\
+1, & t=0
+\end{cases}
 $$
 
 It does not work as usual and is skipped.
@@ -2716,28 +2817,61 @@ It does not work as usual and is skipped.
 Let X be a continuous RV and have the pdf
 
 $$
-f (x)=xe-x, 0 < x < \infty 0, otherwise E[X] and Var[X] ? M(t)=E[etX ]=\int_{-\infty}^{\infty} etx f (x)dx=\int_0^\infty xe-x etx dx=\int_0^\infty xe-(1-t)x dx=" - xe-(1-t)x 1 - t - e-(1-t)x (1 - t)^{2} # \infty 0
+f(x)=
+\begin{cases}
+xe^{-x}, & 0<x<\infty\\
+0, & \text{otherwise}
+\end{cases}
 $$
 
+E[X] and Var[X]?
 
 $$
-M(t)=lim b\to\infty " - be-(1-t)b 1 - t - e-(1-t)b (1 - t)^{2} #+1 (1 - t)^{2} whent<1, i.e., 1-t>0==============1 (1 - t)^{2} M' (t)=2 \cdot 1 (1 - t)^{3}\Rightarrow M' (0)=2 M'' (t)=6 \cdot 1 (1 - t)^{4}\Rightarrow M'' (0)=6 E[X]=M' (0)=2,
+M(t)=E[e^{tX}]=\int_{-\infty}^{\infty}e^{tx}f(x)dx=\int_0^\infty xe^{-x}e^{tx}dx=\int_0^\infty xe^{-(1-t)x}dx
 $$
 
-$Var[X]=E[X_2 ] - (E[X])^{2}=M'' (0) - (M' (0))^{2}=2$
+$$
+=\left[-\frac{xe^{-(1-t)x}}{1-t}-\frac{e^{-(1-t)x}}{(1-t)^2}\right]_0^\infty
+$$
+
+$$
+M(t)=\lim_{b\to\infty}\left[-\frac{be^{-(1-t)b}}{1-t}-\frac{e^{-(1-t)b}}{(1-t)^2}+\frac{1}{(1-t)^2}\right]
+$$
+
+when $t<1$, i.e., $1-t>0$
+
+$$
+M(t)=\frac{1}{(1-t)^2}
+$$
+
+$$
+M'(t)=2\cdot \frac{1}{(1-t)^3}\Rightarrow M'(0)=2
+$$
+
+$$
+M''(t)=6\cdot \frac{1}{(1-t)^4}\Rightarrow M''(0)=6
+$$
+
+$$
+E[X]=M'(0)=2,
+$$
+
+$$
+Var[X]=E[X^2]-(E[X])^2=M''(0)-(M'(0))^2=2
+$$
 
 
 ### (100p)th percentile
 
 **Definition:**
 
-$Given p\in (0, 1), \pip$ is a number such that the area under f (x) to the left of $\pip$ is p. That is $p=\int_{-\infty}^{\pip}$
+Given $p\in(0,1)$, $\pi_p$ is a number such that the area under $f(x)$ to the left of $\pi_p$ is p. That is
 
 $$
-f (x)dx=F(\pip)
+p=\int_{-\infty}^{\pi_p}f(x)dx=F(\pi_p)
 $$
 
-The 50th percentile is called the median. The 25th and 75th percentiles are called the first and third quantiles, respectively. The median is also called the 2nd quantile. $\pi0.25 \pi0.5 \pi0.75 \pip p f(x) x F(x) x 0.25 0.5 0.75 1 p \pi0.25 \pi0.5 \pi0.75$
+The 50th percentile is called the median. The 25th and 75th percentiles are called the first and third quantiles, respectively. The median is also called the 2nd quantile.
 
 
 ### Example 5
@@ -2745,13 +2879,29 @@ The 50th percentile is called the median. The 25th and 75th percentiles are call
 Let X be a continuous RV with the pdf
 
 $$
-f (x)=3x2 43 e-(x 4)^{3}, 0 < x < \infty
+f(x)=\frac{3x^2}{4^3}e^{-(\frac{x}{4})^3},\quad 0<x<\infty
 $$
 
-What is $\pi0.3$?
+What is $\pi_{0.3}$?
 
 $$
-F(x)=\int_{-\infty}^{x} f (y)dy=0, -\infty < x < 0 1 - e(-x 4)^{3}, 0\le x < \infty F(\pi0.3)=P(X\le \pi0.3)=0.3\Rightarrow 1 - e(- \pi0.3 4)^{3}=0.3, ln 0.7=(- \pi0.3 4)^{3}\Rightarrow \pi0.3=-4(ln 0.7) 1/3=2.84
+F(x)=\int_{-\infty}^x f(y)dy=
+\begin{cases}
+0, & -\infty<x<0\\
+1-e^{-(\frac{x}{4})^3}, & 0\le x<\infty
+\end{cases}
+$$
+
+$$
+F(\pi_{0.3})=P(X\le \pi_{0.3})=0.3
+$$
+
+$$
+\Rightarrow 1-e^{-(\frac{\pi_{0.3}}{4})^3}=0.3,\quad \ln 0.7=-\left(\frac{\pi_{0.3}}{4}\right)^3
+$$
+
+$$
+\Rightarrow \pi_{0.3}=-4(\ln 0.7)^{\frac{1}{3}}=2.84
 $$
 
 
@@ -2765,22 +2915,26 @@ Distribution
 Now consider the approximate Poisson process (APP) with average number of occurrence $\lambda$ in a unit interval. Poisson distribution: let X be the number of occurrences of some events in the unit interval with
 
 $$
-f (x)=\lambdax e-\lambda x!, x=0, 1, \cdots. E[X]=\lambda, Var[X]=\lambda
+f(x)=\frac{\lambda^x e^{-\lambda}}{x!},\quad x=0,1,\cdots.
+$$
+
+$$
+E[X]=\lambda,\quad Var[X]=\lambda
 $$
 
 
 ### Number of occurrences in an interval with length T
 
-Let Y be the number of occurrences of some events in the interval with length T. Naturally, the interval with length T is treated as a new “unit interval”, and then Y has a Poisson distribution with $E[Y ]=\lambdaT$ and thus its pmf is
+Let Y be the number of occurrences of some events in the interval with length T. Naturally, the interval with length T is treated as a new “unit interval”, and then Y has a Poisson distribution with $E[Y]=\lambda T$ and thus its pmf is
 
 $$
-f (y)=(\lambdaT)y e-\lambdaT y!, y=0, 1, \cdots
+f(y)=\frac{(\lambda T)^y e^{-\lambda T}}{y!},\quad y=0,1,\cdots
 $$
 
 Therefore, we have for any APP with average number of occurrence $\lambda$ in a unit interval, the probability of having no occurrence in an interval with length T is
 
 $$
-P(Y=0)=e-\lambdaT
+P(Y=0)=e^{-\lambda T}
 $$
 
 = P(no occurrence in the interval with length T)
@@ -2792,7 +2946,16 @@ $$
 waiting time until the first occurrence.
 
 2. Define the waiting time by W . Then our goal is to derive the
-pdf of W . Idea: 1.derive cdf of W, F(w) 2.f $(w)=F'(w)$
+pdf of W .
+
+Idea:
+
+$$
+\begin{cases}
+1.\ \text{derive cdf of } W,\ F(w)\\
+2.\ f(w)=F'(w)
+\end{cases}
+$$
 
 $$
 F(w)=P(W\le w)
@@ -2804,7 +2967,7 @@ $$
 F(w)=0, for w < 0.
 $$
 
-$For w\ge 0,$
+For $w\ge 0$,
 
 $$
 F(w)=P(W\le w)=1 - P(W > w)
@@ -2814,13 +2977,19 @@ $$
 where
 
 $$
-P(W > w)=P(no occurrences in [0, w])=e-\lambdaw
+P(W>w)=P(\text{no occurrences in }[0,w])=e^{-\lambda w}
 $$
 
 Therefore,
 
 $$
-F(w)=1 - e-\lambdaw for w\ge 0 leading to f (w)=F' (w)=\lambdae-\lambdaw, w\ge 0
+F(w)=1-e^{-\lambda w}\quad \text{for }w\ge 0
+$$
+
+leading to
+
+$$
+f(w)=F'(w)=\lambda e^{-\lambda w},\quad w\ge 0
 $$
 
 
@@ -2831,17 +3000,30 @@ $$
 A RV X has an exponential distribution if its pdf is
 
 $$
-f (x)=1 \theta e- x \theta, x\ge 0, \theta > 0
+f(x)=\frac{1}{\theta}e^{-\frac{x}{\theta}},\quad x\ge 0,\ \theta>0
 $$
 
-Accordingly, the waiting time until the first occurrence for an APP has an exponential distribution with $\theta=1 \lambda [\lambda$: the average number of occurrences per unit $time] 1 \theta x f(x)$ decay exponentially 0
+Accordingly, the waiting time until the first occurrence for an APP has an exponential distribution with $\theta=\frac{1}{\lambda}$ [$\lambda$: the average number of occurrences per unit time]
 
 
 ### Mathematical expectations
 
 3. mgf, mean and variance
 $$
-M(t)=E[etX ]=\int_0^\infty etx \cdot 1 \theta e- x \theta dx=1 \theta 1 (t - 1 \theta) e(t- 1 \theta)x \infty 0=1 1 - t\theta, t < 1 \theta\Rightarrow M' (t)=\theta (1 - \thetat)^{2}, M'' (t)=2\theta^2 (1 - \thetat)^{3}\Rightarrow M' (0)=\theta=E[X], M'' (0)=2\theta^2\Rightarrow Var[X]=\theta^2
+M(t)=E[e^{tX}]=\int_0^\infty e^{tx}\cdot \frac{1}{\theta}e^{-\frac{x}{\theta}}dx
+$$
+
+$$
+=\frac{1}{\theta}\frac{1}{(t-\frac{1}{\theta})}e^{(t-\frac{1}{\theta})x}\Big|_0^\infty
+=\frac{1}{1-t\theta},\quad t<\frac{1}{\theta}
+$$
+
+$$
+\Rightarrow M'(t)=\frac{\theta}{(1-\theta t)^2},\quad M''(t)=\frac{2\theta^2}{(1-\theta t)^3}
+$$
+
+$$
+\Rightarrow M'(0)=\theta=E[X],\quad M''(0)=2\theta^2\Rightarrow Var[X]=\theta^2
 $$
 
 Therefore, $\theta$ is the average waiting time for one customer and the unit of the waiting time is the same as the unit interval of the APP.
@@ -2851,16 +3033,16 @@ Therefore, $\theta$ is the average waiting time for one customer and the unit of
 
 **Question:**
 
-Customers arrive in a shop according to APP at a mean rate of 20 per hour. What’s the probability that the shopkeeper will have to wait more than 5 minutes for the arrival of the first customer? Let X denote the waiting time in minute until the first customer arrives and note that $\lambda=1/3$ is the average number of customers per minute. Thus $\theta=1 \lambda$
+Customers arrive in a shop according to APP at a mean rate of 20 per hour. What’s the probability that the shopkeeper will have to wait more than 5 minutes for the arrival of the first customer? Let X denote the waiting time in minute until the first customer arrives and note that $\lambda=\frac{1}{3}$ is the average number of customers per minute. Thus
 
 $$
-=3 and f (x)=1/3 e- 1/3 x, x\ge 0
+\theta=\frac{1}{\lambda}=3\quad \text{and}\quad f(x)=\frac{1}{3}e^{-\frac{1}{3}x},\quad x\ge 0
 $$
 
 Hence
 
 $$
-P(X > 5)=\int_{5}^{\infty} 1/3 e-1/3 x dx=e-5/3\approx 0.18
+P(X>5)=\int_5^\infty \frac{1}{3}e^{-\frac{1}{3}x}dx=e^{-\frac{5}{3}}\approx 0.18
 $$
 
 
@@ -2871,47 +3053,59 @@ $$
 
 Key concepts and/or techniques:
 
-- Mathematical Expectations: E[g(X)] = R S g(x)f (x)dx
-1. [g(X) = X]: Mean of X, E[X] =
-R S xf (x)dx
+- Mathematical Expectations: $E[g(X)]=\int_S g(x)f(x)dx$
 
-$2. [g(X)=(X - E[X])^{2}$
-]: Variance of $X, Var[X]=E[(X - E[X])^{2} ]=Z S (x - E[X])^{2} f (x)dx$
+1. $[g(X)=X]$: Mean of X, $E[X]=\int_S xf(x)dx$
 
-3. [g(X) = Xr
-], Moments of X: E[Xr ] = Z S xr f (x)dx
-
-4. [g(X) = etX
-]: mgf, if there exists h > 0, such that
+2. $[g(X)=(X-E[X])^2]$: Variance of X,
 
 $$
-M(t)=E[etX ]=\int_{etx}^{S} f (x)dx, -h < t < h for some h > 0 M(r) (0)=E[Xr ], E[X]=M' (0), Var[X]=M'' (0) - (M' (0))^{2}
+Var[X]=E[(X-E[X])^2]=\int_S (x-E[X])^2f(x)dx
 $$
 
+3. $[g(X)=X^r]$, Moments of X:
 
-- (100p)th percentile: $Given p\in (0, 1), \pip$ is a number such that the area under f (x) to the left of $\pip$ is p. That is $p=\int_{-\infty}^{\pip}$
 $$
-f (x)dx=F(\pip)
+E[X^r]=\int_S x^rf(x)dx
 $$
 
-The 50th percentile is called the median. The 25th and 75th percentiles are called the first and third quantiles, respectively. The median is also called the 2nd quantile. $\pi0.25 \pi0.5 \pi0.75 \pip p f(x) x F(x) x 0.25 0.5 0.75 1 p \pi0.25 \pi0.5 \pi0.75$
+4. $[g(X)=e^{tX}]$: mgf, if there exists h > 0, such that
 
-
-- Exponential distribution with parameter $\theta=1 \lambda$ : X, the waiting time until the first occurrence in an approximate Poisson process with parameter $\lambda > 0$ and its pdf takes the form of
 $$
-f (x)=1 \theta e- x \theta, x\ge 0, \theta > 0 1 \theta x f(x) decay exponentially 0
+M(t)=E[e^{tX}]=\int_S e^{tx}f(x)dx,\quad -h<t<h\text{ for some }h>0
+$$
+
+$$
+M^{(r)}(0)=E[X^r],\quad E[X]=M'(0),\quad Var[X]=M''(0)-(M'(0))^2
+$$
+
+- (100p)th percentile:
+
+Given $p\in(0,1)$, $\pi_p$ is a number such that the area under $f(x)$ to the left of $\pi_p$ is p. That is
+
+$$
+p=\int_{-\infty}^{\pi_p}f(x)dx=F(\pi_p)
+$$
+
+The 50th percentile is called the median. The 25th and 75th percentiles are called the first and third quantiles, respectively. The median is also called the 2nd quantile.
+
+
+- Exponential distribution with parameter $\theta=\frac{1}{\lambda}$: X, the waiting time until the first occurrence in an approximate Poisson process with parameter $\lambda>0$ and its pdf takes the form of
+
+$$
+f(x)=\frac{1}{\theta}e^{-\frac{x}{\theta}},\quad x\ge 0,\ \theta>0
 $$
 
 Mean and Variance:
 
 $$
-E[X]=\theta, Var[X]=\theta^2
+E[X]=\theta,\quad Var[X]=\theta^2
 $$
 
 Mgf:
 
 $$
-M(t)=1 1 - t\theta, t < 1 \theta
+M(t)=\frac{1}{1-t\theta},\quad t<\frac{1}{\theta}
 $$
 
 
@@ -2920,31 +3114,41 @@ $$
 Let X describe the number of occurrences of some events in a unit interval with
 
 $$
-f (x)=\lambdax e-\lambda x!, x=0, 1, \cdots, E[X]=Var[X]=\lambda
+f(x)=\frac{\lambda^x e^{-\lambda}}{x!},\quad x=0,1,\cdots,\quad E[X]=Var[X]=\lambda
 $$
 
-For an interval with length T, which should be treated as a new “unit interval”, the number of occurrences $Y has E[Y ]=\lambdaT$ and thus its pmf is
+For an interval with length T, which should be treated as a new “unit interval”, the number of occurrences Y has $E[Y]=\lambda T$ and thus its pmf is
 
 $$
-f (y)=(\lambdaT)y e-\lambdaT y!, y=0, 1, \cdots
+f(y)=\frac{(\lambda T)^y e^{-\lambda T}}{y!},\quad y=0,1,\cdots
 $$
 
-Then $for \alpha=1, 2,$ . . .,
+Then for $\alpha=1,2,\ldots$,
 
 $$
-P(Y < \alpha)=\sum_{k=0}^{\alpha-1} (\lambdaT)ke-\lambdaT k!=P({the number of occurrence smaller than \alpha
+P(Y<\alpha)=\sum_{k=0}^{\alpha-1}\frac{(\lambda T)^k e^{-\lambda T}}{k!}
 $$
 
-in the interval with length T})
+$$
+=P(\{\text{the number of occurrence smaller than }\alpha\text{ in the interval with length }T\})
+$$
 
 
 ### Gamma distribution
 
-1. Description: Consider an APP. We are interested in the
-waiting time until the $\alphath$ occurrence, $\alpha=1, 2,$ . . ..
+1. Description: Consider an APP. We are interested in the waiting time until the $\alpha$th occurrence, $\alpha=1,2,\ldots$.
 
 2. Define the waiting time by W . Then our goal is to derive the
-pdf of W . Idea: 1.derive cdf of W, F(w) 2.f $(w)=F'(w)$
+pdf of W .
+
+Idea:
+
+$$
+\begin{cases}
+1.\ \text{derive cdf of } W,\ F(w)\\
+2.\ f(w)=F'(w)
+\end{cases}
+$$
 
 $$
 F(w)=P(W\le w)
@@ -2956,18 +3160,27 @@ $$
 F(w)=0, for w < 0.
 $$
 
-$For w\ge 0,$
+For $w\ge 0$,
 
 $$
-F(w)=P(W\le w)=1 - P(W > w) P(W > w)=P(\{number of occurrences in [0, w] smaller than \alpha\})
+F(w)=P(W\le w)=1-P(W>w)
+$$
+
+$$
+P(W>w)=P(\{\text{number of occurrences in }[0,w]\text{ smaller than }\alpha\})
 $$
 
 
 $$
-P(W > w)=P(\{number of occurrences in [0, w] smaller than \alpha\})=\sum_{k=0}^{\alpha-1} (\lambdaw)ke-\lambdaw k! f (w)=F' (w)=\lambda\alphaw\alpha-1 (\alpha - 1)! e-\lambdaw, w > 0.
+P(W>w)=P(\{\text{number of occurrences in }[0,w]\text{ smaller than }\alpha\})
+=\sum_{k=0}^{\alpha-1}\frac{(\lambda w)^k e^{-\lambda w}}{k!}
 $$
 
-pdf of this form is said to be of the Gamma type and W is said to have Gamma distribution. The waiting time until the $\alphath$ occurrence in the APP, has a Gamma distribution with parameters $\alpha$ and $\lambda$.
+$$
+f(w)=F'(w)=\frac{\lambda^\alpha w^{\alpha-1}}{(\alpha-1)!}e^{-\lambda w},\quad w>0.
+$$
+
+pdf of this form is said to be of the Gamma type and W is said to have Gamma distribution. The waiting time until the $\alpha$th occurrence in the APP, has a Gamma distribution with parameters $\alpha$ and $\lambda$.
 
 
 ### Gamma Function
@@ -2976,7 +3189,17 @@ With the so-called Gamma function, we can obtain a more general definition of Ga
 
 **Definition [Gamma function(generalized factorial)]:**
 
-$\Gamma(t)=\int_0^\infty yt-1 e-y$ dy, t > 0 For t > 1, the following recurrence property holds: $\Gamma(t)=-yt-1 e-y \infty 0+\int_0^\infty (t - 1)yt-2 e-y$ dy $=(t - 1)\Gamma(t - 1)$ As a result,
+$$
+\Gamma(t)=\int_0^\infty y^{t-1}e^{-y}dy,\quad t>0
+$$
+
+For $t>1$, the following recurrence property holds:
+
+$$
+\Gamma(t)=-y^{t-1}e^{-y}\Big|_0^\infty+\int_0^\infty (t-1)y^{t-2}e^{-y}dy=(t-1)\Gamma(t-1)
+$$
+
+As a result,
 
 $$
 \Gamma(n)=(n - 1)\Gamma(n - 1)=(n - 1)(n - 2)\Gamma(n - 2)=\cdots=(n - 1) \cdots 2\Gamma(1)=(n - 1)!(\Gamma(1)=1)
@@ -2993,7 +3216,7 @@ With the so-called Gamma function, we can obtain a more general definition of Ga
 A RV X has a Gamma distribution if its pdf is
 
 $$
-f (x)=1 \Gamma(\alpha)\theta\alpha x\alpha-1 e- x \theta, x\ge 0, \alpha > 0, \theta > 0,
+f(x)=\frac{1}{\Gamma(\alpha)\theta^\alpha}x^{\alpha-1}e^{-\frac{x}{\theta}},\quad x\ge 0,\ \alpha>0,\ \theta>0,
 $$
 
 where $\theta$ and $\alpha$ are the two parameters.
@@ -3001,29 +3224,43 @@ where $\theta$ and $\alpha$ are the two parameters.
 - Gamma pdf f (x) is well-defined pdf (by the definition of $\Gamma(\alpha))$
 - mgf (exercise 3.2-7)
 $$
-M(t)=1 (1 - \thetat)\alpha, t < 1 \theta E[X]=\alpha\theta, Var[X]=\alpha\theta^2
+M(t)=\frac{1}{(1-\theta t)^\alpha},\quad t<\frac{1}{\theta}
 $$
 
-A special case: when $\alpha=1, Gamma$ distribution reduces to exponential distribution.
+$$
+E[X]=\alpha\theta,\quad Var[X]=\alpha\theta^2
+$$
+
+A special case: when $\alpha=1$, Gamma distribution reduces to exponential distribution.
 
 
 ### Chi-square Distribution
 
 **Definition:**
 
-Let X have a Gamma distribution with $\theta=2, \alpha=r 2, r$ is an integer. The pdf of X is
+Let X have a Gamma distribution with $\theta=2,\ \alpha=\frac{r}{2}$, r is an integer. The pdf of X is
 
 $$
-f (x)=1 \Gamma(r 2)^{2} r 2 x r 2 -1 e-x 2, x > 0
+f(x)=\frac{1}{\Gamma(\frac{r}{2})2^{\frac{r}{2}}}x^{\frac{r}{2}-1}e^{-\frac{x}{2}},\quad x>0
 $$
 
 Then X has chi-square distribution with degrees of freedom r, and denoted by $X\sim \chi^2(r)$
 
 $$
-E[X]=\alpha\theta=r 2 \cdot 2=r Var[X]=\alpha\theta^2=r 2 \cdot 22=2r
+E[X]=\alpha\theta=\frac{r}{2}\cdot 2=r
 $$
 
-Mgf : $M(t)=(1 - 2t)- r 2$ , t < 1 2 Note: The interpretation of Chi-square distribution is deferred.
+$$
+Var[X]=\alpha\theta^2=\frac{r}{2}\cdot 2^2=2r
+$$
+
+Mgf:
+
+$$
+M(t)=(1-2t)^{-\frac{r}{2}},\quad t<\frac{1}{2}
+$$
+
+Note: The interpretation of Chi-square distribution is deferred.
 
 
 ### Remark
@@ -3037,13 +3274,10 @@ $$
 
 ### Example 2
 
-Let X have a chi-square distribution with r = 5 degrees of freedom. Then using table IV in Appendix B on page 501, we $have P(1.145\le X\le 12.83)=F(12.83) - F(1.145)$
-
-
-Let X have a chi-square distribution with r = 5 degrees of freedom. Then using table IV in Appendix B on page 501, we $have P(1.145\le X\le 12.83)=F(12.83) - F(1.145)$
+Let X have a chi-square distribution with r = 5 degrees of freedom. Then using table IV in Appendix B on page 501, we have
 
 $$
-=0.975 - 0.05=0.925.
+P(1.145\le X\le 12.83)=F(12.83)-F(1.145)=0.975-0.05=0.925.
 $$
 
 
@@ -3065,7 +3299,7 @@ When observed over a large population, many things of interests have a “bell-s
 A continuous RV X is said to be normal or Gaussian if it has a pdf of the form
 
 $$
-f (x)=1 / \sqrt\{2\pi\sigma^2\} exp(- 1/2 \cdot (x - \mu)^{2} \sigma^2), x\in R
+f(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{1}{2}\cdot \frac{(x-\mu)^2}{\sigma^2}\right),\quad x\in R
 $$
 
 where $\mu\in R$ and $\sigma^2 > 0$ are two parameters characterizing the normal distribution. Briefly, $X\sim N(\mu, \sigma^2)$
@@ -3076,7 +3310,9 @@ where $\mu\in R$ and $\sigma^2 > 0$ are two parameters characterizing the normal
 f (x) is a well-defined pdf
 
 1. f (x) > 0 for all $x\in R$.
-$2. R \infty -\infty f (x)dx=1$ If time permits, we will prove $R \infty -\infty f (x)dx=1$ in the end of this lecture. In any case, the proof can be found in the supplementary materials to this lecture.
+2. $\int_{-\infty}^{\infty}f(x)dx=1$
+
+If time permits, we will prove $\int_{-\infty}^{\infty}f(x)dx=1$ in the end of this lecture. In any case, the proof can be found in the supplementary materials to this lecture.
 
 
 ### mgf, mean, variance
@@ -3084,34 +3320,73 @@ $2. R \infty -\infty f (x)dx=1$ If time permits, we will prove $R \infty -\infty
 Assume $X\sim N(\mu, \sigma^2)$
 
 $$
-M(t)=E[etX ]=\int_{-\infty}^{\infty} etx 1 / \sqrt\{2\pi\sigma^2\} e-1/2 (x-\mu)^{2} \sigma^2 dx etx e-1/2 (x-\mu)^{2} \sigma^2=exp - 1/2\sigma^2 [x_2 - 2(\mu+\sigma^2 t)x+\mu^2
+M(t)=E[e^{tX}]=\int_{-\infty}^{\infty}e^{tx}\frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{1}{2}\frac{(x-\mu)^2}{\sigma^2}}dx
 $$
 
+$$
+e^{tx}e^{-\frac{1}{2}\frac{(x-\mu)^2}{\sigma^2}}
+=\exp\left\{-\frac{1}{2\sigma^2}\left[x^2-2(\mu+\sigma^2t)x+\mu^2\right]\right\}
+$$
 
-Consider x2 $- 2(\mu+\sigma^2 t)x+\mu^2=[x - (\mu+\sigma^2 t)]^{2} - 2\mu\sigma^2 t - \sigma4$ t2
+Consider
 
 $$
-M(t)=\int_{-\infty}^{\infty} 1 / \sqrt\{2\pi\sigma^2\} exp - 1/2\sigma^2 x - (\mu+\sigma^2 t) ]^{2} dx \cdot exp -2\mu\sigma2t - \sigma4t2 -2\sigma^2
+x^2-2(\mu+\sigma^2t)x+\mu^2=[x-(\mu+\sigma^2t)]^2-2\mu\sigma^2t-\sigma^4t^2
+$$
+
+$$
+M(t)=\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{1}{2\sigma^2}[x-(\mu+\sigma^2t)]^2\right)dx
+\cdot \exp\left(\frac{-2\mu\sigma^2t-\sigma^4t^2}{-2\sigma^2}\right)
 $$
 
 
 Recall that
 
-- $=\int_{-\infty}^{\infty} 1 / \sqrt\{2\pi\sigma^2\} exp - (x - \mu)^{2} 2\sigma^2$ dx = 1, independent of $\mu$ Therefore, $\int_{-\infty}^{\infty} 1 / \sqrt\{2\pi\sigma^2\} exp - 1/2\sigma^2 [x - (\mu+\sigmat)]^{2}$ dx = 1
 $$
-M(t)=exp \mut+1/2 \sigma^2 t2
-$$
-
-
-$$
-M(t)=exp \mut+1/2 \sigma^2 t2=\Rightarrow M(0)=1; M' (t)=(\mu+\sigma^2 t)exp \mut+1/2 \sigma^2 t2=\Rightarrow M' (0)=\mu M'' (t)=\sigma^2 exp \mut+1/2 \sigma^2 t2+(\mu+\sigma^2 t)^{2} exp \mut+1/2 \sigma^2 t2=\Rightarrow M'' (0)=\mu^2+\sigma^2
+\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{(x-\mu)^2}{2\sigma^2}\right]dx=1,
+\quad \text{independent of }\mu
 $$
 
-
-Recall that $E[X]=M' (0)=\mu Var[X]=E[X_2 ] - (E[X])^{2}=M'' (0) - M' (0)^{2}=\sigma^2 For X\sim N(\mu, \sigma^2),$
+Therefore,
 
 $$
-E[X]=\mu, Var[X]=\sigma^2
+\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{1}{2\sigma^2}[x-(\mu+\sigma^2 t)]^2\right)dx=1
+$$
+
+$$
+M(t)=\exp\left(\mu t+\frac{1}{2}\sigma^2t^2\right)
+$$
+
+$$
+M(t)=\exp\left(\mu t+\frac{1}{2}\sigma^2t^2\right)\Rightarrow M(0)=1;
+$$
+
+$$
+M'(t)=(\mu+\sigma^2t)\exp\left(\mu t+\frac{1}{2}\sigma^2t^2\right)\Rightarrow M'(0)=\mu
+$$
+
+$$
+M''(t)=\sigma^2\exp\left(\mu t+\frac{1}{2}\sigma^2t^2\right)+(\mu+\sigma^2t)^2\exp\left(\mu t+\frac{1}{2}\sigma^2t^2\right)
+$$
+
+$$
+\Rightarrow M''(0)=\mu^2+\sigma^2
+$$
+
+Recall that
+
+$$
+E[X]=M'(0)=\mu
+$$
+
+$$
+Var[X]=E[X^2]-(E[X])^2=M''(0)-M'(0)^2=\sigma^2
+$$
+
+For $X\sim N(\mu,\sigma^2)$,
+
+$$
+E[X]=\mu,\quad Var[X]=\sigma^2
 $$
 
 The two parameters $\mu, \sigma^2$ are the mean and variance, respectively.
@@ -3120,37 +3395,92 @@ The two parameters $\mu, \sigma^2$ are the mean and variance, respectively.
 # Lecture 11: Supplementary
 
 
-### Proof of
+### Proof of $\int_{-\infty}^{\infty}f(s)ds=1$
 
-$R \infty -\infty f (s)ds=1$ Let
+Let
 
-- $=\int_{-\infty}^{\infty}$
 $$
-f (s)ds=\int_{-\infty}^{\infty} 1 / \sqrt\{2\pi\sigma^2\} exp - 1/2 (s - \mu)^{2} \sigma^2 ds=1
+I=\int_{-\infty}^{\infty}f(s)ds=\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{1}{2}\frac{(s-\mu)^2}{\sigma^2}\right)ds \stackrel{?}{=} 1
 $$
 
-Take a coordinate change $x=s-\mu \sigma$
+Take a coordinate change $x=\frac{s-\mu}{\sigma}$
 
-- $=\int_{-\infty}^{\infty} 1 / \sqrt\{2\pi\} e-$ x2 2 dx = 1. Since
-- > 0, then if I2 = 1, then
-- = 1. I2 $=1/2\pi \int_{-\infty}^{\infty} e-x_2 2$ dx $\int_{-\infty}^{\infty} e-y_2 2$ dy $=1/2\pi \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e-x_2+y_2 2$ dxdy
+$$
+I=\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-\frac{x^2}{2}}dx \stackrel{?}{=} 1.
+$$
+
+Since $I>0$, then if $I^2=1$, then $I=1$.
+
+$$
+I^2=\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{-\frac{x^2}{2}}dx\int_{-\infty}^{\infty}e^{-\frac{y^2}{2}}dy
+=\frac{1}{2\pi}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}e^{-\frac{x^2+y^2}{2}}dxdy
+$$
 
 ### Geometric interpretation of double integral
 
-$For f (x, y)\ge 0$ Volume = ZZ A f (x, y)dxdy The double integral calculates the volume under the surface f (x, y) over the definition domain of f (x, y) or any region of interest A.
+For $f(x,y)\ge 0$
+
+$$
+\text{Volume}=\iint_A f(x,y)dxdy
+$$
+
+The double integral calculates the volume under the surface $f(x,y)$ over the definition domain of $f(x,y)$ or any region of interest A.
 
 
-### Geometric interpretation of double integral in polar
+### Geometric interpretation of double integral in polar coordinate system
 
-coordinate system Take a coordinate change $x=r cos \theta y=r sin \theta (polar coordinate)$ The double integral calculates the volume under the surface f (x, y) over the definition domain of f (x, y) or any region of interest.
+Take a coordinate change
+
+$$
+x=r\cos\theta
+$$
+
+$$
+y=r\sin\theta
+$$
+
+(polar coordinate)
+
+The double integral calculates the volume under the surface $f(x,y)$ over the definition domain of $f(x,y)$ or any region of interest.
 
 
-coordinate system Take a coordinate change $x=r cos \theta y=r sin \theta (polar coordinate)$ The problem lies in to how to calculate the area of small trapezoid.
+Take a coordinate change
+
+$$
+x=r\cos\theta
+$$
+
+$$
+y=r\sin\theta
+$$
+
+(polar coordinate)
+
+The problem lies in to how to calculate the area of small trapezoid.
 
 
-### Proof of
+### Proof of $\int_{-\infty}^{\infty}f(s)ds=1$
 
-$R \infty -\infty f (s)ds=1$ Take a coordinate change $x=r cos \theta y=r sin \theta (polar coordinate)$ I2 $=1/2\pi \int_{0}^{2\pi} \int_0^\infty e-r2 2 rdrd\theta=1/2\pi \int_{0}^{2\pi} d\theta \int_0^\infty e-r2 2 d$ r2 $2=1/2\pi \cdot 2\pi \cdot (-1) \cdot e-r2 2 \infty 0=1$
+Take a coordinate change
+
+$$
+x=r\cos\theta
+$$
+
+$$
+y=r\sin\theta
+$$
+
+(polar coordinate)
+
+$$
+I^2=\frac{1}{2\pi}\int_0^{2\pi}\int_0^\infty e^{-\frac{r^2}{2}}rdrd\theta
+=\frac{1}{2\pi}\int_0^{2\pi}d\theta\int_0^\infty e^{-\frac{r^2}{2}}d\frac{r^2}{2}
+$$
+
+$$
+=\frac{1}{2\pi}\cdot 2\pi\cdot (-1)\cdot e^{-\frac{r^2}{2}}\Big|_0^\infty=1
+$$
 
 
 # Lecture 12
@@ -3160,19 +3490,24 @@ $R \infty -\infty f (s)ds=1$ Take a coordinate change $x=r cos \theta y=r sin \t
 
 Key concepts and/or techniques:
 
-- Gamma distribution: X, the waiting time until the $\alphath$ occurrence, and its pdf takes the form of
-$$
-f (x)=1 \Gamma(\alpha)\theta\alpha x\alpha-1 e- x \theta, x\ge 0,
-$$
-
-where $\theta > 0$ and $\alpha > 0$ are the two parameters, $\Gamma(t)=\int_0^\infty yt-1 e-y$ dy, t > 0
+- Gamma distribution: X, the waiting time until the $\alpha$th occurrence, and its pdf takes the form of
 
 $$
-\Gamma(t)=(t - 1)\Gamma(t - 1), t > 1, \Rightarrow \Gamma(n)=(n - 1)!
+f(x)=\frac{1}{\Gamma(\alpha)\theta^\alpha}x^{\alpha-1}e^{-\frac{x}{\theta}},\quad x\ge 0,
 $$
 
-- $\alpha=1, exponential$ distribution.
-- $\theta=2, \alpha=r 2$ , r is an integer, chi square distribution (r is called the degrees of freedom).
+where $\theta>0$ and $\alpha>0$ are the two parameters,
+
+$$
+\Gamma(t)=\int_0^\infty y^{t-1}e^{-y}dy,\quad t>0
+$$
+
+$$
+\Gamma(t)=(t-1)\Gamma(t-1),\quad t>1,\quad \Rightarrow \Gamma(n)=(n-1)!
+$$
+
+- $\alpha=1$, exponential distribution.
+- $\theta=2,\ \alpha=\frac{r}{2}$, r is an integer, chi square distribution (r is called the degrees of freedom).
 
 Be able to calculate probabilities of events by looking up tables. For example, the tables of cdf of chi-square distribution are given
 
@@ -3186,17 +3521,14 @@ $$
 When observed over a large population, many things of interests have a “bell-shaped” relative frequency distribution. A RV X is said to be normal or Gaussian if its pdf is
 
 $$
-f (x)=1 / \sqrt\{2\pi\sigma^2\} exp(- 1/2 \cdot (x - \mu)^{2} \sigma^2), x\in R
+f(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{1}{2}\cdot \frac{(x-\mu)^2}{\sigma^2}\right),\quad x\in R
 $$
 
 where $\mu\in R, \sigma^2 > 0$ are two parameters, and $X\sim N(\mu, \sigma^2)$.
 
--  $R \infty -\infty 1 / \sqrt\{2\pi\sigma^2\} exp -1/2 (x-\mu)^{2} \sigma^2$
-$$
-dx=1, for any \mu\in R, \sigma^2 > 0
-$$
+- $\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{1}{2}\frac{(x-\mu)^2}{\sigma^2}\right]dx=1$, for any $\mu\in R,\ \sigma^2>0$
 
-- $M(t)=exp \mut+1/2\sigma2t2$ , $t\in R$
+- $M(t)=\exp\left(\mu t+\frac{1}{2}\sigma^2t^2\right),\ t\in R$
 - $E(X)=\mu, Var(X)=\sigma^2$
 
 ### Example 1, page 115
@@ -3204,36 +3536,56 @@ $$
 A RV X has its pdf in the form of
 
 $$
-f (x)=1 / \sqrt\{32\pi\} exp - (x+7)^{2} 32, x\in R\Leftrightarrow X\sim N(-7, 16)
+f(x)=\frac{1}{\sqrt{32\pi}}\exp\left[-\frac{(x+7)^2}{32}\right],\quad x\in R
 $$
 
-$\Leftrightarrow M(t)=exp(-7t+8t2), t\in R$
+$$
+\Leftrightarrow X\sim N(-7,16)
+$$
 
 $$
-\Leftrightarrow X has a normal distribution with E(X)=-7, Var(X)=16
+\Leftrightarrow M(t)=\exp(-7t+8t^2),\quad t\in R
+$$
+
+$$
+\Leftrightarrow X\text{ has a normal distribution with }E(X)=-7,\ Var(X)=16
 $$
 
 
 ### Standard Normal Distribution
 
-Z is said to be a standard normal distribution if $Z\sim N(0, 1)\Leftrightarrow$ its pdf $f (z)=1 / \sqrt\{2\pi\} e-z_2 2$ , $z\in R$ Its cdf
+Z is said to be a standard normal distribution if
 
 $$
-\Phi(z)=P(Z\le z)=\int_{-\infty}^{z} f (t)dt=\int_{-\infty}^{z} 1 / \sqrt\{2\pi\} e-t2 2 dt.
+Z\sim N(0,1)\Leftrightarrow \text{ its pdf } f(z)=\frac{1}{\sqrt{2\pi}}e^{-\frac{z^2}{2}},\quad z\in R
 $$
 
-Due to the symmetry of $f (z), \Phi(-y)=1 - \Phi(y), for$ any $y\in R$
+Its cdf
+
+$$
+\Phi(z)=P(Z\le z)=\int_{-\infty}^{z}f(t)dt=\int_{-\infty}^{z}\frac{1}{\sqrt{2\pi}}e^{-\frac{t^2}{2}}dt.
+$$
+
+Due to the symmetry of $f(z)$, $\Phi(-y)=1-\Phi(y)$, for any $y\in R$
 
 
 ### pdf of N(0, 1)
 
-$Z\sim N(0, 1)\Leftrightarrow$ its pdf $f (z)=1 / \sqrt\{2\pi\} e-z_2 2$ , $z\in R$ Due to the symmetry of $f (z), \Phi(-y)=1 - \Phi(y), for$ any $y\in R$
+$Z\sim N(0,1)\Leftrightarrow$ its pdf $f(z)=\frac{1}{\sqrt{2\pi}}e^{-\frac{z^2}{2}},\ z\in R$
+
+Due to the symmetry of $f(z)$, $\Phi(-y)=1-\Phi(y)$, for any $y\in R$
 
 
-Values of $\Phi(z) for$ values of $z\ge 0$ are in Appendix B (page 502).
+Values of $\Phi(z)$ for values of $z\ge 0$ are in Appendix B (page 502).
 
 
-Values of $\Phi(z) for$ values of $z\ge 0$ are in Appendix B (page 502). Recall that $P(a\le Z\le b)=\Phi(b) - \Phi(a),$ and thus $for Z\sim N(0, 1), P(a\le Z\le b)$ can be calculated by looking up tables of probabilities of N(0, 1).
+Values of $\Phi(z)$ for values of $z\ge 0$ are in Appendix B (page 502). Recall that
+
+$$
+P(a\le Z\le b)=\Phi(b)-\Phi(a),
+$$
+
+and thus for $Z\sim N(0,1)$, $P(a\le Z\le b)$ can be calculated by looking up tables of probabilities of N(0, 1).
 
 
 ### Example 2, page 116
@@ -3247,7 +3599,11 @@ $$
 $P(1.24\le Z\le 2.37)=\Phi(2.37) - \Phi(1.24)$
 
 $$
-=0.9911 - 0.8925=0.0986 P(-2.37\le Z\le -1.24)=P(1.24\le Z\le 2.37)=0.0986
+=0.9911-0.8925=0.0986
+$$
+
+$$
+P(-2.37\le Z\le -1.24)=P(1.24\le Z\le 2.37)=0.0986
 $$
 
 
@@ -3255,48 +3611,94 @@ $$
 
 **Definition:**
 
-The number $z\alpha$ such that $P(Z\ge z\alpha)=\alpha. P(Z\le \pip)=p, \pip$ is 100pth percentile. Note:
+The number $z_\alpha$ such that $P(Z\ge z_\alpha)=\alpha$.
+
+$P(Z\le \pi_p)=p,\ \pi_p$ is 100pth percentile.
+
+Note:
 
 $$
-P(Z < z\alpha)=1 - P(Z\ge z\alpha)=1 - \alpha
+P(Z<z_\alpha)=1-P(Z\ge z_\alpha)=1-\alpha
 $$
 
-$So z\alpha$ is the $100(1 - \alpha)th$ percentile
+So $z_\alpha$ is the $100(1-\alpha)$th percentile
 
 
 ### Example 3, page 117
 
-$Z\sim N(0, 1), find Z'.0125$. That is, $P(Z\ge z0.0125)=0.0125$ check the table $\Rightarrow$ z0.0125 = 2.24 What about z0.05 and z0.025?
+$Z\sim N(0,1)$, find $Z_{0.0125}$. That is,
 
 $$
-\Rightarrow z0.05=1.645, z0.025=1.960
+P(Z\ge z_{0.0125})=0.0125
 $$
 
-$For Z\sim N(0, 1), P(a\le Z\le b)=\Phi(b) - \Phi(a)$ can be calculated by looking up tables of probabilities of N(0, 1), but what if Z is not N(0, 1)?
+check the table $\Rightarrow z_{0.0125}=2.24$
+
+What about $z_{0.05}$ and $z_{0.025}$?
+
+$$
+\Rightarrow z_{0.05}=1.645,\quad z_{0.025}=1.960
+$$
+
+For $Z\sim N(0,1)$, $P(a\le Z\le b)=\Phi(b)-\Phi(a)$ can be calculated by looking up tables of probabilities of N(0, 1), but what if Z is not N(0, 1)?
 
 
 ### Theorem 3.3-1
 
 **Theorem:**
 
-If X is $N(\mu, \sigma^2),$ then $Z=X-\mu \sigma$ is N(0, 1) Proof: The idea is to show Z has the same cdf as $N(0, 1) P(Z\le z)=P( X - \mu \sigma$
+If X is $N(\mu,\sigma^2)$, then $Z=\frac{X-\mu}{\sigma}$ is N(0, 1)
+
+Proof: The idea is to show Z has the same cdf as N(0, 1)
 
 $$
-\le z)=P(X\le \sigmaz+\mu)=\int_{-\infty}^{\sigmaz+\mu} f (x)dx=\int_{-\infty}^{\sigmaz+\mu} 1 / \sqrt\{2\pi\sigma^2\} exp - 1/2 (x - \mu)^{2} \sigma^2 dx
+P(Z\le z)=P\left(\frac{X-\mu}{\sigma}\le z\right)=P(X\le \sigma z+\mu)=\int_{-\infty}^{\sigma z+\mu}f(x)dx
 $$
 
+$$
+=\int_{-\infty}^{\sigma z+\mu}\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{1}{2}\frac{(x-\mu)^2}{\sigma^2}\right]dx
+$$
 
-taking the following coordinate change leads to $w=x - \mu \sigma=\Rightarrow \int_{-\infty}^{z} 1 / \sqrt\{2\pi\} exp(- 1/2$ w2 $)dw=\Phi(z) -\to$ cdf of N(0, 1). Therefore, this completes the proof. With the above theorem, $for X\sim N(\mu, \sigma^2) P(a\le X\le b)=P( a - \mu \sigma\le X - \mu \sigma\le b - \mu \sigma=\Phi b - \mu \sigma - \Phi a - \mu \sigma$ where $\Phi(\cdot)$ is the cdf of N(0, 1).
+taking the following coordinate change leads to
+
+$$
+w=\frac{x-\mu}{\sigma}\Rightarrow \int_{-\infty}^{z}\frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}w^2\right)dw=\Phi(z)\to \text{cdf of }N(0,1).
+$$
+
+Therefore, this completes the proof.
+
+With the above theorem, for $X\sim N(\mu,\sigma^2)$
+
+$$
+P(a\le X\le b)=P\left(\frac{a-\mu}{\sigma}\le \frac{X-\mu}{\sigma}\le \frac{b-\mu}{\sigma}\right)
+$$
+
+$$
+=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right)
+$$
+
+where $\Phi(\cdot)$ is the cdf of N(0, 1).
 
 
 ### Example 4, page 118
 
-$X\sim N(3, 16)$ Compute $P(4\le X\le 8), P(0\le X\le 5). P(4\le X\le 8)=P( 4 - 3 4\le X - 3 4\le 8 - 3 4$
+$X\sim N(3,16)$ Compute $P(4\le X\le 8), P(0\le X\le 5)$.
 
 $$
-=\Phi(1.25) - \Phi(0.25)=0.8944 - 0.5987 P(0\le X\le 5)=P(0 - 3 4\le X - 3 4\le 5 - 3 4=\Phi(0.5) - \Phi(-0.75)=0.6915 - 0.2266.
+P(4\le X\le 8)=P\left(\frac{4-3}{4}\le \frac{X-3}{4}\le \frac{8-3}{4}\right)
 $$
 
+$$
+=\Phi(1.25)-\Phi(0.25)=0.8944-0.5987
+$$
+
+$$
+P(0\le X\le 5)=P\left(\frac{0-3}{4}\le \frac{X-3}{4}\le \frac{5-3}{4}\right)
+$$
+
+$$
+=\Phi(0.5)-\Phi(-0.75)=0.6915-0.2266.
+$$
 
 ### Relation between normal and $\chi^2$
 
@@ -3304,34 +3706,62 @@ distribution
 
 **Theorem 3.3-2:**
 
-If X is $N(\mu, \sigma^2)$ with $\sigma^2 > 0,$ then $(X - \mu)^{2} \sigma^2\sim \chi^2 (1)$ Proof: Let $V=(X-\mu)^{2} \sigma^2$ . Then consider the cdf of V ,
+If X is $N(\mu,\sigma^2)$ with $\sigma^2>0$, then
 
 $$
-G(v)=P(V\le v)=P(Z_2\le v)=P(- \sqrt\{v\}\le Z\le \sqrt\{v\}) where v\ge 0, and Z=X-\mu
+\frac{(X-\mu)^2}{\sigma^2}\sim \chi^2(1)
 $$
 
-$\sigma\sim N(0, 1)$ by Theorem 3.3-1.
+Proof: Let $V=\frac{(X-\mu)^2}{\sigma^2}$. Then consider the cdf of V,
+
+$$
+G(v)=P(V\le v)=P(Z^2\le v)=P(-\sqrt{v}\le Z\le \sqrt{v})
+$$
+
+where $v\ge 0$, and $Z=\frac{X-\mu}{\sigma}\sim N(0,1)$ by Theorem 3.3-1.
 
 
 ### Proof of Theorem 3.3-2
 
-$G(v)=Z \sqrt\{v\} - \sqrt\{v\} 1 / \sqrt\{2\pi\} e-1/2$ z2 dz $=2 Z \sqrt\{v\} 0 1 / \sqrt\{2\pi\} e-1/2$ z2 dz Let $h(w)=2 R w 0 1 / \sqrt\{2\pi\} e-1/2$ z2 dz and then $G(v)=h( \sqrt\{v\})\Rightarrow G' (v)=h'$
+$$
+G(v)=\int_{-\sqrt{v}}^{\sqrt{v}}\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}z^2}dz
+=2\int_0^{\sqrt{v}}\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}z^2}dz
+$$
 
 $$
-(z)|z=\sqrt\{v\} (\sqrt\{v\})' which gives g(v)=G' (v)=2 1 / \sqrt\{2\pi\} e-1/2 v\times 1/2 v-1/2,=1 / \sqrt\{2\pi\} v-1/2 e-1/2 v, v\ge 0
+\text{Let }h(w)=2\int_0^w\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}z^2}dz
+$$
+
+and then $G(v)=h(\sqrt{v})\Rightarrow G'(v)=h'(z)|_{z=\sqrt{v}}(\sqrt{v})'$, which gives
+
+$$
+g(v)=G'(v)=2\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}v}\times \frac{1}{2}v^{-\frac{1}{2}}
+=\frac{1}{\sqrt{2\pi}}v^{-\frac{1}{2}}e^{-\frac{1}{2}v},\quad v\ge 0
 $$
 
 Now recall the pdf of $\chi^2(1)$:
 
 $$
-f (x)=1 \Gamma(1/2)^{2} 1/2 x-1/2 e-1/2 x, x\ge 0,
+f(x)=\frac{1}{\Gamma(\frac{1}{2})2^{\frac{1}{2}}}x^{-\frac{1}{2}}e^{-\frac{1}{2}x},\quad x\ge 0,
 $$
 
 
-Clearly, it remains to prove $\Gamma(1/2)=\sqrt{} \pi. Since g(v)$ is a pdf, then $R \infty 0 g(v)dv=1 1=\int_0^\infty 1 / \sqrt\{2\pi\} v 1/2 -1 e-1/2 v$ dv $x=1/2 v=====1 \sqrt{} \pi \int_0^\infty x 1/2 -1 e-x$ dx $=1 \sqrt{} \pi \Gamma( 1/2 )\Rightarrow \Gamma( 1/2 )=\sqrt{} \pi$
+Clearly, it remains to prove $\Gamma(\frac{1}{2})=\sqrt{\pi}$.
+
+Since $g(v)$ is a pdf, then $\int_0^\infty g(v)dv=1$
 
 $$
-=\Rightarrow g(v)=1 \Gamma(1/2)^{2} 1/2 v 1/2 -1 e-v 2, v > 0
+1=\int_0^\infty \frac{1}{\sqrt{2\pi}}v^{\frac{1}{2}-1}e^{-\frac{1}{2}v}dv
+\stackrel{x=\frac{1}{2}v}{=}
+\frac{1}{\sqrt{\pi}}\int_0^\infty x^{\frac{1}{2}-1}e^{-x}dx
+$$
+
+$$
+=\frac{1}{\sqrt{\pi}}\Gamma\left(\frac{1}{2}\right)\Rightarrow \Gamma\left(\frac{1}{2}\right)=\sqrt{\pi}
+$$
+
+$$
+\Rightarrow g(v)=\frac{1}{\Gamma(\frac{1}{2})2^{\frac{1}{2}}}v^{\frac{1}{2}-1}e^{-\frac{v}{2}},\quad v>0
 $$
 
 
@@ -3352,11 +3782,8 @@ Probability theory is the branch of mathematics concerned with probability, the 
 The limit of relative frequency:
 
 $$
-P(A)=\lim_{n\to\infty} N(A) n
+P(A)=\lim_{n\to\infty}\frac{N(A)}{n}
 $$
-
-0 1000 2000 3000 4000 5000 0 0.1 0.2 0.3 0.4
-
 
 ### A more formal definition of probability
 
@@ -3364,8 +3791,13 @@ Probability function is a function that assigns P(A) to an event $A, A\subseteq 
 
 1. $P(A)\ge 0$
 2. $P(S)=1$
-3. A1, A2, $\cdots$ mutually exclusive
-$P(A_1\cup$ A2 $\cup\cdots )=P(A_1)+P(A_2)+\cdots Properties for$ probability function
+3. $A_1,A_2,\cdots$ mutually exclusive
+
+$$
+P(A_1\cup A_2\cup\cdots)=P(A_1)+P(A_2)+\cdots
+$$
+
+Properties for probability function
 
 - $P(A)=1 - P(A')$
 - $P(\emptyset)=0$
@@ -3377,13 +3809,17 @@ $P(A_1\cup$ A2 $\cup\cdots )=P(A_1)+P(A_2)+\cdots Properties for$ probability fu
 For random experiments that satisfy Assumption 1: S contains m possible outcomes
 
 $$
-e_k, k=1, 2, \cdots, m, i.e., S=\{e_1, e_2, \cdots, e_m\}.
+e_k,\quad k=1,2,\cdots,m,\quad \text{i.e., }S=\{e_1,e_2,\cdots,e_m\}.
 $$
 
 Assumption 2: The m outcomes are “equally likely”
 
 $$
-P(\{e_k\})=1/m, k=1, \cdots, m. P(A)=N(A)/N(S),
+P(\{e_k\})=\frac{1}{m},\quad k=1,\cdots,m.
+$$
+
+$$
+P(A)=\frac{N(A)}{N(S)},
 $$
 
 where N(X) is the number of outcomes in $X\subseteq S$.
@@ -3439,15 +3875,15 @@ $2. P(A\cap B\cap C)=P(A)P(B)P(C)$
 
 B1 B2 B3 Bi A Bm Assume
 
-1. S = B1 $\cup$ B2 $\cup\cdots$B_m, $B_i\cap B_j=\emptyset$
-2. P(Bi ) > 0
+1. $S=B_1\cup B_2\cup\cdots B_m,\quad B_i\cap B_j=\emptyset$
+2. $P(B_i)>0$
 Then
 
 $$
-P(A)=\sum_{i=1}^{m} P(A\cap Bi)=\sum_{i=1}^{m}
+P(A)=\sum_{i=1}^{m}P(A\cap B_i)=\sum_{i=1}^{m}P(B_i)P(A|B_i)\to\text{ law of total probability}
 $$
 
-$P(B_i )P(A|B_i )\to$ law of total probability If P(A) > 0, then
+If $P(A)>0$, then
 
 $$
 P(B_k|A)=\frac{P(B_k\cap A)}{P(A)},\quad k=1,\cdots,m
@@ -3469,30 +3905,35 @@ Given a random experiment with sample space S, a function X : $S\to S\subseteq R
 
 ### Discrete RV Vs. Continuous RV
 
-RV X is a function X : $S\to S\subseteq R$ Discrete RV: pmf f (x) : $S\to (0, 1]$
+RV X is a function $X:S\to S\subseteq R$
+
+Discrete RV: pmf $f(x):S\to (0,1]$
 
 1. f (x) > 0
 $2. \sum_{x\in S} f (x)=1$
 
-$3. P(X\in A)=$
-$\sum_{x\in A}f(x)$ Continuous RV: pdf f (x) : $S\to (0, \infty)$
+3. $P(X\in A)=\sum_{x\in A}f(x)$
+
+Continuous RV: pdf $f(x):S\to (0,\infty)$
 
 1. f (x) > 0
 2. $\int_S f(x)\,dx=1$
 
 3. $P(X\in A)=\int_A f(x)\,dx$
 
-Very often, we extend the definition domain of f (x) from S to R by letting $f (x)=0 for x /\in S$.
+Very often, we extend the definition domain of f (x) from S to R by letting $f(x)=0$ for $x\notin S$.
 
 
-RV X is a function X : $S\to S\subseteq R$ Discrete RV: pmf f (x) : $R\to [0, 1]$
+RV X is a function $X:S\to S\subseteq R$
+
+Discrete RV: pmf $f(x):R\to [0,1]$
 
 $1. f (x)\ge 0$
 $2. \sum_{x\in S} f (x)=1$
 
 3. $P(X\in A)=\sum_{x\in A}f(x)$
 
-Continuous RV: pdf f (x) : $R\to [0, \infty)$
+Continuous RV: pdf $f(x):R\to [0,\infty)$
 
 $1. f (x)\ge 0$
 $2. \int_{-\infty}^{\infty}f(x)\,dx=1$
@@ -3504,7 +3945,11 @@ $2. \int_{-\infty}^{\infty}f(x)\,dx=1$
 
 **Interpretation:**
 
-$P(a\le X\le b)=\int_{a}^{b} f (x)dx f(x) x$ area is $P(a\le X\le b) a b$
+$$
+P(a\le X\le b)=\int_a^b f(x)dx
+$$
+
+area is $P(a\le X\le b)$
 
 
 ### Cdf and its properties
@@ -3534,29 +3979,57 @@ for those values of x at which F(x) is differentiable.
 
 **Definition [Mathematical Expectation]:**
 
-Let X be a RV with range S and f (x) be its pmf or pdf. The mathematical expectation of g(X), if exists, is denoted by $E[g(X)]=(\sum_{x\in S} g(x)f (x),$ discrete $RV R x\inS g(x)f (x)dx,$ continuous RV Property[Mathematical Expectation] Mathematical expectation is a linear operator, i.e., E[c1g1(X) + c2g2(X)] = c1E[g1(X)] + c2E[g2(X)]
+Let X be a RV with range S and f (x) be its pmf or pdf. The mathematical expectation of g(X), if exists, is denoted by
+
+$$
+E[g(X)]=
+\begin{cases}
+\sum_{x\in S}g(x)f(x), & \text{discrete RV}\\
+\int_{x\in S}g(x)f(x)dx, & \text{continuous RV}
+\end{cases}
+$$
+
+**Property [Mathematical Expectation]**
+
+Mathematical expectation is a linear operator, i.e.,
+
+$$
+E[c_1g_1(X)+c_2g_2(X)]=c_1E[g_1(X)]+c_2E[g_2(X)]
+$$
 
 
 ### Special mathematical expectation
 
 **Definition [Special mathematical expectation]:**
 
-$E[g(X)]=(\sum_{x\in S} g(x)f (x),$ discrete $RV R x\inS g(x)f (x)dx,$ continuous RV
+$$
+E[g(X)]=
+\begin{cases}
+\sum_{x\in S}g(x)f(x), & \text{discrete RV}\\
+\int_{x\in S}g(x)f(x)dx, & \text{continuous RV}
+\end{cases}
+$$
 
 $$
-g(X)=X\to Mean (X - E[X])^{2}\to Variance, Var(X)=E[X_2 ] - (E[X])^{2}
-$$
-
-$Xr\to Moment$ etX
-
-$$
-, for |t| < h, \to Mgf:M(r) (0)=E[Xr
+g(X)=
+\begin{cases}
+X\to \text{Mean}\\
+(X-E[X])^2\to \text{Variance},\ Var(X)=E[X^2]-(E[X])^2\\
+X^r\to \text{Moment}\\
+e^{tX},\ \text{for }|t|<h,\to \text{Mgf}:M^{(r)}(0)=E[X^r]
+\end{cases}
 $$
 
 
 ### (100p)th percentile, the upper $100\alpha$ percent point
 
-Definition [(100p)th percentile] The number $\pip$ such that $P(X\le \pip)=p. \pi0.5, \pi025$ and $\pi0.75$ are called the median (the second quantile), the first and third quantiles, respectively. Definition [the upper $(100\alpha)$ percent point] The number $z\alpha$ such that $P(X\ge z\alpha)=\alpha$.
+**Definition [(100p)th percentile]**
+
+The number $\pi_p$ such that $P(X\le \pi_p)=p$. $\pi_{0.5}$, $\pi_{0.25}$ and $\pi_{0.75}$ are called the median (the second quantile), the first and third quantiles, respectively.
+
+**Definition [the upper $(100\alpha)$ percent point]**
+
+The number $z_\alpha$ such that $P(X\ge z_\alpha)=\alpha$.
 
 
 ### Table of distributions
@@ -3572,25 +4045,36 @@ Definition [(100p)th percentile] The number $\pip$ such that $P(X\le \pip)=p. \p
 A continuous RV X is said to be normal or Gaussian if it has a pdf of the form.
 
 $$
-f (x)=1 / \sqrt\{2\pi\sigma^2\} exp(- 1/2 \cdot (x - \mu)^{2} \sigma^2), x\in R
+f(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{1}{2}\cdot \frac{(x-\mu)^2}{\sigma^2}\right),\quad x\in R
 $$
 
-where $\mu\in R$ and $\sigma^2 > 0$ are two parameters characterizing the normal distribution. Briefly, $X\sim N(\mu, \sigma^2) \int_{-\infty}^{\infty} 1 / \sqrt\{2\pi\sigma^2\} exp - 1/2 (x - \mu)^{2} \sigma^2$ dx $=1, \forall\mu\in R, \sigma^2 > 0$
+where $\mu\in R$ and $\sigma^2>0$ are two parameters characterizing the normal distribution. Briefly, $X\sim N(\mu,\sigma^2)$
+
+$$
+\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{1}{2}\frac{(x-\mu)^2}{\sigma^2}\right]dx=1,\quad \forall\mu\in R,\ \sigma^2>0
+$$
 
 
 1. Mgf:
 $$
-M(t)=exp \mut+1/2 \sigma^2 t2, t\in R
+M(t)=\exp\left(\mu t+\frac{1}{2}\sigma^2t^2\right),\quad t\in R
 $$
 
 2. Y is said to be a standard normal distribution if
-$Y\sim N(0, 1)\Leftrightarrow f (y)=1 / \sqrt\{2\pi\} e-y_2 2$ , $y\in R$
+
+$$
+Y\sim N(0,1)\Leftrightarrow f(y)=\frac{1}{\sqrt{2\pi}}e^{-\frac{y^2}{2}},\quad y\in R
+$$
 
 $3. for Y\sim N(0, 1), P(a\le Y\le b)=\Phi(b) - \Phi(a)$
 4. if $X\sim N(\mu, \sigma^2), (X - \mu)/\sigma\sim N(0, 1)$ and
-$P(a\le X\le b)=P( a - \mu \sigma\le X - \mu \sigma\le b - \mu \sigma=\Phi b - \mu \sigma - \Phi a - \mu \sigma$
 
-5. if $Y\sim N(0, 1), Y 2\sim \chi^2(1)$
+$$
+P(a\le X\le b)=P\left(\frac{a-\mu}{\sigma}\le \frac{X-\mu}{\sigma}\le \frac{b-\mu}{\sigma}\right)
+=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right)
+$$
+
+5. if $Y\sim N(0,1)$, $Y^2\sim \chi^2(1)$
 
 ### Arrangement of the midterm exam
 
@@ -3634,13 +4118,25 @@ rank x and score of college entrance examination y.
 
 **Definition:**
 
-Let (X, Y ) be a pair of RVs with their range denoted by $S\subseteq R_2$. Then (X, Y ) or X and Y is said to be a bivariate RV. If S is finite or countably infinite, then (X, Y ) or X and Y is said to be a discrete bivariate RV. Moreover, let $SX\subseteq R$ and $SY\subseteq R$ denote the range of X and Y , respectively.
+Let $(X,Y)$ be a pair of RVs with their range denoted by $S\subseteq R^2$. Then $(X,Y)$ or X and Y is said to be a bivariate RV. If S is finite or countably infinite, then $(X,Y)$ or X and Y is said to be a discrete bivariate RV. Moreover, let $S_X\subseteq R$ and $S_Y\subseteq R$ denote the range of X and Y, respectively.
 
 $$
-S=\{all possible values of (X, Y)\} SX=\{all possible values of X\}=x|(x, y)\in S SY=\{all possible values of Y \}=y|(x, y)\in S
+S=\{\text{all possible values of }(X,Y)\}
 $$
 
-Then, it holds that $S\subseteq SX\times SY=(x, y)|x\in SX$ , $y\in SY$
+$$
+S_X=\{\text{all possible values of }X\}=\{x\mid (x,y)\in S\}
+$$
+
+$$
+S_Y=\{\text{all possible values of }Y\}=\{y\mid (x,y)\in S\}
+$$
+
+Then, it holds that
+
+$$
+S\subseteq S_X\times S_Y=\{(x,y)\mid x\in S_X,\ y\in S_Y\}
+$$
 
 
 ### Example 1, Page 134
@@ -3648,22 +4144,28 @@ Then, it holds that $S\subseteq SX\times SY=(x, y)|x\in SX$ , $y\in SY$
 Roll a pair of 4-sided fair dice. Then the original sample space
 
 $$
-S=
+S=\{
+(1,1),(1,2),(1,3),(1,4),
+(2,1),(2,2),(2,3),(2,4),
+(3,1),(3,2),(3,3),(3,4),
+(4,1),(4,2),(4,3),(4,4)
+\}
 $$
 
-(1, 1), (1, 2), (1, 3), (1, 4), (2, 1), (2, 2), (2, 3), (2, 4), (3, 1), (3, 2), (3, 3), (3, 4), (4, 1), (4, 2), (4, 3), (4, 4) , where the two numbers in each pair $(\cdot, \cdot)$ represent the outcome of the first die and the second die, respectively. Now let X denote the smaller and Y the larger outcome of the pair
+where the two numbers in each pair $(\cdot,\cdot)$ represent the outcome of the first die and the second die, respectively. Now let X denote the smaller and Y the larger outcome of the pair of dice, e.g., if the outcome is (3,2) or (2,3), then $X=2,\ Y=3$.
 
-$$
-of dice, e.g., if the outcome is (3, 2) or (2, 3), then X=2, Y=3.
-$$
 
 Sample space $S\subseteq SX\times SY$ :
 
 $$
-SX=\{1, 2, 3, 4\}, SY=\{1, 2, 3, 4\}, S=
+S_X=\{1,2,3,4\},\quad S_Y=\{1,2,3,4\}
 $$
 
-(1, 1)$\ast$, (1, 2)$\ast$, (1, 3)$\ast$, (1, 4)$\ast$, (2, 2)$\ast$, (2, 3)$\ast$, (2, 4)$\ast$, (3, 3)$\ast$, (3, 4)$\ast$, (4, 4)$\ast$ , where the two numbers in each pair $(\cdot, \cdot)\ast$ represent the possible values of X and Y , respectively.
+$$
+S=\{(1,1)^*,(1,2)^*,(1,3)^*,(1,4)^*,(2,2)^*,(2,3)^*,(2,4)^*,(3,3)^*,(3,4)^*,(4,4)^*\}
+$$
+
+where the two numbers in each pair $(\cdot,\cdot)^*$ represent the possible values of X and Y, respectively.
 
 
 ### Joint pmf
@@ -3672,69 +4174,88 @@ $$
 
 The function f (x, y) : $S\to (0, 1]$ is called the joint probability mass function (joint pmf) of X and Y or (X, Y ), if
 
-$1. f (x, y) > 0 for (x, y)\in S,$
-$2. P (x, y)\inS f (x, y)=1,$
+1. $f(x,y)>0$ for $(x,y)\in S$,
+2. $\sum_{(x,y)\in S}f(x,y)=1$,
 
-$3. For A\subseteq S,$
-$P[(X, Y )\in A]$ $\triangleq$
-
-$$
-=P(\{(X, Y)\in A\})=X (x, y)\inA f (x, y)
-$$
-
-which defines the probability function for a set A. In
+3. For $A\subseteq S$,
 
 $$
-particular, taking A=\{(x, y)\} yields the probability of X=x and Y=y, i.e., P(X=x, Y=y)=f (x, y)
+P[(X,Y)\in A]\triangleq P(\{(X,Y)\in A\})=\sum_{(x,y)\in A}f(x,y)
 $$
+
+which defines the probability function for a set A. In particular, taking $A=\{(x,y)\}$ yields the probability of $X=x$ and $Y=y$, i.e., $P(X=x,Y=y)=f(x,y)$.
 
 
 ### Example 1 [Continued]
 
-Roll a pair of 4-sided fair dice. Now let X denote the smaller and Y the larger outcome of the pair of dice, e.g., if the outcome is
+Roll a pair of 4-sided fair dice. Now let X denote the smaller and Y the larger outcome of the pair of dice, e.g., if the outcome is (3,2) or (2,3), then $X=2,\ Y=3$.
 
 $$
-(3, 2) or (2, 3), then X=2, Y=3. S=
+S=\{(1,1)^*,(1,2)^*,(1,3)^*,(1,4)^*,(2,2)^*,(2,3)^*,(2,4)^*,(3,3)^*,(3,4)^*,(4,4)^*\}
 $$
 
-(1, 1)$\ast$, (1, 2)$\ast$, (1, 3)$\ast$, (1, 4)$\ast$, (2, 2)$\ast$, (2, 3)$\ast$, (2, 4)$\ast$, (3, 3)$\ast$, (3, 4)$\ast$, (4, 4)$\ast$ , Question: What is the joint pmf $f (x, y)\ne f (x, y)=2 16, 1\le x < y\le 4 1 16, 1\le x=y\le 4$.
+Question: What is the joint pmf $f(x,y)$?
+
+$$
+f(x,y)=
+\begin{cases}
+\frac{2}{16}, & 1\le x<y\le 4\\
+\frac{1}{16}, & 1\le x=y\le 4.
+\end{cases}
+$$
 
 
 ### A Remark on Computation of The Probability
 
-$f (x, y)=2 16, 1\le x < y\le 4 1 16, 1\le x=y\le 4. P[(X, Y )\in A]=X (x, y)\inA$
-
 $$
-f (x, y)=?
-$$
-
-
-$f (x, y)=2 16, 1\le x < y\le 4 1 16, 1\le x=y\le 4. P[(X, Y )\in A]=X (x, y)\inA f (x, y)=10 16$
-
-
-Let
-
-$$
-AX=\{x|(x, y)\in A\}, AY (x)=\{y|(x, y)\in A\}, for x\in AX
+f(x,y)=
+\begin{cases}
+\frac{2}{16}, & 1\le x<y\le 4\\
+\frac{1}{16}, & 1\le x=y\le 4.
+\end{cases}
 $$
 
-Then $P((X, Y )\in A)=\sum_{x\in AX} \sum_{y\in AY} (x) f (x, y)$
+$$
+P[(X,Y)\in A]=\sum_{(x,y)\in A}f(x,y)=?
+$$
+
 
 $$
-AX=\{1, 2, 3\}, AY (1)=\{3\}, AY (2)=\{2, 3, 4\}, AY (3)=\{3, 4\},
+P[(X,Y)\in A]=\sum_{(x,y)\in A}f(x,y)=\frac{10}{16}
 $$
 
 
 Let
 
 $$
-AY=\{y|(x, y)\in A\}, AX (y)=\{x|(x, y)\in A\}, for y\in AY
+A_X=\{x\mid (x,y)\in A\},\quad A_Y(x)=\{y\mid (x,y)\in A\},\quad \text{for }x\in A_X
 $$
 
-Then $P((X, Y )\in A)=\sum_{y\in AY} \sum_{x\in AX} (y) f (x, y)$
+Then
 
 $$
-AY=\{2, 3, 4\}, AX (2)=\{2\}, AX (3)=\{1, 2, 3\}, AX (4)=\{2, 3\},
+P((X,Y)\in A)=\sum_{x\in A_X}\sum_{y\in A_Y(x)}f(x,y)
+$$
+
+$$
+A_X=\{1,2,3\},\quad A_Y(1)=\{3\},\quad A_Y(2)=\{2,3,4\},\quad A_Y(3)=\{3,4\},
+$$
+
+
+Let
+
+$$
+A_Y=\{y\mid (x,y)\in A\},\quad A_X(y)=\{x\mid (x,y)\in A\},\quad \text{for }y\in A_Y
+$$
+
+Then
+
+$$
+P((X,Y)\in A)=\sum_{y\in A_Y}\sum_{x\in A_X(y)}f(x,y)
+$$
+
+$$
+A_Y=\{2,3,4\},\quad A_X(2)=\{2\},\quad A_X(3)=\{1,2,3\},\quad A_X(4)=\{2,3\},
 $$
 
 
@@ -3753,12 +4274,27 @@ where $S_Y(x)=\{y\mid (x,y)\in S\text{ for the given }x\in S_X\}$.
 
 ### Example 1 [Continued]
 
-$f (x, y)=2 16, 1\le x < y\le 4 1 16, 1\le x=y\le 4$. What is fX (x), fY (y)?
+$$
+f(x,y)=
+\begin{cases}
+\frac{2}{16}, & 1\le x<y\le 4\\
+\frac{1}{16}, & 1\le x=y\le 4.
+\end{cases}
+$$
+
+What is $f_X(x), f_Y(y)$?
 
 $$
-First, SX=SY=\{1, 2, 3, 4\}. f_X (x)=\sum_{y\in SY} (x) f (x, y), x\in SX=\{1, 2, 3, 4\}=\Rightarrow fX (1)=7 16, f_X (2)=5 16, f_X (3)=3 16, f_X (4)=1 16
+\text{First, }S_X=S_Y=\{1,2,3,4\}.
 $$
 
+$$
+f_X(x)=\sum_{y\in S_Y(x)}f(x,y),\quad x\in S_X=\{1,2,3,4\}
+$$
+
+$$
+\Rightarrow f_X(1)=\frac{7}{16},\quad f_X(2)=\frac{5}{16},\quad f_X(3)=\frac{3}{16},\quad f_X(4)=\frac{1}{16}
+$$
 
 ### Marginal pmf
 
@@ -3775,22 +4311,60 @@ where $S_X(y)=\{x\mid (x,y)\in S\text{ for the given }y\in S_Y\}$.
 
 ### Example 1 [Continued]
 
-$f (x, y)=2 16, 1\le x < y\le 4 1 16, 1\le x=y\le 4$. What is fX (x), fY (y)?
+$$
+f(x,y)=
+\begin{cases}
+\frac{2}{16}, & 1\le x<y\le 4\\
+\frac{1}{16}, & 1\le x=y\le 4.
+\end{cases}
+$$
+
+What is $f_X(x), f_Y(y)$?
 
 $$
-First, SX=SY=\{1, 2, 3, 4\}. f_X (x)=\sum_{y\in SY} (x) f (x, y), x\in SX=\{1, 2, 3, 4\}=\Rightarrow fX (1)=7 16, f_X (2)=5 16, f_X (3)=3 16, f_X (4)=1 16 f_Y (y)=\sum_{x\in SX} (y) f (x, y), y\in SY=\{1, 2, 3, 4\}=\Rightarrow fY (1)=1 16, f_Y (2)=3 16, f_Y (3)=5 16, f_Y (4)=7 16
+\text{First, }S_X=S_Y=\{1,2,3,4\}.
+$$
+
+$$
+f_X(x)=\sum_{y\in S_Y(x)}f(x,y),\quad x\in S_X=\{1,2,3,4\}
+$$
+
+$$
+\Rightarrow f_X(1)=\frac{7}{16},\quad f_X(2)=\frac{5}{16},\quad f_X(3)=\frac{3}{16},\quad f_X(4)=\frac{1}{16}
+$$
+
+$$
+f_Y(y)=\sum_{x\in S_X(y)}f(x,y),\quad y\in S_Y=\{1,2,3,4\}
+$$
+
+$$
+\Rightarrow f_Y(1)=\frac{1}{16},\quad f_Y(2)=\frac{3}{16},\quad f_Y(3)=\frac{5}{16},\quad f_Y(4)=\frac{7}{16}
 $$
 
 
 ### Remarks on Marginal pmf
 
-It is crucial to understand the following definitions S, SX , SY , SX (y), SY (x)
+It is crucial to understand the following definitions $S,S_X,S_Y,S_X(y),S_Y(x)$
 
 $$
-S=\{all possible values of (X, Y)\} SX=\{all possible values of X\}=x|(x, y)\in S SY=\{all possible values of Y \}=y|(x, y)\in S SX (y)=
+S=\{\text{all possible values of }(X,Y)\}
 $$
 
-$x|(x, y)\in S for a given y\in SY SY (x)=y|(x, y)\in S for a given x\in SX$
+$$
+S_X=\{\text{all possible values of }X\}=\{x\mid (x,y)\in S\}
+$$
+
+$$
+S_Y=\{\text{all possible values of }Y\}=\{y\mid (x,y)\in S\}
+$$
+
+$$
+S_X(y)=\{x\mid (x,y)\in S\}\quad \text{for a given }y\in S_Y
+$$
+
+$$
+S_Y(x)=\{y\mid (x,y)\in S\}\quad \text{for a given }x\in S_X
+$$
 
 
 ### Trinomial Distribution: Description
@@ -3800,9 +4374,11 @@ Description: The random experiment has three mutually exclusive and exhaustive o
 - “perfect”,
 - “second”
 - “defective” We repeat the experiment n independent times, and moreover, the probabilities
-- pX : the probability of “perfect”,
-- pY : the probability of “second”
-- $1 -$ pX $-$ pY : the probability of “defective” remain the same for each repetition. Such n repetitions can be called a trinomial experiment. For the trinomial experiment, we are interested in the number of perfects, the number of seconds and the number of defectives.
+- $p_X$: the probability of “perfect”,
+- $p_Y$: the probability of “second”
+- $1-p_X-p_Y$: the probability of “defective”
+
+remain the same for each repetition. Such n repetitions can be called a trinomial experiment. For the trinomial experiment, we are interested in the number of perfects, the number of seconds and the number of defectives.
 
 ### Trinomial Distribution: Define Bivariate RV
 
@@ -3810,38 +4386,87 @@ For the trinomial experiment with n repetitions, we let
 
 - X be number of perfects,
 - Y be number of seconds,
-- $n - X - Y$ be the number of defectives We are interested in the joint pmf of (X, Y ), f (x, y) : $S\to R_2$
-- $S={(x, y)|x+y\le n, x=0, 1, \cdots$ , $n, y=0, 1, \cdots$ , n}
-- f (x, y) = P(X = x, Y = y) which is the probability of having x perfects, y seconds, and $n - x - y$ defectives
+- $n-X-Y$ be the number of defectives
+
+We are interested in the joint pmf of $(X,Y)$, $f(x,y):S\to R^2$
+
+- $S=\{(x,y)\mid x+y\le n,\ x=0,1,\cdots,n,\ y=0,1,\cdots,n\}$
+- $f(x,y)=P(X=x,Y=y)$ which is the probability of having x perfects, y seconds, and $n-x-y$ defectives
 
 ### Trinomial Distribution: Derive Joint Pmf
 
 $$
-Joint pmf: to calculate f (x, y)=P(X=x, Y=y),
+\text{Joint pmf: to calculate }f(x,y)=P(X=x,Y=y),
 $$
 
-- the probability for each way of having x perfects, y seconds, and $n - x - y$ defectives is px X py $Y (1 -$ pX $-$ pY $)n-x-y$
-- the total number of ways of having x perfects, y seconds, and $n - x - y$ defectives is $n x, y, n - x - y=$ n! $x!y!(n - x - y)!$ Therefore, the joint pmf for trinomial distribution is f (x, y) = n! $x!y!(n - x - y)!$ px X py $Y (1 -$ pX $-$ pY $)n-x-y$ , $(x, y)\in S$ It’s called trinomial distribution because of the trinomial expansion.
+- the probability for each way of having x perfects, y seconds, and $n-x-y$ defectives is
+
+$$
+p_X^x p_Y^y(1-p_X-p_Y)^{n-x-y}
+$$
+
+- the total number of ways of having x perfects, y seconds, and $n-x-y$ defectives is
+
+$$
+\binom{n}{x,y,n-x-y}=\frac{n!}{x!y!(n-x-y)!}
+$$
+
+Therefore, the joint pmf for trinomial distribution is
+
+$$
+f(x,y)=\frac{n!}{x!y!(n-x-y)!}p_X^x p_Y^y(1-p_X-p_Y)^{n-x-y},\quad (x,y)\in S
+$$
+
+It’s called trinomial distribution because of the trinomial expansion.
 
 ### Trinomial Distribution: Derive Marginal Pmf
 
-(a + b + c)n = n X x=0 n x ax $(b+c)n-x=\sum_{x=0}^{n} n x$ ax $\sum_{y=0}^{n-x} n - x y$ by $cn-x-y=\sum_{x=0}^{n} \sum_{y=0}^{n-x}$ n! $x!y!(n - x - y)!$ ax by $cn-x-y Marginal$ pmf: to calculate fX (x) or $f_Y (y) f_X (x)=\sum_{y\in SY} (x) f (x, y)=\sum_{y=0}^{n-x} n x ) ( n - x y$ px X py $Y (1 -$ pX $-$ pY $)n-x-y=n x$ px $X (1 -$ pX $)n-x\Rightarrow X\sim b(n,$ pX ) Similarly, we can also obtain $Y\sim b(n,$ pY ).
+$$
+(a+b+c)^n=\sum_{x=0}^{n}\binom{n}{x}a^x(b+c)^{n-x}
+$$
+
+$$
+=\sum_{x=0}^{n}\binom{n}{x}a^x\sum_{y=0}^{n-x}\binom{n-x}{y}b^yc^{n-x-y}
+$$
+
+$$
+=\sum_{x=0}^{n}\sum_{y=0}^{n-x}\frac{n!}{x!y!(n-x-y)!}a^xb^yc^{n-x-y}
+$$
+
+Marginal pmf: to calculate $f_X(x)$ or $f_Y(y)$
+
+$$
+f_X(x)=\sum_{y\in S_Y(x)}f(x,y)
+=\sum_{y=0}^{n-x}\binom{n}{x}\binom{n-x}{y}p_X^xp_Y^y(1-p_X-p_Y)^{n-x-y}
+$$
+
+$$
+=\binom{n}{x}p_X^x(1-p_X)^{n-x}\Rightarrow X\sim b(n,p_X)
+$$
+
+Similarly, we can also obtain $Y\sim b(n,p_Y)$.
 
 
 ### Independent Random Variables
 
 **Definition:**
 
-The random variables X and Y are said to be independent if for every $x\in SX$ and $y\in SY f (x, y)=f_X (x)f_Y (y)$ or equivalently,
+The random variables X and Y are said to be independent if for every $x\in S_X$ and $y\in S_Y$
 
 $$
-P(X=x, Y=y)=PX (X=x)PY (Y=y).
+f(x,y)=f_X(x)f_Y(y)
+$$
+
+or equivalently,
+
+$$
+P(X=x,Y=y)=P_X(X=x)P_Y(Y=y).
 $$
 
 X and Y are said to be dependent if otherwise. When X and Y are independent,
 
 $$
-S=SX\times SY, S is said to be rectangular
+S=S_X\times S_Y,\quad S\text{ is said to be rectangular}
 $$
 
 which is a necessary condition for independence of X and Y .
@@ -3849,16 +4474,22 @@ which is a necessary condition for independence of X and Y .
 
 **Definition:**
 
-The random variables X and Y are said to be independent if for every $x\in SX$ and $y\in SY f (x, y)=f_X (x)f_Y (y)$ or equivalently,
+The random variables X and Y are said to be independent if for every $x\in S_X$ and $y\in S_Y$
 
 $$
-P(X=x, Y=y)=PX (X=x)PY (Y=y).
+f(x,y)=f_X(x)f_Y(y)
+$$
+
+or equivalently,
+
+$$
+P(X=x,Y=y)=P_X(X=x)P_Y(Y=y).
 $$
 
 The definition of independent RVs has root in the definition of independent events.
 
 $$
-A=\{X=x, Y\in SY (x)\}, B=\{X\in SX (y), Y=y\}
+A=\{X=x,Y\in S_Y(x)\},\quad B=\{X\in S_X(y),Y=y\}
 $$
 
 X and Y are independent if and only if A and B are independent.
@@ -3866,10 +4497,18 @@ X and Y are independent if and only if A and B are independent.
 
 ### Example 2, Page 135
 
-Let the joint pmf of X and Y be defined by f (x, y) = x + y 21
+Let the joint pmf of X and Y be defined by
 
 $$
-, x=1, 2, 3, y=1, 2. S=\{(x, y)|x=1, 2, 3, y=1, 2.\} f: S -\to (0, 1] with SX=\{1, 2, 3\}, SY=\{1, 2\}.
+f(x,y)=\frac{x+y}{21},\quad x=1,2,3,\quad y=1,2.
+$$
+
+$$
+S=\{(x,y)\mid x=1,2,3,\ y=1,2.\}
+$$
+
+$$
+f:S\to (0,1]\quad \text{with }S_X=\{1,2,3\},\quad S_Y=\{1,2\}.
 $$
 
 **Question:**
@@ -3877,15 +4516,41 @@ $$
 Are X and Y independent or dependent?
 
 
-$f_X (x)=\sum_{y\in SY} (x) f (x, y)=\sum_{y=1}^{2} x+y 21=$ 2x + 3 21 , $x=1, 2, 3. f_Y (y)=\sum_{x\in SX} (y) f (x, y)=\sum_{x=1}^{3} x+y 21=$ 3y + 6 21 , y = 1, 2 f (x, y) = x + y 21 $\ne$ 2x $+3 21 \cdot$ 3y $+6 21=f_X (x)f_Y (y)\Rightarrow X$ and Y are dependent What is the implication of independent RVs?
+$$
+f_X(x)=\sum_{y\in S_Y(x)}f(x,y)=\sum_{y=1}^{2}\frac{x+y}{21}=\frac{2x+3}{21},\quad x=1,2,3.
+$$
+
+$$
+f_Y(y)=\sum_{x\in S_X(y)}f(x,y)=\sum_{x=1}^{3}\frac{x+y}{21}=\frac{3y+6}{21},\quad y=1,2
+$$
+
+$$
+f(x,y)=\frac{x+y}{21}\ne \frac{2x+3}{21}\cdot \frac{3y+6}{21}=f_X(x)f_Y(y)\Rightarrow X\text{ and }Y\text{ are dependent}
+$$
+
+What is the implication of independent RVs?
 
 
 ### Implication of Independent RVs
 
-Implication of independent RVs For any $A\subseteq SX$ and $B\subseteq SY$ , the two events $X\in A$ and $Y\in B$ are independent. $P(X\in A\cap Y\in B)$ $\triangleq$ $P(X\in A, Y\in B)=\sum_{x\in A}, y\inB f (x, y)=\sum_{x\in A} \sum_{y\in B} f_X (x)f_Y (y)=\sum_{x\in A} f_X (x) \sum_{y\in B} f_Y (y)=P(X\in A)P(Y\in B)$ which further implies that
+Implication of independent RVs
+
+For any $A\subseteq S_X$ and $B\subseteq S_Y$, the two events $X\in A$ and $Y\in B$ are independent.
 
 $$
-P(X\in A|Y\in B)=P(X\in A), and P(Y\in B|X\in A)=P(Y\in B)
+P(X\in A\cap Y\in B)\triangleq P(X\in A,Y\in B)=\sum_{x\in A,y\in B}f(x,y)
+$$
+
+$$
+=\sum_{x\in A}\sum_{y\in B}f_X(x)f_Y(y)
+=\sum_{x\in A}f_X(x)\sum_{y\in B}f_Y(y)
+=P(X\in A)P(Y\in B)
+$$
+
+which further implies that
+
+$$
+P(X\in A|Y\in B)=P(X\in A),\quad \text{and}\quad P(Y\in B|X\in A)=P(Y\in B)
 $$
 
 
@@ -3896,39 +4561,39 @@ $$
 
 Key concepts and/or techniques:
 
-- Bivariate RV: (X, Y ) or X and Y with range $S\subseteq SX\times SY\subseteq R_2$
-- Joint pmf f (x, y) : $S\to (0, 1]$
+- Bivariate RV: $(X,Y)$ or X and Y with range $S\subseteq S_X\times S_Y\subseteq R^2$
+- Joint pmf $f(x,y):S\to (0,1]$
 - How to derive marginal pmf from the joint pmf
 $$
 f_X(x)=P_X(X=x)\triangleq P(X=x,Y\in S_Y(x))=\sum_{y\in S_Y(x)}f(x,y)
 $$
 
-- Trinomial distribution: $(X, Y )\sim Trinomial(n,$ pX , pY ) f (x, y) = n! $x!y!(n - x - y)!$ px X py $Y (1 -$ pX $-$ pY $)n-x-y$ , $(x, y)\in S,$
+- Trinomial distribution: $(X,Y)\sim Trinomial(n,p_X,p_Y)$
+
 $$
-S=\{(x, y)|x+y\le n, x=0, 1, \cdots, n, y=0, 1, \cdots, n\}
+f(x,y)=\frac{n!}{x!y!(n-x-y)!}p_X^xp_Y^y(1-p_X-p_Y)^{n-x-y},\quad (x,y)\in S,
 $$
 
-- X and Y are independent if f (x, y) = fX (x)fY (y)
+$$
+S=\{(x,y)\mid x+y\le n,\ x=0,1,\cdots,n,\ y=0,1,\cdots,n\}
+$$
+
+- X and Y are independent if $f(x,y)=f_X(x)f_Y(y)$
 
 **Definition [Joint pmf]:**
 
 The function f (x, y) : $S\to (0, 1]$ is called the joint probability mass function (joint pmf) of X and Y or (X, Y ), if
 
-$1. f (x, y) > 0 for (x, y)\in S,$
-$2. P (x, y)\inS f (x, y)=1,$
+1. $f(x,y)>0$ for $(x,y)\in S$,
+2. $\sum_{(x,y)\in S}f(x,y)=1$,
 
-$3. For A\subseteq S,$
-$P[(X, Y )\in A]$ $\triangleq$
-
-$$
-=P(\{(X, Y)\in A\})=X (x, y)\inA f (x, y)
-$$
-
-which defines the probability function for a set A. In
+3. For $A\subseteq S$,
 
 $$
-particular, taking A=\{(x, y)\} yields the probability of X=x and Y=y, i.e., P(X=x, Y=y)=f (x, y)
+P[(X,Y)\in A]\triangleq P(\{(X,Y)\in A\})=\sum_{(x,y)\in A}f(x,y)
 $$
+
+which defines the probability function for a set A. In particular, taking $A=\{(x,y)\}$ yields the probability of $X=x$ and $Y=y$, i.e., $P(X=x,Y=y)=f(x,y)$.
 
 
 **Definition [Marginal pmf]:**
@@ -3942,7 +4607,7 @@ $$
 where $S_Y(x)=\{y\mid (x,y)\in S\text{ for the given }x\in S_X\}$.
 
 
-It is crucial to understand the following definitions S, SX , SY , SX (y), SY (x)
+It is crucial to understand the following definitions $S,S_X,S_Y,S_X(y),S_Y(x)$
 
 $$
 S=\{\text{all possible values of }(X,Y)\}
@@ -3967,16 +4632,22 @@ $$
 
 **Definition:**
 
-The random variables X and Y are said to be independent if for every $x\in SX$ and $y\in SY f (x, y)=f_X (x)f_Y (y)$ or equivalently,
+The random variables X and Y are said to be independent if for every $x\in S_X$ and $y\in S_Y$
 
 $$
-P(X=x, Y=y)=PX (X=x)PY (Y=y).
+f(x,y)=f_X(x)f_Y(y)
+$$
+
+or equivalently,
+
+$$
+P(X=x,Y=y)=P_X(X=x)P_Y(Y=y).
 $$
 
 X and Y are said to be dependent if otherwise. When X and Y are independent,
 
 $$
-S=SX\times SY, S is said to be rectangular
+S=S_X\times S_Y,\quad S\text{ is said to be rectangular}
 $$
 
 which is a necessary condition for independence of X and Y .
@@ -4030,13 +4701,33 @@ $$
 Recall that X and Y are discrete RVs with joint pmf
 
 $$
-f (x, y): S\to (0, 1] with SX=SY=\{1, 2, 3, 4\} f (x, y)=2 16 1\le x < y\le 4 1 16 1\le x=y\le 4
+f(x,y):S\to(0,1]\quad \text{with }S_X=S_Y=\{1,2,3,4\}
 $$
 
-What is E[X + Y ]?
+$$
+f(x,y)=
+\begin{cases}
+\frac{2}{16}, & 1\le x<y\le 4\\
+\frac{1}{16}, & 1\le x=y\le 4
+\end{cases}
+$$
+
+What is $E[X+Y]$?
 
 
-$E(X+Y )=X (x, y)\inS (x+y)f (x, y)=X 1\le x=y\le 4 (x+y) 1 16+X 1\le x<y\le 4 (x+y) 2 16=\sum_{x=1}^{4} (2x) 1 16+\sum_{x=1}^{4} \sum_{y\in SY} (x), x<y (x+y) 2 16$ Note: the expectation is w.r.t all random variable, i.e. X and Y .
+$$
+E(X+Y)=\sum_{(x,y)\in S}(x+y)f(x,y)
+$$
+
+$$
+=\sum_{1\le x=y\le 4}(x+y)\frac{1}{16}+\sum_{1\le x<y\le 4}(x+y)\frac{2}{16}
+$$
+
+$$
+=\sum_{x=1}^{4}(2x)\frac{1}{16}+\sum_{x=1}^{4}\sum_{y\in S_Y(x),x<y}(x+y)\frac{2}{16}
+$$
+
+Note: the expectation is w.r.t all random variable, i.e. X and Y.
 
 
 ## Section 4.2 The correlation coefficient
@@ -4051,11 +4742,36 @@ Study the relation between two RVs (random phenomena)
 
 **Definition:**
 
-Let X and Y be RVs with joint pmf f (x, y) : $S\to (0, 1]$ Take $g(X, Y )=(X - E(X))(Y - E(Y )) Cov(X, Y )$ $\triangleq$ $=E[(X - E(X))(Y - E(Y ))]=X (x, y)\inS (x - E(X))(y - E(Y ))f (x, y)$ Moreover, by the linear operator property of the mathematical expectation, we $have Cov(X, Y )=E(XY ) - E(X)E(Y )$
+Let X and Y be RVs with joint pmf $f(x,y):S\to(0,1]$. Take
+
+$$
+g(X,Y)=(X-E(X))(Y-E(Y))
+$$
+
+$$
+Cov(X,Y)\triangleq E[(X-E(X))(Y-E(Y))]
+$$
+
+$$
+=\sum_{(x,y)\in S}(x-E(X))(y-E(Y))f(x,y)
+$$
+
+Moreover, by the linear operator property of the mathematical expectation, we have
+
+$$
+Cov(X,Y)=E(XY)-E(X)E(Y)
+$$
 
 
-- $Cov(X, Y )=E(XY ) - E(X)E(Y )$ When Cov(X, Y ) = 0, X and Y are uncorrelated. When Cov(X, Y ) > 0, X and Y are positively correlated. When Cov(X, Y ) < 0, X and Y are negatively correlated.
-- Interpretation: Roughly speaking, a positive or negative covariance indicate that the values of $X - E(X)$ and $Y - E(Y )$ obtained in a single experiment “tend” to have the same or the opposite sign respectively. $Cov(X, Y )=X (x, y)\inS (x - E(X))(y - E(Y ))f (x, y)$
+- $Cov(X,Y)=E(XY)-E(X)E(Y)$
+
+When $Cov(X,Y)=0$, X and Y are uncorrelated. When $Cov(X,Y)>0$, X and Y are positively correlated. When $Cov(X,Y)<0$, X and Y are negatively correlated.
+
+- Interpretation: Roughly speaking, a positive or negative covariance indicate that the values of $X-E(X)$ and $Y-E(Y)$ obtained in a single experiment “tend” to have the same or the opposite sign respectively.
+
+$$
+Cov(X,Y)=\sum_{(x,y)\in S}(x-E(X))(y-E(Y))f(x,y)
+$$
 
 ### Example 1 [Positively Correlated and Negatively
 
@@ -4069,7 +4785,15 @@ Correlated RVs] Assume that X and Y are uniformly distributed over the ellipses.
 
 - If X and Y are independent, we have
 $$
-f (x, y)=f_X (x)f_Y (y)\Rightarrow S=SX\times SY E(XY)=X (x, y)\inS xyf (x, y)=\sum_{x\in SX} \sum_{y\in SY} xyfX (x)f_Y (y)=\sum_{x\in SX} xfX (x) \sum_{y\in SY} yfY (y) ]=E(X)E(Y)
+f(x,y)=f_X(x)f_Y(y)\Rightarrow S=S_X\times S_Y
+$$
+
+$$
+E(XY)=\sum_{(x,y)\in S}xyf(x,y)=\sum_{x\in S_X}\sum_{y\in S_Y}xyf_X(x)f_Y(y)
+$$
+
+$$
+=\sum_{x\in S_X}xf_X(x)\left[\sum_{y\in S_Y}yf_Y(y)\right]=E(X)E(Y)
 $$
 
 
@@ -4086,18 +4810,51 @@ Independence of two $RVs\Rightarrow$ uncorrelation of two RVs. However, the conv
 
 **Question:**
 
-Let (X, Y ) be a bivariate RV that takes values $(1, 0), (0, 1), (-1, 0), (0, -1),$ each with probability 1 4, as shown in the figure below Question 1 What are the marginal pmf of X and Y ? Question 2 What is Cov(X, Y )? Question 3 Are X and Y independent?
+Let $(X,Y)$ be a bivariate RV that takes values $(1,0)$, $(0,1)$, $(-1,0)$, $(0,-1)$, each with probability $1/4$, as shown in the figure below
+
+- Question 1
+
+What are the marginal pmf of X and Y?
+
+- Question 2
+
+What is $Cov(X,Y)$?
+
+- Question 3
+
+Are X and Y independent?
 
 
 $$
-To find marginal pmf of X and Y, SX=SY=\{-1, 0, 1\} f_X (x)=1 4, x=1 1/2, x=0 1 4, x=-1 f_Y (y)=1 4, y=1 1/2, y=0 1 4, y=-1 Cov(X, Y)=E(XY) - E(X)E(Y)=0 - 0\times 0=0
+S_X=S_Y=\{-1,0,1\}
 $$
 
-which shows that X and Y are uncorrelated. $f_X (0)f_Y (1)=1/2\times 1 4=1 8$
+$$
+f_X(x)=
+\begin{cases}
+\frac{1}{4}, & x=1,\\
+\frac{1}{2}, & x=0,\\
+\frac{1}{4}, & x=-1,
+\end{cases}
+\qquad
+f_Y(y)=
+\begin{cases}
+\frac{1}{4}, & y=1,\\
+\frac{1}{2}, & y=0,\\
+\frac{1}{4}, & y=-1.
+\end{cases}
+$$
 
 $$
-\nef (0, 1)=1 4
+Cov(X,Y)=E(XY)-E(X)E(Y)=0-0\times 0=0
 $$
+
+which shows that X and Y are uncorrelated.
+
+$$
+f_X(0)f_Y(1)=\frac{1}{2}\times\frac{1}{4}=\frac{1}{8}\ne f(0,1)=\frac{1}{4}
+$$
+
 
 which shows that X and Y are NOT independent.
 
@@ -4106,54 +4863,105 @@ which shows that X and Y are NOT independent.
 
 **Definition:**
 
-The correlation coefficient of X and Y that have nonzero variance is defined as $\rho(X, Y )=Cov(X, Y ) p Var(X) p Var(Y )$
+The correlation coefficient of X and Y that have nonzero variance is defined as
+
+$$
+\rho(X,Y)=\frac{Cov(X,Y)}{\sqrt{Var(X)}\sqrt{Var(Y)}}
+$$
 
 - Interpretation : $\rho > 0 (or \rho < 0)$ indicate the values of $X - E[X]$ and $Y - E[Y ]$ “tend” to have the same (or negative, respectively) sign.
 
 ### Properties of the Correlation Coefficient
 
-- It is a normalized version of Cov(X, Y ) and in $fact -1\le \rho(X, Y )\le 1$.
-- $\rho=1 (resp. \rho=-1)$ if and only if there exists a positive (resp. negative) constant c such that $Y - E(Y )=c(X - E(X)),$
+- It is a normalized version of $Cov(X,Y)$ and in fact $-1\le \rho(X,Y)\le 1$.
+
+- $\rho=1$ (resp. $\rho=-1$) if and only if there exists a positive (resp. negative) constant c such that
+
 $$
-and the size of |\rho| provides a normalized measure of the
+Y-E(Y)=c(X-E(X)),
 $$
 
-extent to which this is true.
+and the size of $|\rho|$ provides a normalized measure of the extent to which this is true.
 
 
 ### Proof for Properties of Correlation Coefficient (1/3)
 
+To prove $|\rho(X,Y)|\le 1$ is equivalent to prove that
+
 $$
-To prove |\rho(X, Y)|\le 1 is equivalent to prove that
+Cov(X,Y)^2\le Var(X)Var(Y)
 $$
 
-$Cov(X, Y )^{2}\le Var(X)Var(Y )$ To this goal, we consider E((V + tW $)^{2} )\ge 0,$ where $t\in R, V=X - E(X), W=Y - E(Y )$. Then we have E((V + tW )2 ) = E(V 2 + 2tVW + W 2 = E(V 2 ) + 2tE(VW ) + t2 $E(W 2 )\ge 0$
+To this goal, we consider
+
+$$
+E((V+tW)^2)\ge 0,
+$$
+
+where $t\in R$, $V=X-E(X)$, $W=Y-E(Y)$. Then we have
+
+$$
+\begin{aligned}
+E((V+tW)^2)
+&=E(V^2+2tVW+W^2)\\
+&=E(V^2)+2tE(VW)+t^2E(W^2)\ge 0.
+\end{aligned}
+$$
 
 
 ### Proof for Properties of Correlation Coefficient (2/3)
 
-Noting that E(V 2 ) = Var(X), E(W 2
+Noting that
 
 $$
-)=Var(Y), E(VW)=Cov(X, Y) yields that for t\in R, E((V+tW)^{2}
+E(V^2)=Var(X),\quad E(W^2)=Var(Y),\quad E(VW)=Cov(X,Y)
 $$
 
-$)=Var(X)+2Cov(X, Y )t+Var(Y )t2\ge 0 Since$ the above equation is true for any $t\in R,$ it must hold that $4Cov(X, Y )^{2} - 4Var(X)Var(Y )\le 0,$ i.e., $Cov(X, Y )^{2}\le Var(X)Var(Y )$ which implies that $|\rho(X, Y )|\le 1$.
+yields that for $t\in R$,
+
+$$
+E((V+tW)^2)=Var(X)+2Cov(X,Y)t+Var(Y)t^2\ge 0.
+$$
+
+Since the above equation is true for any $t\in R$, it must hold that
+
+$$
+4Cov(X,Y)^2-4Var(X)Var(Y)\le 0,
+$$
+
+i.e., $Cov(X,Y)^2\le Var(X)Var(Y)$ which implies that $|\rho(X,Y)|\le 1$.
 
 
 ### Proof for Properties of Correlation Coefficient (3/3)
 
-$$
-When \rho(X, Y)=\pm1, Cov(X, Y)=\pm p
-$$
-
-Var(X)Var(Y ), and thus E((V + tW )2 ) = Var(X) + 2Cov(X, Y )t + Var(Y )t2 = 0 = Var(X) $\pm$ 2 p Var(X) p Var(Y )t + Var(Y )t2 = 0 = ( p Var(X) $\pm$ p Var(Y )t)2 = 0 Let t$\ast$ = $\mp$ p Var(X) p Var(Y ) , and insert t$\ast$ back in E((V + tW )2 ) yields E((V + t$\ast$ W )2
+When $\rho(X,Y)=\pm 1$, $Cov(X,Y)=\pm\sqrt{Var(X)Var(Y)}$, and thus
 
 $$
-)=0=\Rightarrow V=-t\ast W X - E(X)=\pm p
+\begin{aligned}
+E((V+tW)^2)
+&=Var(X)+2Cov(X,Y)t+Var(Y)t^2=0\\
+&=Var(X)\pm 2\sqrt{Var(X)}\sqrt{Var(Y)}t+Var(Y)t^2=0\\
+&=(\sqrt{Var(X)}\pm\sqrt{Var(Y)}t)^2=0.
+\end{aligned}
 $$
 
-$Var(X) p Var(Y ) (Y - E(Y )),$ where $\rho=1 (resp. \rho=-1)$ corresponds to $+(resp. -)$.
+Let
+
+$$
+t^*=\mp\frac{\sqrt{Var(X)}}{\sqrt{Var(Y)}},
+$$
+
+and insert $t^*$ back in $E((V+tW)^2)$ yields
+
+$$
+E((V+t^*W)^2)=0\Rightarrow V=-t^*W
+$$
+
+$$
+X-E(X)=\pm\frac{\sqrt{Var(X)}}{\sqrt{Var(Y)}}(Y-E(Y)),
+$$
+
+where $\rho=1$ (resp. $\rho=-1$) corresponds to $+$ (resp. $-$).
 
 
 ### Example
@@ -4163,16 +4971,20 @@ $Var(X) p Var(Y ) (Y - E(Y )),$ where $\rho=1 (resp. \rho=-1)$ corresponds to $+
 Consider n independent tosses of a coin with probability of a head equal to p. Let X and Y be the number of heads and of tails in the n tosses, respectively. Calculate the correlation coefficient of X and Y .
 
 $$
-X+Y=n\Rightarrow E[X]+E[Y ]=n\Rightarrow X - E(X)=-[Y - E(Y)]
+X+Y=n\Rightarrow E[X]+E[Y]=n\Rightarrow X-E(X)=-[Y-E(Y)]
 $$
 
-$Cov(X, Y )=E[(X - E(X))(Y - E(Y ))]=-E[(Y - E(Y ))^{2} ]=-Var(Y )$
-
 $$
-Var(X)=E[(X - E(X))^{2} ]=E[(Y - E(Y))^{2} ]=Var(Y) \rho(X, Y)=-Var(Y) p
+Cov(X,Y)=E[(X-E(X))(Y-E(Y))]=-E[(Y-E(Y))^2]=-Var(Y)
 $$
 
-$Var(X) p Var(Y )=-Var(Y ) p Var(Y ) p Var(Y )=-1$
+$$
+Var(X)=E[(X-E(X))^2]=E[(Y-E(Y))^2]=Var(Y)
+$$
+
+$$
+\rho(X,Y)=\frac{-Var(Y)}{\sqrt{Var(X)}\sqrt{Var(Y)}}=\frac{-Var(Y)}{\sqrt{Var(Y)}\sqrt{Var(Y)}}=-1
+$$
 
 
 # Lecture 16
@@ -4182,44 +4994,82 @@ $Var(X) p Var(Y )=-Var(Y ) p Var(Y ) p Var(Y )=-1$
 
 Key concepts and/or techniques:
 
-- Mathematical Expectation: $E(g(X, Y ))=X (x, y)\inS g(x, y)f (x, y)$
+- Mathematical Expectation:
+
+$$
+E(g(X,Y))=\sum_{(x,y)\in S}g(x,y)f(x,y)
+$$
+
 - Covariance and correlation coefficient: To study the relation between 2 RVs
-$$
-Cov(X, Y)=E[(X - E[X])(Y - E[Y ])]=E[XY ] - E[X]E[Y ] \rho(X, Y)=
-$$
-
-Cov(X, Y ) p Var(X) p Var(Y )
 
 $$
-, Var(X) > 0, Var(Y) > 0.
+Cov(X,Y)=E[(X-E[X])(Y-E[Y])]=E[XY]-E[X]E[Y]
+$$
+
+$$
+\rho(X,Y)=\frac{Cov(X,Y)}{\sqrt{Var(X)}\sqrt{Var(Y)}},\quad Var(X)>0,\quad Var(Y)>0.
 $$
 
 - Interpretation and properties of covariance and correlation coefficient
 
-- $Cov(X, Y )=E(XY ) - E(X)E(Y )$ When Cov(X, Y ) = 0, X and Y are uncorrelated. When Cov(X, Y ) > 0, X and Y are positively correlated. When Cov(X, Y ) < 0, X and Y are negatively correlated.
-- Interpretation: Roughly speaking, a positive or negative covariance indicate that the values of $X - E(X)$ and $Y - E(Y )$ obtained in a single experiment “tend” to have the same or the opposite sign respectively.
-- Independence of X and $Y\Rightarrow$ uncorrelation of X and Y , but the converse is in general not true.
+$$
+Cov(X,Y)=E(XY)-E(X)E(Y)
+$$
 
-Correlation coefficient $\rho(X, Y )=Cov(X, Y ) p Var(X) p Var(Y )$
+When $Cov(X,Y)=0$, X and Y are uncorrelated.
+When $Cov(X,Y)>0$, X and Y are positively correlated.
+When $Cov(X,Y)<0$, X and Y are negatively correlated.
+
+- Interpretation: Roughly speaking, a positive or negative covariance indicate that the values of $X-E(X)$ and $Y-E(Y)$ obtained in a single experiment “tend” to have the same or the opposite sign respectively.
+- Independence of X and $Y\Rightarrow$ uncorrelation of X and Y, but the converse is in general not true.
+
+Correlation coefficient
+
+$$
+\rho(X,Y)=\frac{Cov(X,Y)}{\sqrt{Var(X)}\sqrt{Var(Y)}}
+$$
 
 - It is a normalized version of Cov(X, Y ) and in fact
+
 $$
--1\le \rho(X, Y)\le 1 and the size of |\rho| provides a normalized
+-1\le \rho(X,Y)\le 1
 $$
 
-measure of the extent to which this is true.
+and the size of $|\rho|$ provides a normalized measure of the extent to which this is true.
 
-- $\rho=1$ or $(\rho=-1)$ if and only if there exists a positive. (or negative,respectively) constant c such that $Y - E(Y )=c(X - E(X))$
+- $\rho=1$ or $(\rho=-1)$ if and only if there exists a positive. (or negative,respectively) constant c such that
+
+$$
+Y-E(Y)=c(X-E(X))
+$$
 
 ## Section 4.3 Conditional distribution
 
 
 ### Conditional Distribution
 
-Motivation: the conditional probability distribution is a probability distribution that describes the distribution of a RV given the occurrence of a particular event of the other RV. Assume that X and Y have a joint pmf f (x, y) : $S\to (0, 1]$. The marginal pmf of X and Y are fX (x) : $SX\to (0, 1] f_Y (y)$ : $SY\to (0, 1]$
+Motivation: the conditional probability distribution is a probability distribution that describes the distribution of a RV given the occurrence of a particular event of the other RV.
+
+Assume that X and Y have a joint pmf $f(x,y):S\to(0,1]$. The marginal pmf of X and Y are
 
 $$
-SX=\{all possible values of X in S\} SX (y)=\{x|(x, y)\in S\} for y\in SY SY=\{all possible values of Y in S\} SY (x)=\{y|(x, y)\in S\} for x\in SX
+f_X(x):S_X\to(0,1]\qquad f_Y(y):S_Y\to(0,1]
+$$
+
+$$
+S_X=\{\text{all possible values of }X\text{ in }S\}
+$$
+
+$$
+S_X(y)=\{x\mid (x,y)\in S\}\text{ for }y\in S_Y
+$$
+
+$$
+S_Y=\{\text{all possible values of }Y\text{ in }S\}
+$$
+
+$$
+S_Y(x)=\{y\mid (x,y)\in S\}\text{ for }x\in S_X
 $$
 
 
@@ -4241,10 +5091,10 @@ $$
 Let
 
 $$
-A=\{X=x, Y\in SY (x)\} B=\{X\in SX (y), Y=y\}
+A=\{X=x,Y\in S_Y(x)\},\qquad B=\{X\in S_X(y),Y=y\}
 $$
 
-Then $for (x, y)\in S,$
+Then for $(x,y)\in S$,
 
 $$
 A\cap B=\{X=x, Y=y\}
@@ -4266,14 +5116,18 @@ under the assumption $P(B)>0$, i.e., $f_Y(y)>0$.
 Conditional pmf of X given Y = y is defined by
 
 $$
-g(x|y)=f (x, y) f_Y (y), x\in SX (y) provided that f_Y (y) > 0.
+g(x|y)=\frac{f(x,y)}{f_Y(y)},\quad x\in S_X(y)
 $$
+
+provided that $f_Y(y)>0$.
 
 Similarly, the conditional pmf of Y given that X = x is defined by
 
 $$
-h(y|x)=f (x, y) f_X (x), y\in SY (x) provided that f_X (x) > 0.
+h(y|x)=\frac{f(x,y)}{f_X(x)},\quad y\in S_Y(x)
 $$
+
+provided that $f_X(x)>0$.
 
 - What is the interpretation of the conditional pmf g(x|y)?
 - What if X and Y are independent?
@@ -4282,30 +5136,36 @@ $$
 
 Conditional pmf is a well-defined pmf:
 
-1. h(y|x) > 0
-$2. \sum_{y\in SY} (x)$
+1. $h(y|x)>0$
+
+2.
 
 $$
-h(y|x)=1 \sum_{y\in SY} (x) h(y|x)=\sum_{y\in SY} (x) f (x, y) f_X (x)=\sum_{y\in SY} (x) f (x, y) f_X (x)=f_X (x) f_X (x)=1
+\sum_{y\in S_Y(x)}h(y|x)
+=\sum_{y\in S_Y(x)}\frac{f(x,y)}{f_X(x)}
+=\frac{\sum_{y\in S_Y(x)}f(x,y)}{f_X(x)}
+=\frac{f_X(x)}{f_X(x)}=1
 $$
 
-$3. for A\subseteq SY (x)$
-$$
-P(Y \inA|X=x)=P(X=x, Y\in A) P(X=x)=\sum_{y\in A} f (x, y) f_X (x)=\sum_{y\in A} h(y|x)
-$$
-
-Therefore, h(y|x) (resp. g(x|y)) determines the distribution of
+3. for $A\subseteq S_Y(x)$
 
 $$
-probability of events of Y (resp. X) given X=x (resp. Y=y).
+P(Y\in A|X=x)
+=\frac{P(X=x,Y\in A)}{P(X=x)}
+=\frac{\sum_{y\in A}f(x,y)}{f_X(x)}
+=\sum_{y\in A}h(y|x)
 $$
 
+Therefore, $h(y|x)$ (resp. $g(x|y)$) determines the distribution of probability of events of Y (resp. X) given $X=x$ (resp. $Y=y$).
 
-If X and Y are independent, then f (x, y) = fX (x)fY (y) and thus
+
+If X and Y are independent, then $f(x,y)=f_X(x)f_Y(y)$ and thus
 
 $$
-g(x|y)=f_X (x), and h(y|x)=f_Y (y), which implies
+g(x|y)=f_X(x),\quad h(y|x)=f_Y(y),
 $$
+
+which implies
 
 - the occurrence of the event Y = y does not change the probability of the occurrence of events of X
 - the occurrence of the event X = x does not change the probability of the occurrence of events of Y
@@ -4314,65 +5174,104 @@ $$
 
 **Question:**
 
-Let X and Y have the joint pmf f (x, y) = x + y 21
-
 $$
-, x=1, 2, 3; y=1, 2.
+f(x,y)=\frac{x+y}{21},\quad x=1,2,3;\quad y=1,2.
 $$
 
-We have showed fX (x) = 2x + 3 21 , x = 1, 2, 3 fY (y) = y + 2 7 , y = 1, 2. Q1: What is the conditional pmf of X given Y = y? Q2: What is the conditional pmf of Y given X = x? Q3: What is $P(1\le X\le 2|Y=1)$?
+We have showed
+
+$$
+f_X(x)=\frac{2x+3}{21},\quad x=1,2,3
+$$
+
+$$
+f_Y(y)=\frac{y+2}{7},\quad y=1,2.
+$$
+
+Q1: What is the conditional pmf of X given Y = y?
+
+Q2: What is the conditional pmf of Y given X = x?
+
+Q3: What is $P(1\le X\le 2|Y=1)$?
 
 
 Q1: The conditional pmf of X given Y = y is
 
 $$
-g(x|y)=f (x, y) f_Y (y)=x+y 21 y+2 7)=x+y 3(y+2), x=1, 2, 3; y=1, 2.
+g(x|y)=\frac{f(x,y)}{f_Y(y)}
+=\frac{x+y}{21}\bigg/\frac{y+2}{7}
+=\frac{x+y}{3(y+2)},\quad x=1,2,3;\quad y=1,2.
 $$
 
 Q2: The conditional pmf of Y given X = x is
 
 $$
-h(y|x)=f (x, y) f_X (x)=x+y 21 2x+3 21)=x+y 2x+3 x=1, 2, 3; y=1, 2. Q_3: P(1\le X\le 2|Y=1)=\sum_{x=1}^{2} g(x|1)=\sum_{x=1}^{2} x+1/3(1+2)=5 9
+h(y|x)=\frac{f(x,y)}{f_X(x)}
+=\frac{x+y}{21}\bigg/\frac{2x+3}{21}
+=\frac{x+y}{2x+3},\quad x=1,2,3;\quad y=1,2.
+$$
+
+Q3:
+
+$$
+P(1\le X\le 2|Y=1)
+=\sum_{x=1}^{2}g(x|1)
+=\sum_{x=1}^{2}\frac{x+1}{3(1+2)}
+=\frac{5}{9}
 $$
 
 
 ### Example 2: Conditionals of Trinomial Distribution
 
-Assume that $(X, Y )\sim Trinomial(n,$ pX , pY ). Then what is the
+Assume that $(X,Y)\sim Trinomial(n,p_X,p_Y)$. Then what is the conditional pmf of Y given X = x, i.e., $h(y|x)$?
+
+First, we recall that $X\sim b(n,p_X)$, $Y\sim b(n,p_Y)$, and moreover,
 
 $$
-conditional pmf of Y given X=x, i.e., h(y|x)?
+f(x,y)=\frac{n!}{x!y!(n-x-y)!}p_X^xp_Y^y(1-p_X-p_Y)^{n-x-y},\quad (x,y)\in S,
 $$
 
-First, we recall that $X\sim b(n,$ pX $), Y\sim b(n, PY ),$ and moreover, f (x, y) = n! $x!y!(n - x - y)!$ px X py $Y (1 -$ pX $-$ pY $)n-x-y$ , $(x, y)\in S,$
-
 $$
-S=\{(x, y)|x+y\le n, x=0, 1, \cdots, n, y=0, 1, \cdots, n\} and f_X (x)=n! x!(n-x)!px X (1 - p_X)n-x, x\in SX=\{0, 1, \cdots, n\}.
+S=\{(x,y)\mid x+y\le n,\ x=0,1,\cdots,n,\ y=0,1,\cdots,n\}
 $$
 
-Then we $have SY (x)={0, \cdots$ , $n - x},$ and for any $y\in SY (x),$
+and
 
 $$
-h(y|x)=f (x, y) f_X (x)=n! x!y!(n-x-y)! px X py Y (1 - p_X - p_Y)n-x-y n! x!(n-x)!px X (1 - p_X)n-x=(n - x)! y!(n - x - y)! py Y (1 - p_X - p_Y)n-x-y (1 - p_X)y (1 - p_X)n-x-y
+f_X(x)=\frac{n!}{x!(n-x)!}p_X^x(1-p_X)^{n-x},\quad x\in S_X=\{0,1,\cdots,n\}.
 $$
 
-
-Then we $have SY (x)={0, \cdots$ , $n - x},$ and for any $y\in SY (x),$
+Then we have $S_Y(x)=\{0,\cdots,n-x\}$, and for any $y\in S_Y(x)$,
 
 $$
-h(y|x)=(n - x)! y!(n - x - y)! p_Y 1 - p_X)y (1 - p_Y 1 - p_X)n-x-y
+\begin{aligned}
+h(y|x)
+&=\frac{f(x,y)}{f_X(x)}\\
+&=\frac{\frac{n!}{x!y!(n-x-y)!}p_X^xp_Y^y(1-p_X-p_Y)^{n-x-y}}
+{\frac{n!}{x!(n-x)!}p_X^x(1-p_X)^{n-x}}\\
+&=\frac{(n-x)!}{y!(n-x-y)!}
+\frac{p_Y^y(1-p_X-p_Y)^{n-x-y}}{(1-p_X)^y(1-p_X)^{n-x-y}}.
+\end{aligned}
+$$
+
+Then we have $S_Y(x)=\{0,\cdots,n-x\}$, and for any $y\in S_Y(x)$,
+
+$$
+h(y|x)=\frac{(n-x)!}{y!(n-x-y)!}
+\left(\frac{p_Y}{1-p_X}\right)^y
+\left(1-\frac{p_Y}{1-p_X}\right)^{n-x-y}
 $$
 
 which implies that the conditional distribution of Y given X = x is
 
 $$
-Y |X=x\sim b(n - x, p_Y 1 - p_X).
+Y|X=x\sim b\left(n-x,\frac{p_Y}{1-p_X}\right).
 $$
 
 Similarly, the conditional distribution of X given Y = y is
 
 $$
-X|Y=y\sim b(n - y, p_X 1 - p_Y).
+X|Y=y\sim b\left(n-y,\frac{p_X}{1-p_Y}\right).
 $$
 
 
@@ -4381,22 +5280,25 @@ $$
 [Conditional Mathematical Expectation] Let g(Y ) be a function of Y . Then the conditional expectation of g(Y ) given X = x
 
 $$
-E(g(Y)|X=x)=\sum_{y\in SY} (x) g(y)h(y|x)
+E(g(Y)|X=x)=\sum_{y\in S_Y(x)}g(y)h(y|x)
 $$
 
 Note: Conditional mathematical expectation is a function.
 
 
 - When g(Y ) = Y ,
-$$
-E(Y |X=x)=\sum_{y\in SY} (x)
-$$
 
-$yh(y|x)\to$ conditional mean
+$$
+E(Y|X=x)=\sum_{y\in S_Y(x)}yh(y|x)\to\text{conditional mean}
+$$
 
 - When $g(Y )=[Y - E(Y |X=x)]^{2}$
+
 $$
-Var(Y |X=x) \triangleq E{[Y - E(Y |X=x)]^{2} |X=x}=\sum_{y\in SY} (x) [y - E(Y |X=x)]^{2} h(y|x)=E(Y 2 |X=x) - [E(Y |X=x)]^{2}\to conditional variance
+Var(Y|X=x)\triangleq E\{[Y-E(Y|X=x)]^2|X=x\}
+=\sum_{y\in S_Y(x)}[y-E(Y|X=x)]^2h(y|x)
+=E(Y^2|X=x)-[E(Y|X=x)]^2
+\to\text{conditional variance}
 $$
 
 
@@ -4404,19 +5306,40 @@ $$
 
 **Question:**
 
-Let X and Y have the joint pmf f (x, y) = x + y 21
-
 $$
-, x=1, 2, 3; y=1, 2.
+f(x,y)=\frac{x+y}{21},\quad x=1,2,3;\quad y=1,2.
 $$
 
-We have showed fX (x) = 2x + 3 21 , x = 1, 2, 3 fY (y) = y + 2 7 , y = 1, 2. Q1: What is the expectation of Y given X = 3? Q2: What is the variance of Y given X = 3?
-
-
-Q1 : $E(Y |X=3)=\sum_{y\in SY} (3)$
+We have showed
 
 $$
-yh(y|3)=\sum_{y=1}^{2} y(3+y 9)=14 9 Q_2: Var(Y |X=3)=\sum_{y\in SY} (3) [y - E(Y |X=3)]^{2} h(y|3)=\sum_{y=1}^{2} (y - 14 9)^{2} 3+y 9=20 81
+f_X(x)=\frac{2x+3}{21},\quad x=1,2,3
+$$
+
+$$
+f_Y(y)=\frac{y+2}{7},\quad y=1,2.
+$$
+
+Q1: What is the expectation of Y given X = 3?
+
+Q2: What is the variance of Y given X = 3?
+
+
+Q1:
+
+$$
+E(Y|X=3)=\sum_{y\in S_Y(3)}yh(y|3)=\sum_{y=1}^{2}y\left(\frac{3+y}{9}\right)=\frac{14}{9}
+$$
+
+Q2:
+
+$$
+\begin{aligned}
+Var(Y|X=3)
+&=\sum_{y\in S_Y(3)}[y-E(Y|X=3)]^2h(y|3)\\
+&=\sum_{y=1}^{2}\left(y-\frac{14}{9}\right)^2\frac{3+y}{9}
+=\frac{20}{81}.
+\end{aligned}
 $$
 
 
@@ -4436,35 +5359,51 @@ E(XY)
 $$
 
 - With h(y|x), E(Y |X = x) can be computed.
-- With E(Y |X = x) and fX (x), E(XY ) can be computed.
+- With E(Y |X = x) and $f_X(x)$, E(XY ) can be computed.
 - E(Y |X) is a RV whose numerical outcome is E(Y |X = x)
 
 ### Example 3: Covariance of Trinomial Distribution
 
-Assume that $(X, Y )\sim Trinomial(n,$ pX , pY ). Then what is Cov(X, Y )? First, recall that $Cov(X, Y )=E(XY ) - E(X)E(Y )$
+Assume that $(X,Y)\sim Trinomial(n,p_X,p_Y)$. Then what is $Cov(X,Y)$?
 
-- $(X, Y )\sim Trinomial(n,$ pX , pY )
-- $X\sim b(n,$ pX $), Y\sim b(n,$ pY )
-- $Y |X=x\sim b(n - x,$ pY $1-p_X$
-$$
-), X|Y=y\sim b(n - y, p_X 1-p_Y we have
-$$
-
-- E(X) = npX , E(Y ) = npY
-- Var(X) = npX $(1 -$ pX ), Var(Y ) = npY $(1 -$ pY )
-- $E(Y |X=x)=(n - x)$ pY $1-p_X$
-$$
-, E(X|y=y)=(n - y) p_X 1-p_Y
-$$
-
-
-Then recall that $E(XY )=E(XE(Y |X)) E(XY )=\sum_{x\in SX}$
+First, recall that
 
 $$
-xE(Y |X=x)f_X (x)=\sum_{x\in SX} x(n - x) p_Y 1 - p_X f_X (x)=p_Y 1 - p_X \sum_{x\in SX} (nx - x_2)f_X (x)=p_Y 1 - p_X nE(X) - E(X_2=p_Y 1 - p_X nE(X) - Var(X) - (E(X))^{2}=p_Y 1 - p_X n_2 p_X - npX (1 - p_X) - n_2 p2 X=p_Y 1 - p_X (n_2 - n)p_X (1 - p_X)=(n_2 - n)p_X p_Y which implies
+Cov(X,Y)=E(XY)-E(X)E(Y)
 $$
 
-$Cov(X, Y )=E(XY ) - E(X)E(Y )=(n_2 - n)p_X$ pY $-$ npX npY $=-npX$ pY
+- $(X,Y)\sim Trinomial(n,p_X,p_Y)$
+- $X\sim b(n,p_X)$, $Y\sim b(n,p_Y)$
+- $Y|X=x\sim b\left(n-x,\frac{p_Y}{1-p_X}\right)$, $X|Y=y\sim b\left(n-y,\frac{p_X}{1-p_Y}\right)$
+
+we have
+
+- $E(X)=np_X$, $E(Y)=np_Y$
+- $Var(X)=np_X(1-p_X)$, $Var(Y)=np_Y(1-p_Y)$
+- $E(Y|X=x)=(n-x)\frac{p_Y}{1-p_X}$, $E(X|Y=y)=(n-y)\frac{p_X}{1-p_Y}$
+
+
+Then recall that $E(XY)=E(XE(Y|X))$.
+
+$$
+\begin{aligned}
+E(XY)
+&=\sum_{x\in S_X}xE(Y|X=x)f_X(x)\\
+&=\sum_{x\in S_X}x(n-x)\frac{p_Y}{1-p_X}f_X(x)\\
+&=\frac{p_Y}{1-p_X}\sum_{x\in S_X}(nx-x^2)f_X(x)\\
+&=\frac{p_Y}{1-p_X}\left[nE(X)-E(X^2)\right]\\
+&=\frac{p_Y}{1-p_X}\left[nE(X)-Var(X)-(E(X))^2\right]\\
+&=\frac{p_Y}{1-p_X}\left[n^2p_X-np_X(1-p_X)-n^2p_X^2\right]\\
+&=\frac{p_Y}{1-p_X}(n^2-n)p_X(1-p_X)\\
+&=(n^2-n)p_Xp_Y.
+\end{aligned}
+$$
+
+which implies
+
+$$
+Cov(X,Y)=E(XY)-E(X)E(Y)=(n^2-n)p_Xp_Y-np_Xnp_Y=-np_Xp_Y
+$$
 
 
 ## Section 4.4 Bivariate Distribution of Continuous Type
@@ -4474,18 +5413,37 @@ $Cov(X, Y )=E(XY ) - E(X)E(Y )=(n_2 - n)p_X$ pY $-$ npX npY $=-npX$ pY
 
 **Definition:**
 
-Let X and Y be two continuous random variables and (X, Y ) be a pair of RVs with their range denoted by $S\subseteq R_2$. Then (X, Y ) or X and Y is said to be a bivariate continuous RV. Moreover, let $SX\subseteq R$ and $SY\subseteq R$ denote the range of X and Y , respectively.
+Let X and Y be two continuous random variables and $(X,Y)$ be a pair of RVs with their range denoted by $S\subseteq R^2$. Then $(X,Y)$ or X and Y is said to be a bivariate continuous RV. Moreover, let $S_X\subseteq R$ and $S_Y\subseteq R$ denote the range of X and Y, respectively.
 
 $$
-S=\{all possible values of (X, Y)\} SX=\{all possible values of X\}=x|(x, y)\in S SY=\{all possible values of Y \}=y|(x, y)\in S
+S=\{\text{all possible values of }(X,Y)\}
 $$
 
-Then, it holds that $S\subseteq SX\times SY=(x, y)|x\in SX$ , $y\in SY$
+$$
+S_X=\{\text{all possible values of }X\}=\{x\mid (x,y)\in S\}
+$$
+
+$$
+S_Y=\{\text{all possible values of }Y\}=\{y\mid (x,y)\in S\}
+$$
+
+Then, it holds that
+
+$$
+S\subseteq S_X\times S_Y=\{(x,y)\mid x\in S_X,\ y\in S_Y\}
+$$
 
 
-### Roadmap for bivariate continuous random
+### Roadmap for bivariate continuous random distributions
 
-distributions To study the bivariate continuous random variable discrete $RV -\to$ continuous RV Mathematical expectations pmf $-\to$ pdf mean joint pmf $-\to$ joint pdf variance marginal pmf $-\to$ marginal pdf covariance conditional pmf $-\to$ conditional pdf correlation coefficient
+To study the bivariate continuous random variable
+
+| discrete RV | $\to$ | continuous RV | Mathematical expectations |
+|---|---|---|---|
+| pmf | $\to$ | pdf | mean |
+| joint pmf | $\to$ | joint pdf | variance |
+| marginal pmf | $\to$ | marginal pdf | covariance |
+| conditional pmf | $\to$ | conditional pdf | correlation coefficient |
 
 
 # Lecture 17
@@ -4495,59 +5453,76 @@ distributions To study the bivariate continuous random variable discrete $RV -\t
 
 Key concepts and/or techniques:
 
-- Conditional distribution Motivation: it is a probability distribution that describes the distribution of a RV given the occurrence of a particular event of the other RV. For example, the conditional pmf of X given Y = y is
+- Conditional distribution
+
+Motivation: it is a probability distribution that describes the distribution of a RV given the occurrence of a particular event of the other RV.
+
+For example, the conditional pmf of X given Y = y is
+
 $$
-g(x|y)=f (x, y) f_Y (y), x\in SX (y) provided that f_Y (y) > 0.
+g(x|y)=\frac{f(x,y)}{f_Y(y)},\quad x\in S_X(y)
 $$
 
-- Conditional mathematical expectations The conditional expectation of g(Y ) given X = x
+provided that $f_Y(y)>0$.
+
+- Conditional mathematical expectations
+
+The conditional expectation of $g(Y)$ given X = x
+
 $$
-E(g(Y)|X=x)=\sum_{y\in SY} (x) g(y)h(y|x)
+E(g(Y)|X=x)=\sum_{y\in S_Y(x)}g(y)h(y|x)
 $$
 
 
 [Conditional pmf] Conditional pmf of X given Y = y is defined by
 
 $$
-g(x|y)=f (x, y) f_Y (y), x\in SX (y) provided that f_Y (y) > 0.
+g(x|y)=\frac{f(x,y)}{f_Y(y)},\quad x\in S_X(y)
 $$
+
+provided that $f_Y(y)>0$.
 
 Similarly, conditional pmf of Y given that X = x is defined by
 
 $$
-h(y|x)=f (x, y) f_X (x), y\in SY (x) provided that f_X (x) > 0.
+h(y|x)=\frac{f(x,y)}{f_X(x)},\quad y\in S_Y(x)
 $$
 
+provided that $f_X(x)>0$.
 
-Conditional pmf Conditional pmf is a well-defined pmf
 
-1. h(y|x) > 0
-$2. \sum_{y\in SY} (x)$
+Conditional pmf is a well-defined pmf
+
+1. $h(y|x)>0$
+
+2.
 
 $$
-h(y|x)=1
+\sum_{y\in S_Y(x)}h(y|x)=1
 $$
 
-$3. for A\subseteq SY (x)$
+3. for $A\subseteq S_Y(x)$
+
 $$
-P(Y \inA|X=x)=\sum_{y\in A} h(y|x)
+P(Y\in A|X=x)=\sum_{y\in A}h(y|x)
 $$
 
 
 [Conditional Mathematical Expectation] Let g(Y ) be a function of Y . Then the conditional expectation of g(Y ) given X = x
 
 $$
-E(g(Y)|X=x)=\sum_{y\in SY} (x) g(y)h(y|x)
+E(g(Y)|X=x)=\sum_{y\in S_Y(x)}g(y)h(y|x)
 $$
 
 - When g(Y ) = Y , conditional mean
+
 $$
-E(Y |X=x)=\sum_{y\in SY} (x) yh(y|x)
+E(Y|X=x)=\sum_{y\in S_Y(x)}yh(y|x)
 $$
 
 - When $g(Y )=[Y - E(Y |X=x)]^{2},$ conditional variance
 $$
-Var(Y |X=x) \triangleq E{[Y - E(Y |X=x)]^{2} |X=x}
+Var(Y|X=x)\triangleq E\{[Y-E(Y|X=x)]^2|X=x\}
 $$
 
 
@@ -4558,83 +5533,150 @@ $$
 
 **Definition:**
 
-Let X and Y be two continuous random variables and (X, Y ) be a pair of RVs with their range denoted by $S\subseteq R_2$. Then (X, Y ) or X and Y is said to be a bivariate continuous RV. Moreover, let $SX\subseteq R$ and $SY\subseteq R$ denote the range of X and Y , respectively.
+Let X and Y be two continuous random variables and $(X,Y)$ be a pair of RVs with their range denoted by $S\subseteq R^2$. Then $(X,Y)$ or X and Y is said to be a bivariate continuous RV. Moreover, let $S_X\subseteq R$ and $S_Y\subseteq R$ denote the range of X and Y, respectively.
 
 $$
-S=\{all possible values of (X, Y)\} SX=\{all possible values of X\}=x|(x, y)\in S SY=\{all possible values of Y \}=y|(x, y)\in S
+S=\{\text{all possible values of }(X,Y)\}
 $$
 
-Then, it holds that $S\subseteq SX\times SY=(x, y)|x\in SX$ , $y\in SY$
+$$
+S_X=\{\text{all possible values of }X\}=\{x\mid (x,y)\in S\}
+$$
+
+$$
+S_Y=\{\text{all possible values of }Y\}=\{y\mid (x,y)\in S\}
+$$
+
+Then, it holds that
+
+$$
+S\subseteq S_X\times S_Y=\{(x,y)\mid x\in S_X,\ y\in S_Y\}
+$$
 
 
-### Roadmap for bivariate continuous random
+### Roadmap for bivariate continuous random distributions
 
-distributions To study the bivariate continuous random variable discrete $RV -\to$ continuous RV Mathematical expectations pmf $-\to$ pdf mean joint pmf $-\to$ joint pdf variance marginal pmf $-\to$ marginal pdf covariance conditional pmf $-\to$ conditional pdf correlation coefficient
+To study the bivariate continuous random variable
+
+| discrete RV | $\to$ | continuous RV | Mathematical expectations |
+|---|---|---|---|
+| pmf | $\to$ | pdf | mean |
+| joint pmf | $\to$ | joint pdf | variance |
+| marginal pmf | $\to$ | marginal pdf | covariance |
+| conditional pmf | $\to$ | conditional pdf | correlation coefficient |
 
 
-distributions To study the bivariate continuous random variable discrete $RV -\to$ continuous RV Mathematical expectations pmf $-\to$ pdf mean joint pmf $-\to$ joint pdf variance marginal pmf $-\to$ marginal pdf covariance conditional pmf $-\to$ conditional pdf correlation coefficient
+### Roadmap for bivariate continuous random distributions
+
+To study the bivariate continuous random variable
+
+| discrete RV | $\to$ | continuous RV | Mathematical expectations |
+|---|---|---|---|
+| pmf | $\to$ | pdf | mean |
+| joint pmf | $\to$ | joint pdf | variance |
+| marginal pmf | $\to$ | marginal pdf | covariance |
+| conditional pmf | $\to$ | conditional pdf | correlation coefficient |
 
 
 ### Joint pdf
 
 **Definition:**
 
-The joint pdf of two continuous RVs X and Y is a function f (x, y) : $S\to (0, \infty)$ with the following properties:
+The joint pdf of two continuous RVs X and Y is a function $f(x,y):S\to(0,\infty)$ with the following properties:
 
-$1. f (x, y) > 0, (x, y)\in S$
-$2. \iint_S f (x, y)dxdy=1/3. P((X, Y )\in A)$ $\triangleq$
+1. $f(x,y)>0$, $(x,y)\in S$
+
+2. $\iint_S f(x,y)dxdy=1$
+
+3.
 
 $$
-=P(\{(X, Y)\in A\})=ZZ A f (x, y)dxdy, A\subseteq S
+P((X,Y)\in A)\triangleq P(\{(X,Y)\in A\})=\iint_A f(x,y)dxdy,\quad A\subseteq S
 $$
 
 
 ### Remarks
 
-Recall the geometric interpretation of double integral: $P((X, Y )\in A)=ZZ A f (x, y)dxdy$ calculates the volume of the solid under the surface z = f (x, y) over the region A in the the xy-plane.
+Recall the geometric interpretation of double integral:
+
+$$
+P((X,Y)\in A)=\iint_A f(x,y)dxdy
+$$
+
+calculates the volume of the solid under the surface $z=f(x,y)$ over the region A in the the xy-plane.
 
 
-- Very often, we extend the definition domain of f (x, y) from S to $R\times R$ by letting $f (x, y)=0, for (x, y) /\in S$ and $R \infty -\infty R \infty -\infty f (x, y)dxdy=1$
+- Very often, we extend the definition domain of $f(x,y)$ from S to $R\times R$ by letting $f(x,y)=0$, for $(x,y)\notin S$ and
+
+$$
+\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}f(x,y)dxdy=1
+$$
+
 - Bottom line: If the set A is rectangular with its line segments parallel to the coordinate axes, i.e.,
+
 $$
-A=\{(x, y)|a\le x\le b, c\le y\le d\},
+A=\{(x,y)\mid a\le x\le b,\ c\le y\le d\},
 $$
 
-then the double integral becomes $P((X, Y )\in A)=\int_{a}^{b} \int_{c}^{d} f (x, y)dydx=\int_{c}^{d} \int_{a}^{b} f (x, y)dxdy$
+then the double integral becomes
+
+$$
+P((X,Y)\in A)=\int_a^b\int_c^d f(x,y)dydx=\int_c^d\int_a^b f(x,y)dxdy
+$$
 
 
-- General case: $P((X, Y )\in A)=ZZ A f (x, y)dxdy$
+- General case:
+
+$$
+P((X,Y)\in A)=\iint_A f(x,y)dxdy
+$$
 
 - General case: Let
 $$
-AX=\{x|(x, y)\in A\}, AY (x)=\{y|(x, y)\in A\} for x\in AX
+A_X=\{x\mid (x,y)\in A\},\quad A_Y(x)=\{y\mid (x,y)\in A\}\text{ for }x\in A_X
 $$
 
-Then $P((X, Y )\in A)=Z$ AX Z AY (x) f (x, y)dydx
+Then
+
+$$
+P((X,Y)\in A)=\int_{A_X}\int_{A_Y(x)}f(x,y)dydx
+$$
 
 
 - General case: Let
 $$
-AY=\{y|(x, y)\in A\}, AX (y)=\{x|(x, y)\in A\} for y\in AY
+A_Y=\{y\mid (x,y)\in A\},\quad A_X(y)=\{x\mid (x,y)\in A\}\text{ for }y\in A_Y
 $$
 
-Then $P((X, Y )\in A)=Z$ AY Z AX (y) f (x, y)dxdy
+Then
+
+$$
+P((X,Y)\in A)=\int_{A_Y}\int_{A_X(y)}f(x,y)dxdy
+$$
 
 
 ### Marginal pdf
 
 **Definition:**
 
-The marginal pdf of X, fX (x) : $SX\to (0, \infty) f_X (x)=Z SY (x) f (x, y)dy$
+The marginal pdf of X, $f_X(x):S_X\to(0,\infty)$
 
 $$
-SY (x)=\{y|(x, y)\in S\} for x\in SX
+f_X(x)=\int_{S_Y(x)}f(x,y)dy
 $$
 
-The marginal pdf of Y , fY (y) : $SY\to (0, \infty) f_Y (y)=Z SX (y)f (x, y)dx$
+$$
+S_Y(x)=\{y\mid (x,y)\in S\}\text{ for }x\in S_X
+$$
+
+The marginal pdf of Y, $f_Y(y):S_Y\to(0,\infty)$
 
 $$
-SX (y)=\{x|(x, y)\in S\} for y\in SY
+f_Y(y)=\int_{S_X(y)}f(x,y)dx
+$$
+
+$$
+S_X(y)=\{x\mid (x,y)\in S\}\text{ for }y\in S_Y
 $$
 
 
@@ -4642,39 +5684,71 @@ $$
 
 **Question:**
 
-Let X and Y have the joint pdf f (x, y) = 3 2 x2
-
 $$
-(1 - |y|), -1 < x < 1, -1 < y < 1=\Rightarrow SX=\{x| - 1 < x < 1\} SY=\{y| - 1 < y < 1\} S=\{(x, y)| - 1 < x < 1, -1 < y < 1\}
+f(x,y)=\frac{3}{2}x^2(1-|y|),\quad -1<x<1,\quad -1<y<1
 $$
 
-Q1: Let A = {(x, y)|0 < x < 1, 0 < y < x}. What is the probability of A? Q2: What is the marginal pdf of X and Y ? Q3: What is the expectation of X?
+$$
+\Rightarrow
+\begin{cases}
+S_X=\{x\mid -1<x<1\}\\
+S_Y=\{y\mid -1<y<1\}\\
+S=\{(x,y)\mid -1<x<1,\ -1<y<1\}
+\end{cases}
+$$
+
+Q1: Let $A=\{(x,y)\mid 0<x<1,\ 0<y<x\}$. What is the probability of A?
+
+Q2: What is the marginal pdf of X and Y?
+
+Q3: What is the expectation of X?
 
 
 Q1:
 
 $$
-P(A)=\int_{0}^{1} \int_0^x 3 2 x_2 (1 - |y|)dydx=\int_{0}^{1} 3 2 x_2 (x - 1/2 x_2)dx=3 2 \cdot 1 4 x4 1 0 - 3 4 \cdot 1 5 x5 1 0=\int_{0}^{1} \int_{y}^{1} 3 2 x_2 (1 - |y|)dxdy=\int_{0}^{1} 3 2 \cdot 1/3 x_3 1 y (1 - |y|)dy=9 40
+\begin{aligned}
+P(A)
+&=\int_0^1\int_0^x\frac{3}{2}x^2(1-|y|)dydx\\
+&=\int_0^1\frac{3}{2}x^2\left(x-\frac{1}{2}x^2\right)dx
+=\left.\frac{3}{2}\cdot\frac{1}{4}x^4\right|_0^1-\left.\frac{3}{4}\cdot\frac{1}{5}x^5\right|_0^1\\
+&=\int_0^1\int_y^1\frac{3}{2}x^2(1-|y|)dxdy\\
+&=\int_0^1\frac{3}{2}\cdot\left.\frac{1}{3}x^3\right|_y^1(1-|y|)dy\\
+&=\frac{9}{40}.
+\end{aligned}
 $$
 
 
-Q2: $For x\in SX$ , $f_X (x)=Z SY (x) f (x, y)dy=\int_{-1}^{1} 3 2$ x2
+Q2:
 
 $$
-(1 - |y|)dy=3 2 x_2 (2+(-1))=3 2 x_2
+\begin{aligned}
+\text{For }x\in S_X,\quad f_X(x)
+&=\int_{S_Y(x)}f(x,y)dy\\
+&=\int_{-1}^{1}\frac{3}{2}x^2(1-|y|)dy\\
+&=\frac{3}{2}x^2(2+(-1))=\frac{3}{2}x^2.
+\end{aligned}
 $$
 
-$For y\in SY$ , $f_Y (y)=Z SX (y) f (x, y)dx=\int_{-1}^{1} 3 2$ x2
-
 $$
-(1 - |y|)dx=3 2 (1 - |y|) 1/3 x_3 1 -1=1 - |y|
+\begin{aligned}
+\text{For }y\in S_Y,\quad f_Y(y)
+&=\int_{S_X(y)}f(x,y)dx\\
+&=\int_{-1}^{1}\frac{3}{2}x^2(1-|y|)dx\\
+&=\frac{3}{2}(1-|y|)\left.\frac{1}{3}x^3\right|_{-1}^{1}=1-|y|.
+\end{aligned}
 $$
 
 
 Q3:
 
 $$
-E(X)=\int_{xfX}^{SX} (x)dx=\int_{-1}^{1} x 3 2 x_2 dx=0 E(X)=\int_{S}^{Z} xf (x, y)dxdy=\int_{-1}^{1} \int_{-1}^{1} 3 2 x_3 (1 - |y|)dxdy=\int_{-1}^{1} 3 2 x_3 dx \int_{-1}^{1} (1 - |y|)dy=0
+\begin{aligned}
+E(X)&=\int_{S_X}xf_X(x)dx=\int_{-1}^{1}x\frac{3}{2}x^2dx=0\\
+E(X)&=\iint_S xf(x,y)dxdy\\
+&=\int_{-1}^{1}\int_{-1}^{1}\frac{3}{2}x^3(1-|y|)dxdy\\
+&=\int_{-1}^{1}\frac{3}{2}x^3dx\int_{-1}^{1}(1-|y|)dy=0.
+\end{aligned}
 $$
 
 
@@ -4682,72 +5756,181 @@ $$
 
 **Definition:**
 
-Let g(X, Y ) be a function of X and Y , whose joint pdf f (x, y) : $S\to (0, \infty)$. Then E[g(X, Y )] = ZZ S g(x, y)f (x, y)dxdy Note: Mathematical expectation is a linear operator: E[c1g1(X, Y ) + c2g2(X, Y )] = c1E[g1(X, Y )] + c2E[g2(X, Y )]
+Let $g(X,Y)$ be a function of X and Y, whose joint pdf $f(x,y):S\to(0,\infty)$. Then
+
+$$
+E[g(X,Y)]=\iint_S g(x,y)f(x,y)dxdy
+$$
+
+Note: Mathematical expectation is a linear operator:
+
+$$
+E[c_1g_1(X,Y)+c_2g_2(X,Y)]=c_1E[g_1(X,Y)]+c_2E[g_2(X,Y)]
+$$
 
 
-- $g(X, Y )=X\to$ mean of X E[X] = ZZ S xf (x, y)dxdy = Z SX x Z SY (x) f (x, y)dydx = Z SX xfX (x)dx
-- $g(X, Y )=(X - E[X])^{2}\to$ variance of $X Var[X]=\iint_S (x - E[X])^{2} f (x, y)dxdy=Z SX (x - E[X])^{2} Z SY (x) f (x, y)dydx=Z SX (x - E[X])^{2} f_X (x)dx$
+- $g(X,Y)=X\to$ mean of X
+
+$$
+E[X]=\iint_S xf(x,y)dxdy
+=\int_{S_X}x\int_{S_Y(x)}f(x,y)dydx
+=\int_{S_X}xf_X(x)dx
+$$
+
+- $g(X,Y)=(X-E[X])^2\to$ variance of X
+
+$$
+Var[X]=\iint_S (x-E[X])^2f(x,y)dxdy
+=\int_{S_X}(x-E[X])^2\int_{S_Y(x)}f(x,y)dydx
+=\int_{S_X}(x-E[X])^2f_X(x)dx
+$$
 
 ### Example 2, page 155
 
 **Question:**
 
-Let X and Y have the joint pdf $f (x, y)=( 4 3 )(1 - xy)$ with $0\le x\le 1, 0\le y\le 1$ Q1 Find the marginal pdfs of X and Y ? Q2 Find the expectation of X? Q3 Find the variance of X Q1 : $f_X (x)=Z SY (x) f (x, y)dy=\int_{0}^{1} 4 3 (1 - xy)dy=4 3 - 4 3 x 1/2$ y2 $1 0=4 3 (1 - 1/2 x)$
+Let X and Y have the joint pdf
 
+$$
+f(x,y)=\frac{4}{3}(1-xy)\quad \text{with}\quad 0\le x\le 1,\quad 0\le y\le 1
+$$
 
-$f_Y (y)=Z SX (y) f (x, y)dx=\int_{0}^{1} 4 3 (1 - xy)dx=4 3 (1 - 1/2 y)$ Q2: E[X] = Z SX xfX $(x)dx=\int_{0}^{1} x 4 3 (1 - 1/2 x)dx=4 3 \cdot 1/2$ x2 $1 0 - 4 6 \cdot 1/3$ x3 1 0 = 4 9 Q3: $Var[X]=Z SX (x - E[X])^{2} f_X (x)dx=\int_{0}^{1} (x - 4 9 )^{2} 4 3 (1 - 1/2 x)dx$
+Q1 Find the marginal pdfs of X and Y?
+
+Q2 Find the expectation of X?
+
+Q3 Find the variance of X
+
+Q1:
+
+$$
+\begin{aligned}
+f_X(x)&=\int_{S_Y(x)}f(x,y)dy=\int_0^1\frac{4}{3}(1-xy)dy\\
+&=\frac{4}{3}-\left.\frac{4}{3}x\frac{1}{2}y^2\right|_0^1
+=\frac{4}{3}\left(1-\frac{1}{2}x\right)
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+f_Y(y)&=\int_{S_X(y)}f(x,y)dx=\int_0^1\frac{4}{3}(1-xy)dx\\
+&=\frac{4}{3}\left(1-\frac{1}{2}y\right)
+\end{aligned}
+$$
+
+Q2:
+
+$$
+\begin{aligned}
+E[X]&=\int_{S_X}xf_X(x)dx
+=\int_0^1 x\frac{4}{3}\left(1-\frac{1}{2}x\right)dx\\
+&=\left.\frac{4}{3}\cdot\frac{1}{2}x^2\right|_0^1-\left.\frac{4}{6}\cdot\frac{1}{3}x^3\right|_0^1
+=\frac{4}{9}
+\end{aligned}
+$$
+
+Q3:
+
+$$
+Var[X]=\int_{S_X}(x-E[X])^2f_X(x)dx
+=\int_0^1\left(x-\frac{4}{9}\right)^2\frac{4}{3}\left(1-\frac{1}{2}x\right)dx
+$$
 
 
 ### Independent Continuous RVs
 
 **Definition:**
 
-Two continuous RVs X and Y are independent if $f (x, y)=f_X (x)f_Y (y), x\in SX$ , $y\in SY$ If X and Y are not independent, then we say X and Y are dependent. When X and Y are independent,
+Two continuous RVs X and Y are independent if
 
 $$
-S=SX\times SY. S is said to be rectangular
+f(x,y)=f_X(x)f_Y(y),\quad x\in S_X,\quad y\in S_Y
 $$
+
+If X and Y are not independent, then we say X and Y are dependent.
+
+When X and Y are independent,
+
+$$
+S=S_X\times S_Y.
+$$
+
+S is said to be rectangular
 
 which is a necessary condition for independence of X and Y .
 
 
 ### Example 2 — revisited
 
-Note that $f (x, y)=( 4 3 )(1 - xy)$ with $0\le x\le 1, 0\le y\le 1 f_X (x)=4 3 (1 - 1/2 x) f_Y (y)=4 3 (1 - 1/2 y) Since f (x, y) \nef_X (x)f_Y (y), X$ and Y are NOT independent.
+Note that
+
+$$
+f(x,y)=\frac{4}{3}(1-xy)\quad \text{with}\quad 0\le x\le 1,\quad 0\le y\le 1
+$$
+
+$$
+f_X(x)=\frac{4}{3}\left(1-\frac{1}{2}x\right)
+$$
+
+$$
+f_Y(y)=\frac{4}{3}\left(1-\frac{1}{2}y\right)
+$$
+
+Since $f(x,y)\ne f_X(x)f_Y(y)$, X and Y are NOT independent.
 
 
 ### Covariance and Correlation Coefficient
 
 **Definition:**
 
-$Cov(X, Y )=E[(X - E[X])(Y - E[Y ])] \rho(X, Y )=Cov(X, Y ) p Var(X) p Var(Y )$
-
 $$
-, Var(X) > 0, Var(Y) > 0.
+Cov(X,Y)=E[(X-E[X])(Y-E[Y])]
 $$
 
-Moreover, by the linear operator property of the mathematical expectation, we $have Cov(X, Y )=E(XY ) - E(X)E(Y )$
+$$
+\rho(X,Y)=\frac{Cov(X,Y)}{\sqrt{Var(X)}\sqrt{Var(Y)}},\quad Var(X)>0,\quad Var(Y)>0.
+$$
+
+Moreover, by the linear operator property of the mathematical expectation, we have
+
+$$
+Cov(X,Y)=E(XY)-E(X)E(Y)
+$$
 
 
 ### Conditional pdf
 
 **Definition:**
 
-Let X and Y have a joint pdf f (x, y) : $S\to (0, \infty)$ and marginal pdf fX (x) : $SX\to (0, \infty)$ and fY (y) : $SY\to (0, \infty)$.
+Let X and Y have a joint pdf $f(x,y):S\to(0,\infty)$ and marginal pdf $f_X(x):S_X\to(0,\infty)$ and $f_Y(y):S_Y\to(0,\infty)$.
 
 - The conditional pdf of Y , given that X = x are
+
 $$
-h(y|x)=f (x, y) f_X (x)
+h(y|x)=\frac{f(x,y)}{f_X(x)}
 $$
 
-$for f_X (x) > 0, y\in SY (x) For A\subseteq SY (x), P(Y \inA|X=x)=\int_{h}^{y\inA}(y|x)dy$.
+for $f_X(x)>0$, $y\in S_Y(x)$.
+
+For $A\subseteq S_Y(x)$,
+
+$$
+P(Y\in A|X=x)=\int_{y\in A}h(y|x)dy.
+$$
 
 - The conditional pdf of X, given that Y = y are
+
 $$
-g(x|y)=f (x, y) f_Y (y)
+g(x|y)=\frac{f(x,y)}{f_Y(y)}
 $$
 
-$for f_Y (y) > 0, x\in SX (y) For A\subseteq SX (y), P(X \inA|Y=y)=\int_{g}^{x\inA}(x|y)dx$.
+for $f_Y(y)>0$, $x\in S_X(y)$.
+
+For $A\subseteq S_X(y)$,
+
+$$
+P(X\in A|Y=y)=\int_{x\in A}g(x|y)dx.
+$$
 
 
 ### Conditional mathematical expectation
@@ -4757,13 +5940,19 @@ $for f_Y (y) > 0, x\in SX (y) For A\subseteq SX (y), P(X \inA|Y=y)=\int_{g}^{x\i
 The conditional mathematical expectation of a function of Y , g(Y ), given that X = x is
 
 $$
-E(g(Y)|X=x)=Z SY (x) g(y)h(y|x)dy
+E(g(Y)|X=x)=\int_{S_Y(x)}g(y)h(y|x)dy
 $$
 
 The conditional mean and variance of Y , given that X = x are
 
 $$
-E(Y |X=x)=Z SY (x) yh(y|x)dy Var(Y |X=x)=E{[Y - E(Y |X=x)]^{2} |X=x}=Z SY (x) [y - E(Y |X=x)]^{2} h(y|x)dy=E[Y 2 |X=x] - [E(Y |X=x)]^{2}
+E(Y|X=x)=\int_{S_Y(x)}yh(y|x)dy
+$$
+
+$$
+Var(Y|X=x)=E\{[Y-E(Y|X=x)]^2|X=x\}
+=\int_{S_Y(x)}[y-E(Y|X=x)]^2h(y|x)dy
+=E[Y^2|X=x]-[E(Y|X=x)]^2
 $$
 
 Note: conditional mathematical expectation is a function.
@@ -4785,44 +5974,64 @@ E(XY)
 $$
 
 - With h(y|x), E(Y |X = x) can be computed.
-- With E(Y |X = x) and fX (x), E(XY ) can be computed.
+- With E(Y |X = x) and $f_X(x)$, E(XY ) can be computed.
 - E(Y |X) is a RV whose numerical outcome is E(Y |X = x)
 
 ### Example 3, page 157
 
 **Question:**
 
-Let X and Y be two continuous RVs with $f (x, y)=2, 0\le x\le y\le 1$
+Let X and Y be two continuous RVs with
 
 $$
-S=\{(x, y)|0\le x\le y\le 1\}, SX=SY=[0, 1]
+f(x,y)=2,\quad 0\le x\le y\le 1
 $$
 
-Q1: fX (x), fY (y), E(X), E(Y ) ? Q2: h(y|x), E(Y |X = x), Var(Y |X = x) ? Q3: $P(3 4\le Y\le 7$
-
 $$
-8|X=1 4) ?
+S=\{(x,y)\mid 0\le x\le y\le 1\},\quad S_X=S_Y=[0,1]
 $$
 
+Q1: $f_X(x)$, $f_Y(y)$, $E(X)$, $E(Y)$?
 
-Q1: fX (x) = Z SY (x) f (x, y)dy = Z 1 x 2dy $=2(1 - x), 0\le x\le 1 f_Y (y)=Z SX (y) f (x, y)dx=\int_{0}^{y}$ 2dy = 2y, $0\le y\le 1$
+Q2: $h(y|x)$, $E(Y|X=x)$, $Var(Y|X=x)$?
+
+Q3: $P\left(\frac{3}{4}\le Y\le \frac{7}{8}\mid X=\frac{1}{4}\right)$?
+
+
+Q1:
 
 $$
-E(X)=\int_{xfX}^{SX} (x)dx=\int_{0}^{1} x_2(1 - x)=1/3 E(Y)=\int_{yfY}^{SY} (y)dy=\int_{0}^{1} 2y2 dy=2 3
+\begin{aligned}
+f_X(x)&=\int_{S_Y(x)}f(x,y)dy=\int_x^1 2dy=2(1-x),\quad 0\le x\le 1\\
+f_Y(y)&=\int_{S_X(y)}f(x,y)dx=\int_0^y 2dy=2y,\quad 0\le y\le 1\\
+E(X)&=\int_{S_X}xf_X(x)dx=\int_0^1 x2(1-x)dx=\frac{1}{3}\\
+E(Y)&=\int_{S_Y}yf_Y(y)dy=\int_0^1 2y^2dy=\frac{2}{3}.
+\end{aligned}
 $$
 
 
 Q2:
 
 $$
-h(y|x)=f (x, y) f_X (x)=1 1 - x, 0\le x\le y\le 1. E(Y |X=x)=Z SY (x) yh(y|x)dy=\int_{x}^{1} y 1 1 - x dy=1/2(1 - x) (1 - x_2)=1/2 (1+x) Var(Y |X=x)=Z SY (x) [y - 1/2 (1+x)]^{2} h(y|x)dy=\int_{x}^{1} 1 1 - x [y - 1/2 (1+x)]^{2} dy=1/3 1 1 - x [y - 1/2 (1+x)]^{3} 1 x=1 12 (1 - x)^{2}
+\begin{aligned}
+h(y|x)&=\frac{f(x,y)}{f_X(x)}=\frac{1}{1-x},\quad 0\le x\le y\le 1.\\
+E(Y|X=x)&=\int_{S_Y(x)}yh(y|x)dy=\int_x^1 y\frac{1}{1-x}dy\\
+&=\frac{1}{2(1-x)}(1-x^2)=\frac{1}{2}(1+x).\\
+Var(Y|X=x)&=\int_{S_Y(x)}\left[y-\frac{1}{2}(1+x)\right]^2h(y|x)dy\\
+&=\int_x^1\frac{1}{1-x}\left[y-\frac{1}{2}(1+x)\right]^2dy\\
+&=\left.\frac{1}{3}\frac{1}{1-x}\left[y-\frac{1}{2}(1+x)\right]^3\right|_x^1
+=\frac{1}{12}(1-x)^2.
+\end{aligned}
 $$
 
 
-Q3: $P( 3 4\le Y\le 7 8$
+Q3:
 
 $$
-|X=1 4=\int_{8}^{7} 3 4 h(y| 1 4)dy=\int_{8}^{7} 3 4 1 1 - 1 4 dy=4 3 7 8 - 3 4)=1/6
+P\left(\frac{3}{4}\le Y\le \frac{7}{8}\mid X=\frac{1}{4}\right)
+=\int_{3/4}^{7/8}h\left(y\mid \frac{1}{4}\right)dy
+=\int_{3/4}^{7/8}\frac{1}{1-\frac{1}{4}}dy
+=\frac{4}{3}\left(\frac{7}{8}-\frac{3}{4}\right)=\frac{1}{6}
 $$
 
 
@@ -4831,33 +6040,84 @@ $$
 
 ### Review of Last Lecture
 
-Key concepts and/or techniques: Let X and Y be two continuous random variables and (X, Y ) be a pair of RVs with their range denoted by $S\subseteq R_2$. Then (X, Y ) or X and Y is said to be a bivariate continuous RV. [Road map] To study the bivariate continuous random variable discrete $RV -\to$ continuous RV Mathematical expectations pmf $-\to$ pdf mean joint pmf $-\to$ joint pdf variance marginal pmf $-\to$ marginal pdf covariance conditional pmf $-\to$ conditional pdf correlation coefficient
+Key concepts and/or techniques:
+
+Let X and Y be two continuous random variables and $(X,Y)$ be a pair of RVs with their range denoted by $S\subseteq R^2$. Then $(X,Y)$ or X and Y is said to be a bivariate continuous RV.
+
+[Road map]
+
+To study the bivariate continuous random variable
+
+| discrete RV | $\to$ | continuous RV | Mathematical expectations |
+|---|---|---|---|
+| pmf | $\to$ | pdf | mean |
+| joint pmf | $\to$ | joint pdf | variance |
+| marginal pmf | $\to$ | marginal pdf | covariance |
+| conditional pmf | $\to$ | conditional pdf | correlation coefficient |
 
 
-[Marginal pdf] The marginal pdf of X and Y are: fX (x) = Z SY (x) f (x, y)dy : $SX\to (0, \infty)$
+[Marginal pdf]
+
+The marginal pdf of X and Y are:
 
 $$
-SY (x)=\{y|(x, y)\in S\} for x\in SX f_Y (y)=Z SX (y) f (x, y)dx: SY\to (0, \infty) SX (y)=\{x|(x, y)\in S\} for y\in SY
+f_X(x)=\int_{S_Y(x)}f(x,y)dy:S_X\to(0,\infty)
 $$
 
+$$
+S_Y(x)=\{y\mid (x,y)\in S\}\text{ for }x\in S_X
+$$
 
-[Covariance and Correlation Coefficient] Let g(X, Y ) be a function of X and Y , whose joint pdf f (x, y) : $S\to [0, \infty)$. Then E[g(X, Y )] = ZZ S g(x, y)f (x, y)dxdy
+$$
+f_Y(y)=\int_{S_X(y)}f(x,y)dx:S_Y\to(0,\infty)
+$$
+
+$$
+S_X(y)=\{x\mid (x,y)\in S\}\text{ for }y\in S_Y
+$$
+
+[Covariance and Correlation Coefficient]
+
+Let $g(X,Y)$ be a function of X and Y, whose joint pdf $f(x,y):S\to[0,\infty)$. Then
+
+$$
+E[g(X,Y)]=\iint_S g(x,y)f(x,y)dxdy
+$$
 
 1. covariance Cov(X, Y )
 2. correlation coefficient $\rho(X, Y )$
-[Independent Variables] Two continuous RVs X and Y are independent if $f (x, y)=f_X (x)f_Y (y), x\in SX$ , $y\in SY$
 
+[Independent Variables]
 
-[Conditional pdf and Conditional Expectation] The conditional pdf, mean, and variance of Y , given that
-
-$$
-X=x are h(y|x)=f (x, y) f_X (x)
-$$
-
-$for f_X (x) > 0, y\in SY (x)$
+Two continuous RVs X and Y are independent if
 
 $$
-P(Y \inA|X=x)=\int_{h}^{y\inA}(y|x)dy, A\subseteq SY (x) E(Y |X=x)=Z SY (x) yh(y|x)dy Var(Y |X=x)=E{[Y - E(Y |X=x)]^{2} |X=x}=Z SY (x) [y - E(Y |X=x)]^{2} h(y|x)dy=E[Y 2 |X=x] - [E(Y |X=x)]^{2}
+f(x,y)=f_X(x)f_Y(y),\quad x\in S_X,\quad y\in S_Y
+$$
+
+
+[Conditional pdf and Conditional Expectation]
+
+The conditional pdf, mean, and variance of Y, given that X = x are
+
+$$
+h(y|x)=\frac{f(x,y)}{f_X(x)}
+$$
+
+for $f_X(x)>0$, $y\in S_Y(x)$
+
+$$
+P(Y\in A|X=x)=\int_{y\in A}h(y|x)dy,\quad A\subseteq S_Y(x)
+$$
+
+$$
+E(Y|X=x)=\int_{S_Y(x)}yh(y|x)dy
+$$
+
+$$
+Var(Y|X=x)=E\{[Y-E(Y|X=x)]^2|X=x\}
+=\int_{S_Y(x)}[y-E(Y|X=x)]^2h(y|x)dy
+=E[Y^2|X=x]-[E(Y|X=x)]^2
 $$
 
 
@@ -4871,47 +6131,104 @@ When observed your grade points from high school and from the first year in coll
 
 ### Pdf of Bivariate Normal Distribution
 
-Pdf of Bivariate Normal Distribution Let X and Y be 2 continuous RVs and have the joint pdf $f (x, y)=1/2\pi\sigmaX \sigmaY p 1 - \rho^2 exp[- 1/2 q(x, y)], x\in R, y\in R, q(x, y)=1 1 - \rho^2$ " $x - \muX \sigmaX$ !2 $- 2\rho x - \muX \sigmaX$ ! $y - \muY \sigmaY$ ! $+y - \muY \sigmaY$ !2# $\ge 0$ where $\muX$ , $\muY\in R, \sigmaX$ , $\sigmaY > 0$ and $|\rho| < 1$. Then X and Y are said to be bivariate normally distributed. Key components: Scaled exponential function with a quadratic and negative function as its exponent.
+Pdf of Bivariate Normal Distribution
+
+Let X and Y be 2 continuous RVs and have the joint pdf
+
+$$
+f(x,y)=\frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}\exp\left[-\frac{1}{2}q(x,y)\right],\quad x\in R,\quad y\in R,
+$$
+
+$$
+q(x,y)=\frac{1}{1-\rho^2}\left[
+\left(\frac{x-\mu_X}{\sigma_X}\right)^2
+-2\rho\left(\frac{x-\mu_X}{\sigma_X}\right)\left(\frac{y-\mu_Y}{\sigma_Y}\right)
++\left(\frac{y-\mu_Y}{\sigma_Y}\right)^2
+\right]\ge 0
+$$
+
+where $\mu_X,\mu_Y\in R$, $\sigma_X,\sigma_Y>0$ and $|\rho|<1$. Then X and Y are said to be bivariate normally distributed.
+
+Key components: Scaled exponential function with a quadratic and negative function as its exponent.
 
 
 ### Properties of Bivariate Normal Distribution
 
 1. Marginal pdf of X and Y are normal with
-$X\sim N(\muX$ , $\sigma^2 X ), Y\sim N(\muY$ , $\sigma^2 Y )$
-
-2. Conditional pdf of X given that Y = y is normal with mean
-$\muX+\sigmaX \sigmaY \rho(y - \muY )$ and variance $(1 - \rho^2 )\sigma^2 X$ i.e.,
 
 $$
-X|Y=y\sim N \muX+\sigmaX \sigmaY \rho(y - \muY), (1 - \rho^2)\sigma^2 X
+X\sim N(\mu_X,\sigma_X^2),\quad Y\sim N(\mu_Y,\sigma_Y^2)
+$$
+
+2. Conditional pdf of X given that Y = y is normal with mean
+
+$$
+\mu_X+\frac{\sigma_X}{\sigma_Y}\rho(y-\mu_Y)
+$$
+
+and variance $(1-\rho^2)\sigma_X^2$ i.e.,
+
+$$
+X|Y=y\sim N\left(\mu_X+\frac{\sigma_X}{\sigma_Y}\rho(y-\mu_Y),(1-\rho^2)\sigma_X^2\right)
 $$
 
 Moreover,
 
 $$
-Y |X=x\sim N \muY+\sigmaY \sigmaX \rho(x - \muX), (1 - \rho^2)\sigma^2 Y
+Y|X=x\sim N\left(\mu_Y+\frac{\sigma_Y}{\sigma_X}\rho(x-\mu_X),(1-\rho^2)\sigma_Y^2\right)
 $$
 
 
 ### Proof of the Two Properties
 
-First, recall that $f_X (x)=\int_{-\infty}^{\infty} f (x, y)dy$. Clearly, it is equivalent to prove that $f_X (x)=1 / \sqrt\{2\pi\}\sigmaX exp - 1/2 x - \muX \sigmaX )^{2}$ ! . To this goal, we arrange f (x, y) as follows: $f (x, y)=1/2\pi\sigmaX \sigmaY p 1 - \rho^2\times exp - 1/2(1 - \rho^2) [( y - \muY \sigmaY - \rho x - \muX \sigmaX )]^{2} - 1/2 x - \muX \sigmaX )^{2}$ ! $=1 / \sqrt\{2\pi\}\sigmaX exp - 1/2 x - \muX \sigmaX )^{2}$ ! $\times h(y|x)$
+First, recall that
+
+$$
+f_X(x)=\int_{-\infty}^{\infty}f(x,y)dy.
+$$
+
+Clearly, it is equivalent to prove that
+
+$$
+f_X(x)=\frac{1}{\sqrt{2\pi}\sigma_X}\exp\left[-\frac{1}{2}\left(\frac{x-\mu_X}{\sigma_X}\right)^2\right].
+$$
+
+To this goal, we arrange $f(x,y)$ as follows:
+
+$$
+\begin{aligned}
+f(x,y)
+&=\frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}\times\\
+&\quad \exp\left\{-\frac{1}{2(1-\rho^2)}
+\left[\left(\frac{y-\mu_Y}{\sigma_Y}\right)-\rho\left(\frac{x-\mu_X}{\sigma_X}\right)\right]^2
+-\frac{1}{2}\left(\frac{x-\mu_X}{\sigma_X}\right)^2\right\}\\
+&=\frac{1}{\sqrt{2\pi}\sigma_X}\exp\left[-\frac{1}{2}\left(\frac{x-\mu_X}{\sigma_X}\right)^2\right]\times h(y|x)
+\end{aligned}
+$$
 
 
 $$
-h(y|x)=1 / \sqrt\{2\pi\}\sigmaY p 1 - \rho^2 exp - 1/2(1 - \rho^2) [(y - \muY \sigmaY - \rho x - \muX \sigmaX)]^{2} !=1 / \sqrt\{2\pi\} p (1 - \rho^2)\sigma^2 Y exp (- 1/2 " y - [\muY+\rho\sigmaY \sigmaX (x - \muX)] p (1 - \rho^2)\sigma^2 Y #2
+\begin{aligned}
+h(y|x)
+&=\frac{1}{\sqrt{2\pi}\sigma_Y\sqrt{1-\rho^2}}
+\exp\left\{-\frac{1}{2(1-\rho^2)}
+\left[\left(\frac{y-\mu_Y}{\sigma_Y}\right)-\rho\left(\frac{x-\mu_X}{\sigma_X}\right)\right]^2\right\}\\
+&=\frac{1}{\sqrt{2\pi}\sqrt{(1-\rho^2)\sigma_Y^2}}
+\exp\left\{-\frac{1}{2}
+\left[\frac{y-\left[\mu_Y+\rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)\right]}{\sqrt{(1-\rho^2)\sigma_Y^2}}\right]^2\right\}
+\end{aligned}
 $$
 
-Clearly, to complete the proof, we only need to show that $\int_{-\infty}^{\infty}$
+Clearly, to complete the proof, we only need to show that
 
 $$
-h(y|x)dy=1
+\int_{-\infty}^{\infty}h(y|x)dy=1
 $$
 
-which is true because h(y|x) is the probability density function of $N(\muY+\sigmaY \sigmaX \rho(x - \muX ), (1 - \rho^2)\sigma^2 Y )$. Actually, h(y|x) is the conditional probability density function of Y given X = x because
+which is true because $h(y|x)$ is the probability density function of $N\left(\mu_Y+\frac{\sigma_Y}{\sigma_X}\rho(x-\mu_X),(1-\rho^2)\sigma_Y^2\right)$. Actually, $h(y|x)$ is the conditional probability density function of Y given X = x because
 
 $$
-h(y|x)=f (x, y) f_X (x).
+h(y|x)=\frac{f(x,y)}{f_X(x)}.
 $$
 
 
@@ -4922,34 +6239,46 @@ $$
 Observe a group of college students. Let X and Y denote their grades in high school and in the 1st year in college, respectively, have a bivariate normal distribution with
 
 $$
-\muX=2.9, \muY=2.4, \sigmaX=0.4, \sigmaY=0.5 and \rho=0.8 Find P(2.1 < Y < 3.3) and P(2.1 < Y < 3.3|X=3.2).
+\mu_X=2.9,\quad \mu_Y=2.4,\quad \sigma_X=0.4,\quad \sigma_Y=0.5\quad \text{and}\quad \rho=0.8
 $$
 
-$Since Y\sim N(\muY$ , $\sigma^2$
+Find $P(2.1<Y<3.3)$ and $P(2.1<Y<3.3|X=3.2)$.
+
+Since $Y\sim N(\mu_Y,\sigma_Y^2)=N(2.4,0.5^2)$, then
 
 $$
-Y)=N(2.4, 0.52), then P(2.1 < Y < 3.3)=P 2.1 - 2.4 0.5 < Y - 2.4 0.5 < 3.3 - 2.4 0.5=\Phi(1.8) - \Phi(-0.6)=0.69
+P(2.1<Y<3.3)
+=P\left(\frac{2.1-2.4}{0.5}<\frac{Y-2.4}{0.5}<\frac{3.3-2.4}{0.5}\right)
+=\Phi(1.8)-\Phi(-0.6)=0.69
 $$
 
 
 Note that
 
 $$
-Y |X=x\sim N \muY+\sigmaY \sigmaX \rho(x - \muX), (1 - \rho^2)\sigma^2 Y
+Y|X=x\sim N\left(\mu_Y+\frac{\sigma_Y}{\sigma_X}\rho(x-\mu_X),(1-\rho^2)\sigma_Y^2\right)
 $$
 
-Let X = 3.2. Then $Y |X=3.2\sim N(2.7, 0.32)$
+Let X = 3.2. Then $Y|X=3.2\sim N(2.7,0.3^2)$
 
 $$
-P(2.1 < Y < 3.3|X=3.2)=P (2.1 - 2.7 0.3 < Y - 2.7 0.3 < 3.3 - 2.7 0.3 X=3.2=\Phi(2) - \Phi(-2)=0.95
+P(2.1<Y<3.3|X=3.2)
+=P\left(\frac{2.1-2.7}{0.3}<\frac{Y-2.7}{0.3}<\frac{3.3-2.7}{0.3}\mid X=3.2\right)
+=\Phi(2)-\Phi(-2)=0.95
 $$
 
 
 ### Properties of Bivariate Normal Distribution
 
 3. Independence $\Leftrightarrow$ Uncorrelation
-- prove that $\rho$ is indeed the correlation coefficient of X and Y , that is, $Cov(X, Y )=\rho p Var(X) p Var(Y )=\rho\sigmaX \sigmaY$
-- Uncorrelation means $\rho=0=\Rightarrow f (x, y)=f_X (x)f_Y (y)$ means independence
+
+- prove that $\rho$ is indeed the correlation coefficient of X and Y, that is,
+
+$$
+Cov(X,Y)=\rho\sqrt{Var(X)}\sqrt{Var(Y)}=\rho\sigma_X\sigma_Y
+$$
+
+- Uncorrelation means $\rho=0\Rightarrow f(x,y)=f_X(x)f_Y(y)$ means independence
 
 ### E(XY ) through Conditional pdf and Marginal pdf
 
@@ -4967,44 +6296,75 @@ E(XY)
 $$
 
 - With h(y|x), E(Y |X = x) can be computed.
-- With E(Y |X = x) and fX (x), E(XY ) can be computed.
+- With E(Y |X = x) and $f_X(x)$, E(XY ) can be computed.
 - E(Y |X) is a RV whose numerical outcome is E(Y |X = x)
 
 ### Covariance for bivariate Gaussian RV
 
-$Cov(X, Y )=E(XY ) - E(X)E(Y )$ We only need to consider how to calculate E(XY ) through the conditional pdf and the marginal pdf. E(XY ) = Z SX
+$$
+Cov(X,Y)=E(XY)-E(X)E(Y)
+$$
+
+We only need to consider how to calculate E(XY) through the conditional pdf and the marginal pdf.
 
 $$
-xE(Y |X=x)fx (x)dx=\int_{x}^{SX}(\muY+\sigmaY \sigmaX \rho(x - \muX))fx (x)dx=E(X)\muY+\sigmaY \sigmaX \rhoE(X_2) - \sigmaY \sigmaX \rho\muX E(X)=\muX \muY+\sigmaY \sigmaX \rho(\sigma^2 X+\mu^2 X) - \sigmaY \sigmaX \rho\mu^2 X=\muX \muY+\rho\sigmaX \sigmaY This implies Cov(X, Y)=\rho\sigmaX \sigmaY and \rho(X, Y)=\rho.
+\begin{aligned}
+E(XY)
+&=\int_{S_X}xE(Y|X=x)f_X(x)dx\\
+&=\int_{S_X}x\left(\mu_Y+\frac{\sigma_Y}{\sigma_X}\rho(x-\mu_X)\right)f_X(x)dx\\
+&=E(X)\mu_Y+\frac{\sigma_Y}{\sigma_X}\rho E(X^2)-\frac{\sigma_Y}{\sigma_X}\rho\mu_XE(X)\\
+&=\mu_X\mu_Y+\frac{\sigma_Y}{\sigma_X}\rho(\sigma_X^2+\mu_X^2)-\frac{\sigma_Y}{\sigma_X}\rho\mu_X^2\\
+&=\mu_X\mu_Y+\rho\sigma_X\sigma_Y.
+\end{aligned}
 $$
+
+This implies $Cov(X,Y)=\rho\sigma_X\sigma_Y$ and $\rho(X,Y)=\rho$.
 
 
 ### Geometrical interpretation, page 166
 
-Let z = f (x, y) and draw it in $x - y - z 3-dimensional$ space
+Let $z=f(x,y)$ and draw it in $x-y-z$ 3-dimensional space
 
 
-Let z = f (x, y) and draw it in $x - y - z 3-dimensional$ space -5 -4 -3 -2 -1 0 1 2 3 4 5 0 0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4
+Let $z=f(x,y)$ and draw it in $x-y-z$ 3-dimensional space
 
-1. Consider z = f (x0, y) = fX (x0)h(y|x0)
-- the intersection of the surface z = f (x, y) with the plane x = x0, which is parallel to the yz-plane
+1. Consider $z=f(x_0,y)=f_X(x_0)h(y|x_0)$
+- the intersection of the surface $z=f(x,y)$ with the plane $x=x_0$, which is parallel to the yz-plane
 - a bell-shaped curve and has the shape of a normal pdf
 
-Let z = f (x, y) and draw it in $x - y - z 3-dimensional$ space -5 -4 -3 -2 -1 0 1 2 3 4 5 0 0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4
+Let $z=f(x,y)$ and draw it in $x-y-z$ 3-dimensional space
 
-2. Consider z = f (x, y0) = fY (y0)g(x|y0)
-- the intersection of the surface z = f (x, y) with the plane y = y0, which is parallel to the xz-plane
+2. Consider $z=f(x,y_0)=f_Y(y_0)g(x|y_0)$
+- the intersection of the surface $z=f(x,y)$ with the plane $y=y_0$, which is parallel to the xz-plane
 - a bell-shaped curve and has the shape of a normal pdf
 
 ### Geometrical interpretation , page 166
 
-3. Consider z0 = f (x, y) with 0 < z0 < 1
-$2\pi\sigmaX \sigmaY \sqrt\{1\}-\rho^2$
+3. Consider $z_0=f(x,y)$ with
 
-- the intersection of the surface z = f (x, y) with the plane z = z0, which is parallel to the xy-plane
-- an ellipse $exp[- 1/2 q(x, y)]=$ z0 $\cdot 2\pi\sigmaX \sigmaY p 1 - \rho^2$ Taking logarithm yields $x - \muX \sigmaX )^{2} - 2\rho x - \muX \sigmaX ) ( y - \muY \sigmaY+Y - \muY \sigmaY )^{2}=-2(1 - \rho^2 ) ln(z02\pi\sigmaX \sigmaY p 1 - \rho^2)$ which corresponds to an ellipse.
+$$
+0<z_0<\frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}
+$$
 
-We can draw these ellipses for different z0 on the xy-plane, which are called level curves or contours. -3 -2 -1 0 1 2 3 x -3 -2 -1 0 1 2 3 y
+- the intersection of the surface $z=f(x,y)$ with the plane $z=z_0$, which is parallel to the xy-plane
+- an ellipse
+
+$$
+\exp\left[-\frac{1}{2}q(x,y)\right]=z_0\cdot 2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}
+$$
+
+Taking logarithm yields
+
+$$
+\left(\frac{x-\mu_X}{\sigma_X}\right)^2
+-2\rho\left(\frac{x-\mu_X}{\sigma_X}\right)\left(\frac{y-\mu_Y}{\sigma_Y}\right)
++\left(\frac{y-\mu_Y}{\sigma_Y}\right)^2
+=-2(1-\rho^2)\ln\left(z_0 2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}\right)
+$$
+
+which corresponds to an ellipse.
+
+We can draw these ellipses for different $z_0$ on the xy-plane, which are called level curves or contours.
 
 
 ### Example 1, revisited
@@ -5012,14 +6372,18 @@ We can draw these ellipses for different z0 on the xy-plane, which are called le
 Observe a group of college students. Let X and Y denote their grades in high school and in the 1st year in college, respectively, have a bivariate normal distribution with
 
 $$
-\muX=2.9, \muY=2.4, \sigmaX=0.4, \sigmaY=0.5 and
+\mu_X=2.9,\quad \mu_Y=2.4,\quad \sigma_X=0.4,\quad \sigma_Y=0.5
 $$
+
+and
 
 - $\rho=0.9$
 - $\rho=-0.9$
 - $\rho=-0.999$
 - $\rho=-0.999$
-- $\rho=0$ We draw random numbers from the bivariate normal distribution, and show the relation between the patterns of the random numbers and the value of the correlation coefficient.
+- $\rho=0$
+
+We draw random numbers from the bivariate normal distribution, and show the relation between the patterns of the random numbers and the value of the correlation coefficient.
 
 - $\rho=0.9$
 
@@ -5031,40 +6395,41 @@ $$
 
 - $\rho=0$
 
-## Chapter 5. Distribution of Functions of Random
+## Chapter 5. Distribution of Functions of Random Variables
 
-Variables Section 5.1 Function of one random variable
+Section 5.1 Function of one random variable
 
 
 ### Function of One Random Variable
 
 **Question:**
 
-Let X be a RV of either discrete or continuous type. Consider a function of X, say Y = u(X). Then Y is also a RV and has its pmf or pdf. How to compute the pmf or pdf of Y ? In what follows, we consider the case where Y = u(X) is a one-to-one mapping.
+Let X be a RV of either discrete or continuous type. Consider a function of X, say $Y=u(X)$. Then Y is also a RV and has its pmf or pdf.
+
+How to compute the pmf or pdf of Y?
+
+In what follows, we consider the case where $Y=u(X)$ is a one-to-one mapping.
 
 
 ### Discrete case
 
 **Question:**
 
-Let X be a discrete RV with pmf f (x) : $SX\to (0, 1],$ and
+Let X be a discrete RV with pmf $f(x):S_X\to(0,1]$, and $Y=u(X)$ be a one-to-one mapping with inverse $X=v(Y)$.
 
-$$
-Y=u(X) be a one-to-one mapping with inverse X=v(Y).
-$$
+Our goal is to calculate the pmf of Y, say $g(y)$. Then the pmf of Y, denoted by $g(y):S_Y\to(0,1]$ is
 
-Our goal is to calculate the pmf of Y , say g(y). Then the pmf of Y , denoted by g(y) : $SY\to (0, 1]$ is
+- $S_Y=\{y\mid y=u(x),\ x\in S_X\}$
+- for any $y\in S_Y$,
 
-- $SY=\{y|y=u(x), x\in SX \}$
-- for any $y\in SY$ ,
 $$
 g(y)=P(Y=y)=P(u(X)=y)=P(X=v(y)),
 $$
 
-Since P(X = x) = f (x),
+Since $P(X=x)=f(x)$,
 
 $$
-g(y)=f [v(y)] for y\in SY
+g(y)=f[v(y)]\quad \text{for }y\in S_Y
 $$
 
 
@@ -5075,13 +6440,23 @@ $$
 Let X have a Poisson distribution with $\lambda=4$ and its pmf takes the form of
 
 $$
-f (x)=4x e-4 x!, x=0, 1, 2, \cdots
+f(x)=\frac{4^xe^{-4}}{x!},\quad x=0,1,2,\cdots
 $$
 
-If Y = \sqrt{X}, what is the pmf g(y) of Y ?
+If $Y=\sqrt{X}$, what is the pmf $g(y)$ of Y?
 
 $$
-First, SY={0, 1, \sqrt\{2\}, \sqrt\{3\}, \cdots }, and then Y=u(X)=\sqrt\{X\}=\Rightarrow X=v(Y)=Y 2 g(y)=P(Y=y)=P(\sqrt\{X\}=y)=P(X=y_2=f (y_2)=4y2 e-4 (y_2)!, y=0, 1, \sqrt\{2\}, \sqrt\{3\}, \cdots
+S_Y=\{0,1,\sqrt{2},\sqrt{3},\cdots\}
+$$
+
+and then
+
+$$
+Y=u(X)=\sqrt{X}\Rightarrow X=v(Y)=Y^2
+$$
+
+$$
+g(y)=P(Y=y)=P(\sqrt{X}=y)=P(X=y^2)=f(y^2)=\frac{4^{y^2}e^{-4}}{(y^2)!},\quad y=0,1,\sqrt{2},\sqrt{3},\cdots
 $$
 
 
@@ -5089,10 +6464,14 @@ $$
 
 **Question:**
 
-Let X be a continuous RV with pdf f (x) : $[c1, c2]\to [0, \infty)$ and Y = u(X) is a function of X. Our goal is to calculate the pdf of Y , say g(y). For a continuous RV X, recall the relation between a pdf f (x) and its corresponding cdf F(x):
+Let X be a continuous RV with pdf $f(x):[c_1,c_2]\to[0,\infty)$ and $Y=u(X)$ is a function of X.
+
+Our goal is to calculate the pdf of Y, say $g(y)$.
+
+For a continuous RV X, recall the relation between a pdf $f(x)$ and its corresponding cdf $F(x)$:
 
 $$
-F(x)=\int_{-\infty}^{x} f (t)dt\Rightarrow F' (x)=dF(x) dx=f (x)
+F(x)=\int_{-\infty}^{x}f(t)dt\Rightarrow F'(x)=\frac{dF(x)}{dx}=f(x)
 $$
 
 where F(x) is differentiable.
@@ -5100,41 +6479,47 @@ where F(x) is differentiable.
 
 ### Continuous Case: Case 1
 
-- Case 1: Y = u(X) is continuous, strictly increasing, has inverse function X = v(Y ), whose derivative dv(y) dy exists.
-1. Determine the cdf of Y , $G(y), y\in SY$ .
-We first find the sample space of Y , SY . Since
+- Case 1: $Y=u(X)$ is continuous, strictly increasing, has inverse function $X=v(Y)$, whose derivative $\frac{dv(y)}{dy}$ exists.
+
+1. Determine the cdf of Y, $G(y)$, $y\in S_Y$.
+
+We first find the sample space of Y, $S_Y$. Since $Y=u(X)$ is continuous and increasing, $S_Y=[d_1,d_2]$ with $d_1=u(c_1)$ and $d_2=u(c_2)$.
 
 $$
-Y=u(X) is continuous and increasing, SY=[d1, d2] with d1=u(c1) and d2=u(c2). G(y)=P(Y\le y)=P(u(X)\le y)=P(X\le v(y))=F(v(y))
+G(y)=P(Y\le y)=P(u(X)\le y)=P(X\le v(y))=F(v(y))
 $$
 
 
-2. Determine the pdf of Y , $g(y), y\in SY$ .
+2. Determine the pdf of Y, $g(y)$, $y\in S_Y$.
+
 $$
-g(y)=G' (y)=dG(y) dy=F' (v(y))v' (y)=f (v(y))v' (y)=f (v(y)) dv(y) dy=f (v(y)) dv(y) dy, y\in SY
+g(y)=G'(y)=\frac{dG(y)}{dy}=F'(v(y))v'(y)=f(v(y))v'(y)=f(v(y))\frac{dv(y)}{dy},\quad y\in S_Y
 $$
 
 
 ### Continuous Case: Case 2
 
-- Case 2: Y = u(X) is continuous, strictly decreasing and has inverse function X = v(Y ), whose derivative dv(y) dy exists.
-1. Determine the cdf of Y , $G(y), y\in SY$ .
-We first find the sample space of Y , SY . Since Y = u(X) is continuous and strictly decreasing SY = [d2, d1] with
+- Case 2: $Y=u(X)$ is continuous, strictly decreasing and has inverse function $X=v(Y)$, whose derivative $\frac{dv(y)}{dy}$ exists.
+
+1. Determine the cdf of Y, $G(y)$, $y\in S_Y$.
+
+We first find the sample space of Y, $S_Y$. Since $Y=u(X)$ is continuous and strictly decreasing $S_Y=[d_2,d_1]$ with $d_1=u(c_1)$ and $d_2=u(c_2)$.
 
 $$
-d1=u(c1) and d2=u(c2). G(y)=P(Y\le y)=P(u(X)\le y)=P(X\ge v(y))=1 - P(X\le v(y))=1 - F(v(y))
+G(y)=P(Y\le y)=P(u(X)\le y)=P(X\ge v(y))=1-P(X\le v(y))=1-F(v(y))
 $$
 
 
-2. Determine the pdf of Y , $g(y), y\in SY$ .
+2. Determine the pdf of Y, $g(y)$, $y\in S_Y$.
+
 $$
-g(y)=G' (y)=dG(y) dy=-F' (v(y))v' (y)=-f (v(y))v' (y)=-f (v(y)) dv(y) dy=f (v(y)) dv(y) dy y\in SY
+g(y)=G'(y)=\frac{dG(y)}{dy}=-F'(v(y))v'(y)=-f(v(y))v'(y)=-f(v(y))\frac{dv(y)}{dy}=f(v(y))\left|\frac{dv(y)}{dy}\right|,\quad y\in S_Y
 $$
 
 Summary: for both strictly increasing and decreasing cases,
 
 $$
-g(y)=f (v(y)) dv(y) dy
+g(y)=f(v(y))\left|\frac{dv(y)}{dy}\right|
 $$
 
 
@@ -5153,40 +6538,62 @@ Key concepts and/or techniques:
 
 **Definition:**
 
-Let X and Y be 2 continuous RVs and have the joint pdf $f (x, y)=1/2\pi\sigmaX \sigmaY p 1 - \rho^2 exp[- 1/2 q(x, y)], x\in R, y\in R, q(x, y)=1 1 - \rho^2$ " $x - \muX \sigmaX$ !2 $- 2\rho x - \muX \sigmaX$ ! $y - \muY \sigmaY$ ! $+y - \muY \sigmaY$ !2# $\ge 0$ where $\muX$ , $\muY\in R, \sigmaX$ , $\sigmaY > 0$ and $|\rho| < 1$. Then X and Y are said to be bivariate normally distributed. Key components: Scaled exponential function with a quadratic and negative function as its exponent.
+Let X and Y be 2 continuous RVs and have the joint pdf
+
+$$
+f(x,y)=\frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}\exp\left[-\frac{1}{2}q(x,y)\right],\quad x\in R,\quad y\in R,
+$$
+
+$$
+q(x,y)=\frac{1}{1-\rho^2}\left[
+\left(\frac{x-\mu_X}{\sigma_X}\right)^2
+-2\rho\left(\frac{x-\mu_X}{\sigma_X}\right)\left(\frac{y-\mu_Y}{\sigma_Y}\right)
++\left(\frac{y-\mu_Y}{\sigma_Y}\right)^2
+\right]\ge 0
+$$
+
+where $\mu_X,\mu_Y\in R$, $\sigma_X,\sigma_Y>0$ and $|\rho|<1$. Then X and Y are said to be bivariate normally distributed.
+
+Key components: Scaled exponential function with a quadratic and negative function as its exponent.
 
 
 1. Marginal distributions are normal:
-$X\sim N(\muX$ , $\sigma^2 X ), Y\sim N(\muY$ , $\sigma^2 Y )$
+
+$$
+X\sim N(\mu_X,\sigma_X^2),\quad Y\sim N(\mu_Y,\sigma_Y^2)
+$$
 
 2. Conditional distributions are normal:
+
 $$
-X|Y=y\sim N \muX+\sigmaX \sigmaY \rho(y - \muY), (1 - \rho^2)\sigma^2 X Y |X=x\sim N \muY+\sigmaY \sigmaX \rho(x - \muX), (1 - \rho^2)\sigma^2 Y
+X|Y=y\sim N\left(\mu_X+\frac{\sigma_X}{\sigma_Y}\rho(y-\mu_Y),(1-\rho^2)\sigma_X^2\right)
+$$
+
+$$
+Y|X=x\sim N\left(\mu_Y+\frac{\sigma_Y}{\sigma_X}\rho(x-\mu_X),(1-\rho^2)\sigma_Y^2\right)
 $$
 
 3. Independence $\Leftrightarrow$ Uncorrelation
 
-[Function of One Random Variable] Let X be a RV of either discrete or continuous type with its pmf or pdf denoted by f (x). Consider a function of X, say
+[Function of One Random Variable]
+
+Let X be a RV of either discrete or continuous type with its pmf or pdf denoted by $f(x)$. Consider a function of X, say $Y=u(X)$. Then Y is also a RV and has its pmf or pdf.
+
+How to compute the pmf or pdf of Y?
+
+In what follows, we consider the case where $Y=u(X)$ is a one-to-one mapping.
+
+
+1. For discrete RV, when $Y=u(X)$ be a one-to-one mapping with inverse $X=v(Y)$. Then the pmf of Y is
 
 $$
-Y=u(X). Then Y is also a RV and has its pmf or pdf.
+g(y)=f[v(y)]\quad \text{for }y\in S_Y
 $$
 
-How to compute the pmf or pdf of Y ? In what follows, we consider the case where Y = u(X) is a one-to-one mapping.
-
-
-1. For discrete RV, when Y = u(X) be a one-to-one mapping
-with inverse X = v(Y ). Then the pmf of Y is
+2. For continuous RV, when $Y=u(X)$ is continuous, strictly decreasing or increasing and has inverse function $X=v(Y)$, whose derivative $\frac{dv(y)}{dy}$ exists, the pdf of Y, denoted by $g(y)$,
 
 $$
-g(y)=f [v(y)] for y\in SY
-$$
-
-2. For continuous RV, when Y = u(X) is continuous, strictly
-decreasing or increasing and has inverse function X = v(Y ), whose derivative dv(y) dy exists, the pdf of Y , denoted by g(y),
-
-$$
-g(y)=f (v(y)) dv(y) dy
+g(y)=f(v(y))\left|\frac{dv(y)}{dy}\right|
 $$
 
 
@@ -5198,24 +6605,33 @@ $$
 f (x)=3(1 - x)^{2}, 0 < x < 1.
 $$
 
-Consider $Y=(1 - X)^{3}$ and calculate the pdf of Y , g(y).
+Consider $Y=(1-X)^3$ and calculate the pdf of Y, $g(y)$.
 
 
 $$
-Y=u(X)=(1 - X)^{3}
+Y=u(X)=(1-X)^3
 $$
 
 $-\to$ continuous, strictly decreasing
 
 $$
-Inverse function -\to X=v(Y)=1 - Y 1/3
+\text{Inverse function}\quad \to\quad X=v(Y)=1-Y^{1/3}
 $$
 
-1. The sample space of Y is SY = (0, 1), since 0 < x < 1.
+1. The sample space of Y is $S_Y=(0,1)$, since $0<x<1$.
 2.
 
 $$
-g(y)=f (v(y)) dv(y) dy where dv(y) dy=- 1/3 y-2 3=3(1 - (1 - y 1/3))^{2} - 1/3 y-2 3=1, 0 < y < 1 Y\sim U(0, 1)
+\begin{aligned}
+g(y)&=f(v(y))\left|\frac{dv(y)}{dy}\right|,
+\quad \text{where}\quad \frac{dv(y)}{dy}=-\frac{1}{3}y^{-2/3}\\
+&=3\left(1-(1-y^{1/3})\right)^2\left|-\frac{1}{3}y^{-2/3}\right|\\
+&=1,\quad 0<y<1.
+\end{aligned}
+$$
+
+$$
+Y\sim U(0,1)
 $$
 
 
@@ -5225,25 +6641,23 @@ Given a random distribution, it is possible to construct a RV such that this RV 
 
 **Theorem 5.1-1 [Random Number Generator]:**
 
-Let $Y\sim U(0, 1)$ and F(x) : $(a, b)\to [0, 1],$ where a could be $-\infty$ and b could be $\infty, have$ the properties of the cdf of a
+Let $Y\sim U(0,1)$ and $F(x):(a,b)\to[0,1]$, where a could be $-\infty$ and b could be $\infty$, have the properties of the cdf of a continuous RV, such that $F(a)=0$, $F(b)=1$ and is strictly increasing. Then $X=F^{-1}(Y)$ is continuous RV with cdf $F(x)$.
+
+
+Proof: Idea — we need to show $P(X\le x)=F(x)$
 
 $$
-continuous RV, such that F(a)=0, F(b)=1 and is strictly
+P(X\le x)=P(F^{-1}(Y)\le x)=P(Y\le F(x))
 $$
 
-increasing. Then $X=F-1(Y )$ is continuous RV with cdf F(x).
-
-
-Proof: Idea — we need to show $P(X\le x)=F(x) P(X\le x)=P(F-1 (Y )\le x)=P(Y\le F(x))$
-
 $$
-since \{y|F-1 (y)\le x\}=\{y|y\le F(x)\}.
+\text{since }\{y\mid F^{-1}(y)\le x\}=\{y\mid y\le F(x)\}.
 $$
 
 Note that $Y\sim U(0, 1)=\Rightarrow P(Y\le y)$
 
 $$
-0<y<1======\int_{0}^{y} 1dz=y
+P(Y\le y)=\int_0^y 1dz=y,\quad 0<y<1
 $$
 
 Therefore,
@@ -5255,24 +6669,25 @@ $$
 
 ### Remarks
 
-**Theorem 5.1-1 can be used to construct a random number:**
+Theorem 5.1-1 can be used to construct a random number generator for distributions with strictly increasing cdf based on the random generator for a uniform distribution.
 
-generator for distributions with strictly increasing cdf based on the random generator for a uniform distribution. Random number generator
+Random number generator
 
 1. Generate a random number y from U(0, 1)
-2. Take $x=F-1(y)$
-Then x is a random number generated from the distribution or RV with cdf F(x).
+2. Take $x=F^{-1}(y)$
+
+Then x is a random number generated from the distribution or RV with cdf $F(x)$.
 
 
 ### Example 3
 
 **Question:**
 
-Assume that we know how to generate a random number $from Y\sim U(0, 1)$.
+Assume that we know how to generate a random number from $Y\sim U(0,1)$.
 
 - Can we generate a random number from the exponential distribution with parameter $\theta,$ whose pdf is given by
 $$
-f (x)=1 \theta e- x \theta, x\ge 0
+f(x)=\frac{1}{\theta}e^{-x/\theta},\quad x\ge 0
 $$
 
 - Can we run computer simulation to collect the waiting time until the first customer that arrives at a cinema or a hospital?
@@ -5280,7 +6695,7 @@ $$
 The cdf of X is
 
 $$
-F(x)=P(X\le x)=\int_0^x 1 \theta e- t \theta dt=1 - e- x \theta, x\ge 0,
+F(x)=P(X\le x)=\int_0^x \frac{1}{\theta}e^{-t/\theta}dt=1-e^{-x/\theta},\quad x\ge 0,
 $$
 
 which is strictly increasing.
@@ -5288,8 +6703,11 @@ which is strictly increasing.
 1. If we know how to generate a random number from
 $Y\sim U(0, 1),$ say the random number generated is y.
 
-2. Then $x=F-1(y)$ is the random number generated from the
-exponential distribution with $\theta,$ where $x=F-1 (y)=-\theta ln(1 - y), y\in (0, 1)$
+2. Then $x=F^{-1}(y)$ is the random number generated from the exponential distribution with $\theta$, where
+
+$$
+x=F^{-1}(y)=-\theta\ln(1-y),\quad y\in(0,1)
+$$
 
 
 ### Histogram for continuous distribution
@@ -5320,25 +6738,33 @@ Matlab script for the random number generator: figure(1); y=rand(10000,1); % gen
 
 ### Theorem 5.1-2, page 176
 
-[Theorem 5.1-2] Suppose that X is a continuous RV with SX = (a, b), and moreover, its cdf F(x) is strictly increasing. Then the RV Y , defined by Y = F(X), has a uniform distribution, that is, $Y\sim U(0, 1)$.
+[Theorem 5.1-2] Suppose that X is a continuous RV with $S_X=(a,b)$, and moreover, its cdf $F(x)$ is strictly increasing. Then the RV Y, defined by $Y=F(X)$, has a uniform distribution, that is, $Y\sim U(0,1)$.
 
 
 Proof: Since F(a) = 0, F(b) = 1 and F(x) is strictly increasing,
 
 $$
-Y=F(X) with the range SY=[0, 1].
+Y=F(X)\quad \text{with the range }S_Y=[0,1].
 $$
 
-Consider the cdf of Y : $P(Y\le y)=P(F(X)\le y), y\in [0, 1]$
+Consider the cdf of Y:
+
+$$
+P(Y\le y)=P(F(X)\le y),\quad y\in[0,1]
+$$
 
 
 Since F(x) is strictly increasing, $\{F(X)\le y\}\Leftrightarrow\{X\le F^{-1}(y)\}$.
 
 $$
-P(Y\le y)=P(F(X)\le y)=P(X\le F-1 (y)), 0\le y\le 1.
+P(Y\le y)=P(F(X)\le y)=P(X\le F^{-1}(y)),\quad 0\le y\le 1.
 $$
 
-$Since P(X\le x)=F(x),$ we $have P(Y\le y)=F(F-1 (y))=y, 0\le y\le 1 -\to$ cdf of U(0, 1)
+Since $P(X\le x)=F(x)$, we have
+
+$$
+P(Y\le y)=F(F^{-1}(y))=y,\quad 0\le y\le 1\to \text{cdf of }U(0,1)
+$$
 
 
 ### Example 2, page 174, continued
@@ -5349,30 +6775,32 @@ $$
 f (x)=3(1 - x)^{2}, 0 < x < 1
 $$
 
-Consider $Y=(1 - X)^{3}$ and then $Y\sim U(0, 1)$. The result can be obtained from Theorem 5.1-2. Since
+Consider $Y=(1-X)^3$ and then $Y\sim U(0,1)$.
+
+The result can be obtained from Theorem 5.1-2. Since
 
 $$
-F(x)=1 - (1 - x)^{3}
+F(x)=1-(1-x)^3
 $$
 
 is strictly increasing, then
 
 $$
-F(X)=1 - (1 - X)^{3}\sim U(0, 1)
+F(X)=1-(1-X)^3\sim U(0,1)
 $$
 
-which implies $(1 - X)^{3}=[1 - F(X)]\sim U(0, 1)$.
+which implies $(1-X)^3=[1-F(X)]\sim U(0,1)$.
 
 
 ### The case: Y = u(X) not one-to-one
 
-[Function of One Random Variable] Let X be a RV of either discrete or continuous type with its pmf or pdf denoted by f (x). Consider a function of X, say
+[Function of One Random Variable]
 
-$$
-Y=u(X). Then Y is also a RV and has its pmf or pdf.
-$$
+Let X be a RV of either discrete or continuous type with its pmf or pdf denoted by $f(x)$. Consider a function of X, say $Y=u(X)$. Then Y is also a RV and has its pmf or pdf.
 
-How to compute the pmf or pdf of Y ? When Y = u(X) is not one-to-one, there is no general result.
+How to compute the pmf or pdf of Y?
+
+When $Y=u(X)$ is not one-to-one, there is no general result.
 
 
 ### Example 4
@@ -5382,16 +6810,28 @@ How to compute the pmf or pdf of Y ? When Y = u(X) is not one-to-one, there is n
 Assume that X is a continuous RV with pdf
 
 $$
-f (x)=1 \pi(1+x_2) x\in (-\infty, \infty)
+f(x)=\frac{1}{\pi(1+x^2)},\quad x\in(-\infty,\infty)
 $$
 
-Let Y = X2. Find the pdf of Y . Clearly, $SY=[0, \infty)$ Let the cdf of Y be G(y). Then $G(y)=P(Y\le y), y\in [0, \infty)=P(X_2\le y)=P(- \sqrt\{y\}\le X\le \sqrt\{y\})=Z \sqrt\{y\} - \sqrt\{y\} f (x)dx$
+Let $Y=X^2$. Find the pdf of Y.
 
-
-$G(y)=P(Y\le y), y\in [0, \infty)=P(X_2\le y)=P(- \sqrt\{y\}\le X\le \sqrt\{y\})=Z \sqrt\{y\} - \sqrt\{y\} f (x)dx=Z \sqrt\{y\} - \sqrt\{y\} 1 \pi(1+x_2)$ dx $=2 Z \sqrt\{y\} 0 1 \pi(1+x_2)$ dx
+Clearly, $S_Y=[0,\infty)$. Let the cdf of Y be $G(y)$. Then
 
 $$
-\Rightarrow g(y)=G'(y)=2 \pi(1+y)\times 1/2\times 1 \sqrt\{y\}=1 \pi(1+y) \sqrt\{y\}
+G(y)=P(Y\le y),\quad y\in[0,\infty)
+=P(X^2\le y)
+=P(-\sqrt{y}\le X\le \sqrt{y})
+=\int_{-\sqrt{y}}^{\sqrt{y}}f(x)dx
+$$
+
+$$
+G(y)=\int_{-\sqrt{y}}^{\sqrt{y}}\frac{1}{\pi(1+x^2)}dx
+=2\int_0^{\sqrt{y}}\frac{1}{\pi(1+x^2)}dx
+$$
+
+$$
+\Rightarrow g(y)=G'(y)=\frac{2}{\pi(1+y)}\times\frac{1}{2}\times\frac{1}{\sqrt{y}}
+=\frac{1}{\pi(1+y)\sqrt{y}}
 $$
 
 
@@ -5400,40 +6840,41 @@ $$
 
 ### Review of Last Lecture
 
-Key concepts and/or techniques: [Function of One Random Variable] Let X be a RV of either discrete or continuous type with its pmf or pdf denoted by f (x). Consider a function of X, say
+Key concepts and/or techniques:
 
-$$
-Y=u(X). Then Y is also a RV and has its pmf or pdf.
-$$
+[Function of One Random Variable]
 
-How to compute the pmf or pdf of Y ?
+Let X be a RV of either discrete or continuous type with its pmf or pdf denoted by $f(x)$. Consider a function of X, say $Y=u(X)$. Then Y is also a RV and has its pmf or pdf.
+
+How to compute the pmf or pdf of Y?
 
 1. Y = u(X) is one-to-one
-2. Random number generator: let $Y\sim U(0, 1), F(x)$ is a strictly
-increasing cdf of a continuous random distribution and then
+2. Random number generator: let $Y\sim U(0,1)$, $F(x)$ is a strictly increasing cdf of a continuous random distribution and then
 
 $$
-X=F-1(Y) is a continuous RV with F(x) as its cdf.
+X=F^{-1}(Y)
 $$
 
-3. If Y = u(X) is NOT one-to-one, then there are no general
-results and we can only rely on the definition and properties of pmf or pdf.
+is a continuous RV with $F(x)$ as its cdf.
+
+3. If $Y=u(X)$ is NOT one-to-one, then there are no general results and we can only rely on the definition and properties of pmf or pdf.
 
 
-[Theorem: Random Number Generator] Let $Y\sim U(0, 1)$ and F(x) : $(a, b)\to [0, 1],$ where a could be $-\infty$ and b could be $\infty, have$ the properties of the cdf of a
+[Theorem: Random Number Generator]
 
-$$
-continuous RV, such that F(a)=0, F(b)=1 and is strictly
-$$
+Let $Y\sim U(0,1)$ and $F(x):(a,b)\to[0,1]$, where a could be $-\infty$ and b could be $\infty$, have the properties of the cdf of a continuous RV, such that $F(a)=0$, $F(b)=1$ and is strictly increasing. Then $X=F^{-1}(Y)$ is a continuous RV with cdf $F(x)$.
 
-increasing. Then $X=F-1(Y )$ is a continuous RV with cdf F(x). [Algorithm: Random number generator from a random distribution with strictly increasing cdf F(x)]
+[Algorithm: Random number generator from a random distribution with strictly increasing cdf $F(x)$]
 
 1. Generate a random number y from U(0, 1)
-2. Take $x=F-1(y)$
-Then x is a random number generated from the continuous RV with cdf F(x).
+2. Take $x=F^{-1}(y)$
+
+Then x is a random number generated from the continuous RV with cdf $F(x)$.
 
 
-Histogram for continuous distribution The simplest form of a histogram is constructed as follows
+Histogram for continuous distribution
+
+The simplest form of a histogram is constructed as follows
 
 1. divide (or ”bin”) the sample space of the distribution into a
 sequence of adjacent, non-overlapping and equally spaced subintervals.
@@ -5453,50 +6894,71 @@ relative frequency divided by the width of each subinterval. Remark:
 
 ### Motivation
 
-Random Experiment: Any procedure that can be repeated infinitely times and has more than one possible outcomes. Performing a random experiment one time, the outcome may contain a scalar $-\to$ univariate RV: X,f (x), pmf or pdf a pair of two scalars $-\to$ bivariate RV:(X, Y ), f (x, y),pmf or pdf a tuple of several scalars $-\to$ multivariate $RV:(X_1, X_2, \cdots$ , Xn) the corresponding joint pmf or pdf f (x1, x2, $\cdots$ , xn)
+Random Experiment: Any procedure that can be repeated infinitely times and has more than one possible outcomes.
+
+Performing a random experiment one time, the outcome may contain
+
+- a scalar $\to$ univariate RV: $X$, $f(x)$, pmf or pdf
+- a pair of two scalars $\to$ bivariate RV: $(X,Y)$, $f(x,y)$, pmf or pdf
+- a tuple of several scalars $\to$ multivariate RV: $(X_1,X_2,\cdots,X_n)$
+- the corresponding joint pmf or pdf $f(x_1,x_2,\cdots,x_n)$
 
 
 ### Joint pmf or pdf for multivariate RV
 
-- Discrete type: $X_1, X_2, \cdots$ , Xn are all discrete joint pmf $f (x_1, \cdots$ , xn) : $S\to (0, 1]$
-$1. f (x_1, \cdots$ , $xn) > 0, (x_1, \cdots$ , $xn)\in S$
-$2. P x_1, \cdot\cdot\cdot, xn\inS f (x_1, \cdots$ , xn) = 1
+- Discrete type: $X_1,X_2,\cdots,X_n$ are all discrete
 
-$3. P((X_1, \cdots$ , $X_n)\in A)=$
-$P (x_1, \cdot\cdot\cdot, xn)\inA f (x_1, \cdots$ , xn)
+joint pmf $f(x_1,\cdots,x_n):S\to(0,1]$
 
-- Continuous type: $X_1, X_2, \cdots$ , Xn are all continuous joint pdf $f (x_1, \cdots$ , xn) : $S\to (0, \infty)$
-$1. f (x_1, \cdots$ , $xn) > 0, (x_1, \cdots$ , $xn)\in S$
-$2. R S f (x_1, \cdots$ , $xn)dx1 \cdots$ dxn = 1.
+1. $f(x_1,\cdots,x_n)>0$, $(x_1,\cdots,x_n)\in S$
 
-$3. P((X_1, \cdots$ , $X_n)\in A)=$
-$R A f (x_1, \cdots$ , $xn)dx1 \cdots$ dxn.
+2. $\sum_{x_1,\cdots,x_n\in S}f(x_1,\cdots,x_n)=1$
+
+3. $P((X_1,\cdots,X_n)\in A)=\sum_{(x_1,\cdots,x_n)\in A}f(x_1,\cdots,x_n)$
+
+- Continuous type: $X_1,X_2,\cdots,X_n$ are all continuous
+
+joint pdf $f(x_1,\cdots,x_n):S\to(0,\infty)$
+
+1. $f(x_1,\cdots,x_n)>0$, $(x_1,\cdots,x_n)\in S$
+
+2. $\int_S f(x_1,\cdots,x_n)dx_1\cdots dx_n=1$
+
+3. $P((X_1,\cdots,X_n)\in A)=\int_A f(x_1,\cdots,x_n)dx_1\cdots dx_n$
 
 
 ### Derivation of Joint pmf or pdf
 
-A critical problem is how to derive the joint pmf or pdf of multivariate RVs. However, there is no general solution. Only in some special cases, it is easy to derive the joint pmf of pdf of multivariable RVs. Note that the multivariate RVs arise in many different ways. For example, we can perform a random experiment n times and let Xi , $i=1, \cdots$ , n denote the RV for the ith repetition of the random experiment. Then $(X_1, \cdots$ , Xn) is a multivariate RV. If the n repetitions of the random experiment are independent then the joint pmf or pdf is easy to derive.
+A critical problem is how to derive the joint pmf or pdf of multivariate RVs. However, there is no general solution. Only in some special cases, it is easy to derive the joint pmf of pdf of multivariable RVs.
+
+Note that the multivariate RVs arise in many different ways.
+
+For example, we can perform a random experiment n times and let $X_i$, $i=1,\cdots,n$ denote the RV for the ith repetition of the random experiment. Then $(X_1,\cdots,X_n)$ is a multivariate RV.
+
+If the n repetitions of the random experiment are independent then the joint pmf or pdf is easy to derive.
 
 
 ### Example 1, page 188
 
-Roll a fair die twice. Let X1 denote the point of the first roll and X2 the point of the second roll. For X1 = x1, its pmf
+Roll a fair die twice. Let $X_1$ denote the point of the first roll and $X_2$ the point of the second roll.
+
+For $X_1=x_1$, its pmf
 
 $$
-fX1 (x_1)=P(X_1=x_1)=1/6, x_1=1, 2, 3, 4, 5, 6.
+f_{X_1}(x_1)=P(X_1=x_1)=\frac{1}{6},\quad x_1=1,2,3,4,5,6.
 $$
 
-For X2 = x2, its pmf
+For $X_2=x_2$, its pmf
 
 $$
-fX2 (x_2)=P(X_2=x_2)=1/6, x_2=1, 2, 3, 4, 5, 6.
+f_{X_2}(x_2)=P(X_2=x_2)=\frac{1}{6},\quad x_2=1,2,3,4,5,6.
 $$
 
 
-Assume that the two rolls are independent, then X1 and X2 are
+Assume that the two rolls are independent, then $X_1$ and $X_2$ are independent, and thus for $X_1=x_1$, $X_2=x_2$, the joint pmf of $X_1$ and $X_2$,
 
 $$
-independent, and thus for X_1=x_1, X_2=x_2, the joint pmf of X_1 and X_2, f (x_1, x_2)=P(X_1=x_1, X_2=x_2)=P(X_1=1)P(X_2=2)=fX1 (x_1) \cdot fX2 (x_2)
+f(x_1,x_2)=P(X_1=x_1,X_2=x_2)=P(X_1=x_1)P(X_2=x_2)=f_{X_1}(x_1)\cdot f_{X_2}(x_2)
 $$
 
 
@@ -5504,13 +6966,19 @@ $$
 
 **Definition:**
 
-The $n RVs X_1, \cdots$ , Xn are said to be (mutually) independent if $f (x_1, \cdots$ , $xn)=fX1 (x_1) \cdots \cdot \cdot fXn (xn),$ where $f (x_1, \cdots$ , xn) is the joint pmf or pdf of $X_1, \cdots$ , Xn, and fXi (xi ) is the marginal pmf or pdf of Xi , $i=1, \cdots$ , n. A necessary condition for the independence of the $n RVs X_1, \cdots$ , Xn is
+The n RVs $X_1,\cdots,X_n$ are said to be (mutually) independent if
 
 $$
-S=SX1\times \cdots\times SXn.
+f(x_1,\cdots,x_n)=f_{X_1}(x_1)\cdots f_{X_n}(x_n),
 $$
 
-Remark: If $X_1, \cdots$ , Xn are independent, then any pair of them, any triple of them, $\cdots$ , any $(n - 1)$ of them are also independent.
+where $f(x_1,\cdots,x_n)$ is the joint pmf or pdf of $X_1,\cdots,X_n$, and $f_{X_i}(x_i)$ is the marginal pmf or pdf of $X_i$, $i=1,\cdots,n$. A necessary condition for the independence of the n RVs $X_1,\cdots,X_n$ is
+
+$$
+S=S_{X_1}\times \cdots\times S_{X_n}.
+$$
+
+Remark: If $X_1,\cdots,X_n$ are independent, then any pair of them, any triple of them, $\cdots$, any $(n-1)$ of them are also independent.
 
 
 ### Random Sample of Size n From a Common
@@ -5519,33 +6987,43 @@ Distribution
 
 **Definition:**
 
-Independently and identically distributed $(i.i.d.) RVs X_1, X_2, \cdots$ , Xn, are also called random sample of size n from a common distribution. In this case, $f (x_1, \cdots$ , $xn)=f_X (x_1) \cdots \cdot \cdot f_X (xn)$ where fX (x) is the pmf or pdf of the common random distribution.
+Independently and identically distributed (i.i.d.) RVs $X_1,X_2,\cdots,X_n$, are also called random sample of size n from a common distribution. In this case,
+
+$$
+f(x_1,\cdots,x_n)=f_X(x_1)\cdots f_X(x_n)
+$$
+
+where $f_X(x)$ is the pmf or pdf of the common random distribution.
 
 
 ### Example 2, page 190
 
 **Question:**
 
-Let X1, X2, X3 be a random sample of size 3 from a distribution with pdf
+Let $X_1,X_2,X_3$ be a random sample of size 3 from a distribution with pdf
 
 $$
-f (x)=e-x, x\in (0, \infty)
+f(x)=e^{-x},\quad x\in(0,\infty)
 $$
 
-Q1: Derive the joint pdf of X1, X2 and X3? Q2: P(0 < X1 < 1, 2 < X2 < 4, 3 < X3 < 7)?
+Q1: Derive the joint pdf of $X_1,X_2$ and $X_3$?
+
+Q2: $P(0<X_1<1,\ 2<X_2<4,\ 3<X_3<7)$?
 
 
-Q1: Derive the joint pdf of X1, X2 and X3?
-
-$$
-g(x_1, x_2, x_3)=f (x_1)f (x_2)f (x_3)=e-x_1-x_2-x_3, xi\in (0, \infty), i=1, 2, 3.
-$$
-
-
-Q2: P(0 < X1 < 1, 2 < X2 < 4, 3 < X3 < 7)?
+Q1: Derive the joint pdf of $X_1,X_2$ and $X_3$?
 
 $$
-P(0 < X_1 < 1, 2 < X_2 < 4, 3 < X_3 < 7)=P(0 < X_1 < 1)P(2 < X_2 < 4)P(3 < X_3 < 7)=\int_{0}^{1} e-x_1 dx1 \cdot \int_{2}^{4} e-x_2 dx2 \int_{3}^{7} e-x_3 dx3
+g(x_1,x_2,x_3)=f(x_1)f(x_2)f(x_3)=e^{-x_1-x_2-x_3},\quad x_i\in(0,\infty),\quad i=1,2,3.
+$$
+
+
+Q2: $P(0<X_1<1,\ 2<X_2<4,\ 3<X_3<7)$?
+
+$$
+P(0<X_1<1,\ 2<X_2<4,\ 3<X_3<7)
+=P(0<X_1<1)P(2<X_2<4)P(3<X_3<7)
+=\int_0^1 e^{-x_1}dx_1\cdot\int_2^4 e^{-x_2}dx_2\cdot\int_3^7 e^{-x_3}dx_3
 $$
 
 Calculation would be much more complicated if otherwise.
@@ -5553,50 +7031,127 @@ Calculation would be much more complicated if otherwise.
 
 ### Mathematical Expectation
 
-Let $X_1, X_2, \cdots$ , Xn be multivariate RVs and have the joint pmf or pdf given by f (x1, x2, $\cdots$ , $xn), (x_1, \cdots$ , $xn)\in S. For a function u(X_1, X_2, \cdots$ , Xn), its mathematical expectation is $E[u(X_1, X_2, \cdots$ , $X_n)]=P (x_1, \cdot\cdot\cdot, xn)\inS u(x_1, \cdots$ , $xn) \cdot f (x_1, \cdots$ , xn) “discrete RVs” $R S u(x_1, \cdots$ , $xn)f (x_1, \cdots$ , $xn)dx1, \cdots$ , dxn “continuous RV” Note: Mathematical Expectation is a linear operator.
-
-
-In the case where $X_1, \cdots$ , Xn, are independent,
+Let $X_1,X_2,\cdots,X_n$ be multivariate RVs and have the joint pmf or pdf given by $f(x_1,x_2,\cdots,x_n)$, $(x_1,\cdots,x_n)\in S$. For a function $u(X_1,X_2,\cdots,X_n)$, its mathematical expectation is
 
 $$
-f (x_1, \cdots, xn)=fX1 (x_1) \cdots fXn (xn), and S=SX1\times \cdots\times SXn.
+E[u(X_1,X_2,\cdots,X_n)]
+=
+\begin{cases}
+\sum_{(x_1,\cdots,x_n)\in S}u(x_1,\cdots,x_n)\cdot f(x_1,\cdots,x_n), & \text{discrete RVs}\\
+\int_S u(x_1,\cdots,x_n)f(x_1,\cdots,x_n)dx_1\cdots dx_n, & \text{continuous RV}
+\end{cases}
 $$
 
-$E[u(X_1, X_2, \cdots$ , $X_n)]=P x_1\inSX1 \cdots P xn\inSXn u(x_1, \cdots$ , $xn) \cdot fX1 (x_1) \cdots fXn (xn)$ discrete $R SX1 \cdots R SXn u(x_1, \cdots$ , $xn) \cdot fX1 (x_1) \cdots fXn (xn)dx1, \cdots$ , dxn continuous
+Note: Mathematical Expectation is a linear operator.
+
+
+In the case where $X_1,\cdots,X_n$ are independent,
+
+$$
+f(x_1,\cdots,x_n)=f_{X_1}(x_1)\cdots f_{X_n}(x_n),\quad S=S_{X_1}\times \cdots\times S_{X_n}.
+$$
+
+$$
+E[u(X_1,X_2,\cdots,X_n)]
+=
+\begin{cases}
+\sum_{x_1\in S_{X_1}}\cdots\sum_{x_n\in S_{X_n}}u(x_1,\cdots,x_n)\cdot f_{X_1}(x_1)\cdots f_{X_n}(x_n), & \text{discrete}\\
+\int_{S_{X_1}}\cdots\int_{S_{X_n}}u(x_1,\cdots,x_n)\cdot f_{X_1}(x_1)\cdots f_{X_n}(x_n)dx_1\cdots dx_n, & \text{continuous}
+\end{cases}
+$$
 
 
 ### Theorem 5.3-1, page 191
 
-[Theorem 5.3-1, page 191] Assume that $X_1, X_2, \cdots$ , Xn are independent RVs and
+[Theorem 5.3-1, page 191] Assume that $X_1,X_2,\cdots,X_n$ are independent RVs and
 
 $$
-Y=u1(X_1)u2(X_2) \cdots un(X_n)
+Y=u_1(X_1)u_2(X_2)\cdots u_n(X_n)
 $$
 
-If $E[ui (X_i )], i=1, \cdots$ , n exist, then $E[Y ]=E[u1(X_1)u2(X_2) \cdots un(X_n)]=E[u1(X_1)]E[u2(X_2)] \cdots E[un(X_n)]$ Remark: This is an extension of the result that when X and Y are independent, E(XY ) = E(X)E(Y ).
+If $E[u_i(X_i)]$, $i=1,\cdots,n$ exist, then
+
+$$
+E[Y]=E[u_1(X_1)u_2(X_2)\cdots u_n(X_n)]
+=E[u_1(X_1)]E[u_2(X_2)]\cdots E[u_n(X_n)]
+$$
+
+Remark: This is an extension of the result that when X and Y are independent, $E(XY)=E(X)E(Y)$.
 
 
 ### Proof Theorem 5.3-1, page 191
 
-$X_1, X_2, \cdots$ , Xn are independent $=\Rightarrow$ 1.f $(x_1, \cdots$ , $xn)=fX1 (x_1) \cdots fXn (xn)$ 2.S $=SX1\times \cdots\times SXn$ where $f (x_1 \cdots xn)$ is the joint pmf, fXi (xi ) is the marginal pmf or pdf of Xi , $i=1, \cdots$ , n.
+$X_1,X_2,\cdots,X_n$ are independent
+
+$$
+\Rightarrow
+\begin{cases}
+f(x_1,\cdots,x_n)=f_{X_1}(x_1)\cdots f_{X_n}(x_n)\\
+S=S_{X_1}\times\cdots\times S_{X_n}
+\end{cases}
+$$
+
+where $f(x_1,\cdots,x_n)$ is the joint pmf, $f_{X_i}(x_i)$ is the marginal pmf or pdf of $X_i$, $i=1,\cdots,n$.
 
 
 ### Proof of Theorem 5.3-1, page 191
 
-We only consider the discrete case. (The continuous case is left as an $exercise) E[u1(X_1) \cdots un(X_n)]=X (x_1, x_2, \cdot\cdot\cdot, xn)\inS u1(x_1)u2(x_2) \cdots$ , un(xn)f (x1, x2, $\cdots$ , $xn)=X x_1\inSX1 X x_2\inSX2 \cdots X xn\inSXn u1(x_1)u2(x_2) \cdots un(xn)fX1 (x_1)fX2 (x_2) \cdots fXn (xn)=X x_1\inSX1 u1(x_1)fX1 (x_1) X x_2\inSX2 u2(x_2)fX2 (x_2) \cdots X xn\inSXn un(xn)fXn (xn)=E[u1(X_1)] \cdot E[u2(X_2)] \cdots \cdot \cdot E[un(X_n)]$
+We only consider the discrete case. (The continuous case is left as an exercise)
+
+$$
+\begin{aligned}
+E[u_1(X_1)\cdots u_n(X_n)]
+&=\sum_{(x_1,x_2,\cdots,x_n)\in S}u_1(x_1)u_2(x_2)\cdots u_n(x_n)f(x_1,x_2,\cdots,x_n)\\
+&=\sum_{x_1\in S_{X_1}}\sum_{x_2\in S_{X_2}}\cdots\sum_{x_n\in S_{X_n}}u_1(x_1)u_2(x_2)\cdots u_n(x_n)f_{X_1}(x_1)f_{X_2}(x_2)\cdots f_{X_n}(x_n)\\
+&=\sum_{x_1\in S_{X_1}}u_1(x_1)f_{X_1}(x_1)
+\sum_{x_2\in S_{X_2}}u_2(x_2)f_{X_2}(x_2)\cdots
+\sum_{x_n\in S_{X_n}}u_n(x_n)f_{X_n}(x_n)\\
+&=E[u_1(X_1)]\cdot E[u_2(X_2)]\cdots E[u_n(X_n)].
+\end{aligned}
+$$
 
 
 ### Theorem 5.3-2, page 192
 
-[Theorem 5.3-2, page 192] Assume that $X_1, X_2, \cdots$ , Xn are independent RVs with respective mean $\mu1, \mu^2, \cdots$ , $\mun$ and variances $\sigma^2 1, \sigma^2 2, \cdots$ , $\sigma^2 n,$ respectively. Consider Y = Pn i=1 ai Xi , where $a1, a2, \cdots$ ,an are real constants. Then E(Y ) = n X i=1 ai $\mui$ and Var(Y ) = n X i=1 a2 $i \sigma^2 i$ .
+[Theorem 5.3-2, page 192] Assume that $X_1,X_2,\cdots,X_n$ are independent RVs with respective mean $\mu_1,\mu_2,\cdots,\mu_n$ and variances $\sigma_1^2,\sigma_2^2,\cdots,\sigma_n^2$, respectively. Consider $Y=\sum_{i=1}^{n}a_iX_i$, where $a_1,a_2,\cdots,a_n$ are real constants. Then
+
+$$
+E(Y)=\sum_{i=1}^{n}a_i\mu_i\quad \text{and}\quad Var(Y)=\sum_{i=1}^{n}a_i^2\sigma_i^2.
+$$
 
 
 ### Proof of Theorem 5.3-2, page 192
 
-E(Y ) = E n X i=1 ai Xi ! = n X i=1 ai E(Xi ) = n X i=1 ai $\mui$ , by that expectation is a linear operator. $Var(Y )=E[(Y - E(Y ))^{2} ]=E \sum_{i=1}^{n}$ ai $X_i - \sum_{i=1}^{n}$ ai $\mui$ !2 = E n X i=1 ai $(X_i - \mui )$ !2 ] = E n X i=1 n X j=1 ai aj $(X_i - \mui )(X_j - \muj )=\sum_{i=1}^{n} \sum_{j=1}^{n}$ ai aj $E[(X_i - \mui )(X_j - \muj )]=\sum_{i=1}^{n}$ a2 $i \sigma^2 i$
+$$
+E(Y)=E\left(\sum_{i=1}^{n}a_iX_i\right)=\sum_{i=1}^{n}a_iE(X_i)=\sum_{i=1}^{n}a_i\mu_i,
+$$
+
+by that expectation is a linear operator.
+
+$$
+\begin{aligned}
+Var(Y)
+&=E[(Y-E(Y))^2]\\
+&=E\left[\left(\sum_{i=1}^{n}a_iX_i-\sum_{i=1}^{n}a_i\mu_i\right)^2\right]\\
+&=E\left[\left(\sum_{i=1}^{n}a_i(X_i-\mu_i)\right)^2\right]\\
+&=E\left[\sum_{i=1}^{n}\sum_{j=1}^{n}a_ia_j(X_i-\mu_i)(X_j-\mu_j)\right]\\
+&=\sum_{i=1}^{n}\sum_{j=1}^{n}a_ia_jE[(X_i-\mu_i)(X_j-\mu_j)]\\
+&=\sum_{i=1}^{n}a_i^2\sigma_i^2.
+\end{aligned}
+$$
 
 
-When i $\ne$ j, since Xi and Xj are independent $E[(X_i - \mui )(X_j - \muj )]=0$ When $i=j, E[(X_i - \mui )(X_i - \mui )]=\sigma^2 i$
+When $i\ne j$, since $X_i$ and $X_j$ are independent
+
+$$
+E[(X_i-\mu_i)(X_j-\mu_j)]=0
+$$
+
+When $i=j$,
+
+$$
+E[(X_i-\mu_i)(X_i-\mu_i)]=\sigma_i^2
+$$
 
 
 # Lecture 21
@@ -5606,66 +7161,100 @@ When i $\ne$ j, since Xi and Xj are independent $E[(X_i - \mui )(X_j - \muj )]=0
 
 Key concepts and/or techniques:
 
-1. Multivariate RV, $X_1, \cdots$ , Xn
-2. Independence of $X_1, \cdots$ , Xn
+1. Multivariate RV, $X_1,\cdots,X_n$
+2. Independence of $X_1,\cdots,X_n$
 3. Random sample of size n, i.e., i.i.d.
-4. If $X_1, \cdots$ , Xn are independent, then
-$E[u1(X_1)u2(X_2) \cdots un(X_n)]=E[u1(X_1)]E[u2(X_2)] \cdots E[un(X_n)]$
-
-5. If $X_1, \cdots$ , Xn are independent, then
-E[ n X i=1 ai Xi ] = n X i=1 ai E[Xi ] Var[ n X i=1 ai Xi ] = n X i=1 a2 i Var[Xi ]
-
-
-- Discrete type: $X_1, X_2, \cdots$ , Xn are all discrete Joint pmf $f (x_1, \cdots$ , xn) : $S\to (0, 1]$
-$1. f (x_1, \cdots$ , $xn) > 0, (x_1, \cdots$ , $xn)\in S$
-$2. P x_1, \cdot\cdot\cdot, xn\inS f (x_1, \cdots$ , xn) = 1
-
-$3. P((X_1, \cdots$ , $X_n)\in A)=$
-$P (x_1, \cdot\cdot\cdot, xn)\inA f (x_1, \cdots$ , xn)
-
-- Continuous type: $X_1, X_2, \cdots$ , Xn are all continuous Joint pdf $f (x_1, \cdots$ , xn) : $S\to (0, \infty)$
-$1. f (x_1, \cdots$ , $xn) > 0, (x_1, \cdots$ , $xn)\in S$
-$2. R S f (x_1, \cdots$ , $xn)dx1 \cdots$ dxn = 1.
-
-$3. P((X_1, \cdots$ , $X_n)\in A)=$
-$R A f (x_1, \cdots$ , $xn)dx1 \cdots$ dxn.
-
-
-[N independent RVs] The $n RVs X_1, \cdots$ , Xn are said to be (mutually) independent if $f (x_1, \cdots$ , $xn)=fX1 (x_1) \cdots \cdot \cdot fXn (xn),$ where $f (x_1, \cdots$ , xn) is the joint pmf or pdf of $X_1 \cdots$ Xn, and fXi (xi ) is the marginal pmf or pdf of Xi , $i=1, \cdots$ , n. A necessary condition for the independence of the $n RVs X_1, \cdots$ , Xn is
+4. If $X_1,\cdots,X_n$ are independent, then
 
 $$
-S=SX1\times \cdots\times SXn.
+E[u_1(X_1)u_2(X_2)\cdots u_n(X_n)]=E[u_1(X_1)]E[u_2(X_2)]\cdots E[u_n(X_n)]
 $$
 
-Remark: If $X_1, \cdots$ , Xn are independent, then any pair of them, any triple of them, $\cdots$ , any $(n - 1)$ of them are also independent.
-
-
-[Theorem 5.3-1, page 191] Assume that $X_1, X_2, \cdots$ , Xn are independent RVs and
+5. If $X_1,\cdots,X_n$ are independent, then
 
 $$
-Y=u1(X_1)u2(X_2) \cdots un(X_n)
+E\left[\sum_{i=1}^{n}a_iX_i\right]=\sum_{i=1}^{n}a_iE[X_i]
 $$
 
-If $E[ui (X_i )], i=1, \cdots$ , n exist. Then $E[Y ]=E[u1(X_1)u2(X_2) \cdots un(X_n)]=E[u1(X_1)]E[u2(X_2)] \cdots E[un(X_n)]$ Remark: This is an extension of the result that when X and Y are independent, E(XY ) = E(X)E(Y ).
+$$
+Var\left[\sum_{i=1}^{n}a_iX_i\right]=\sum_{i=1}^{n}a_i^2Var[X_i]
+$$
 
 
-[Theorem 5.3-2, page 192] Assume that $X_1, X_2, \cdots$ , Xn are independent RVs with respective mean $\mu1, \mu^2, \cdots$ , $\mun$ and variances $\sigma^2 1, \sigma^2 2, \cdots$ , $\sigma^2 n,$ respectively. Consider Y = Pn i=1 ai Xi , where $a1, a2, \cdots$ ,an are real constants. Then E(Y ) = n X i=1 ai $\mui$ and Var(Y ) = n X i=1 a2 $i \sigma^2 i$ .
+- Discrete type: $X_1,X_2,\cdots,X_n$ are all discrete
+
+Joint pmf $f(x_1,\cdots,x_n):S\to(0,1]$
+
+1. $f(x_1,\cdots,x_n)>0$, $(x_1,\cdots,x_n)\in S$
+
+2. $\sum_{x_1,\cdots,x_n\in S}f(x_1,\cdots,x_n)=1$
+
+3. $P((X_1,\cdots,X_n)\in A)=\sum_{(x_1,\cdots,x_n)\in A}f(x_1,\cdots,x_n)$
+
+- Continuous type: $X_1,X_2,\cdots,X_n$ are all continuous
+
+Joint pdf $f(x_1,\cdots,x_n):S\to(0,\infty)$
+
+1. $f(x_1,\cdots,x_n)>0$, $(x_1,\cdots,x_n)\in S$
+
+2. $\int_S f(x_1,\cdots,x_n)dx_1\cdots dx_n=1$
+
+3. $P((X_1,\cdots,X_n)\in A)=\int_A f(x_1,\cdots,x_n)dx_1\cdots dx_n$
+
+
+[N independent RVs]
+
+The n RVs $X_1,\cdots,X_n$ are said to be (mutually) independent if
+
+$$
+f(x_1,\cdots,x_n)=f_{X_1}(x_1)\cdots f_{X_n}(x_n),
+$$
+
+where $f(x_1,\cdots,x_n)$ is the joint pmf or pdf of $X_1,\cdots,X_n$, and $f_{X_i}(x_i)$ is the marginal pmf or pdf of $X_i$, $i=1,\cdots,n$. A necessary condition for the independence of the n RVs $X_1,\cdots,X_n$ is
+
+$$
+S=S_{X_1}\times\cdots\times S_{X_n}.
+$$
+
+Remark: If $X_1,\cdots,X_n$ are independent, then any pair of them, any triple of them, $\cdots$, any $(n-1)$ of them are also independent.
+
+
+[Theorem 5.3-1, page 191] Assume that $X_1,X_2,\cdots,X_n$ are independent RVs and
+
+$$
+Y=u_1(X_1)u_2(X_2)\cdots u_n(X_n)
+$$
+
+If $E[u_i(X_i)]$, $i=1,\cdots,n$ exist. Then
+
+$$
+E[Y]=E[u_1(X_1)u_2(X_2)\cdots u_n(X_n)]
+=E[u_1(X_1)]E[u_2(X_2)]\cdots E[u_n(X_n)]
+$$
+
+Remark: This is an extension of the result that when X and Y are independent, $E(XY)=E(X)E(Y)$.
+
+
+[Theorem 5.3-2, page 192] Assume that $X_1,X_2,\cdots,X_n$ are independent RVs with respective mean $\mu_1,\mu_2,\cdots,\mu_n$ and variances $\sigma_1^2,\sigma_2^2,\cdots,\sigma_n^2$, respectively. Consider $Y=\sum_{i=1}^{n}a_iX_i$, where $a_1,a_2,\cdots,a_n$ are real constants. Then
+
+$$
+E(Y)=\sum_{i=1}^{n}a_i\mu_i\quad \text{and}\quad Var(Y)=\sum_{i=1}^{n}a_i^2\sigma_i^2.
+$$
 
 
 ### Example 2, page 193
 
-When $X_1, X_2, \cdots$ , Xn are independent and identically distributed RV with mean $\mu$ and variance $\sigma^2$. Consider
+When $X_1,X_2,\cdots,X_n$ are independent and identically distributed RV with mean $\mu$ and variance $\sigma^2$. Consider
 
 $$
-X=\sum_{i=1}^{n} 1 n
+\bar X=\sum_{i=1}^{n}\frac{1}{n}X_i.
 $$
 
-Xi .
+- $\bar X$ is a function of $X_1,X_2,\cdots,X_n$ and thus a RV.
+- $\bar X$ has the following mean and variance:
 
-- X is a function of $X_1, X_2, \cdots$ , Xn and thus a RV.
-- X has the following mean and variance:
 $$
-E(X)=\sum_{i=1}^{n} 1 n \mu=\mu, Var(X)=\sum_{i=1}^{n} 1 n)^{2} \sigma^2=\sigma^2 n
+E(\bar X)=\sum_{i=1}^{n}\frac{1}{n}\mu=\mu,\quad Var(\bar X)=\sum_{i=1}^{n}\left(\frac{1}{n}\right)^2\sigma^2=\frac{\sigma^2}{n}
 $$
 
 
@@ -5673,52 +7262,74 @@ $$
 
 **Definition:**
 
-Any function of the random sample $X_1, X_2, \cdots$ , Xn that do not have any unknown parameters is called a statistic.
+Any function of the random sample $X_1,X_2,\cdots,X_n$ that do not have any unknown parameters is called a statistic.
 
 **Definition:**
 
-Let $X_1, X_2, \cdots$ , Xn be independent and identically distributed with mean $\mu$. Then the sample mean is defined as
+Let $X_1,X_2,\cdots,X_n$ be independent and identically distributed with mean $\mu$. Then the sample mean is defined as
 
 $$
-X=1 n \sum_{i=1}^{n}
+\bar X=\frac{1}{n}\sum_{i=1}^{n}X_i,
 $$
 
-Xi , and a statistic and also an estimator of mean $\mu$. In what follows, we will study the properties of the sample mean X.
+and a statistic and also an estimator of mean $\mu$.
+
+In what follows, we will study the properties of the sample mean $\bar X$.
 
 
 ### Example: Understanding the Sample Mean
 
-$$
-Consider the uniform distribution over \{1, 2, 3, 4, 5, 6\}:
-$$
+Consider the uniform distribution over $\{1,2,3,4,5,6\}$:
 
-1. In theory, $\mu=E(X)=1+2+3+4+5+6$
-6 = 3.5
-
-2. In practice, the sample mean X can be used to estimate the
-mean $\mu=E(X)$ by performing the random experiment of drawing random sample of size n for very large n Table: Values of Random Samples and $Sample Mean for n=200 N X_1 X_2 \cdots X_199 X_200 X 1/3 5 \cdots 2/6 3.45 2 1 4 \cdots 5/3 3.52$ . . . . . . . . . ... . . . . . . . . . $99 6 2 \cdots 4 1/3.48 100 4 3 \cdots 6 2 3.51$
-
+1. In theory,
 
 $$
-Consider the uniform distribution over \{1, 2, 3, 4, 5, 6\}:
+\mu=E(X)=\frac{1+2+3+4+5+6}{6}=3.5
 $$
 
-1. In theory, $\mu=E(X)=1+2+3+4+5+6$
-6 = 3.5
+2. In practice, the sample mean $\bar X$ can be used to estimate the mean $\mu=E(X)$ by performing the random experiment of drawing random sample of size n for very large n
 
-2. In practice, the sample mean X can be used to estimate the
-mean $\mu=E(X)$ by performing the random experiment of drawing random sample of size n for very large n Table: Values of Random Samples and $Sample Mean for n=2000 N X_1 X_2 \cdots X_1999 X_2000 X 1/3 5 \cdots 2 4 3.512 2 1/6 \cdots 3 5/3.498$ . . . . . . . . . ... . . . . . . . . . $99 4 2 \cdots 6 1/3.505 100 5/3 \cdots 4 2 3.501$
+Table: Values of Random Samples and Sample Mean for $n=200$
 
+| N | $X_1$ | $X_2$ | $\cdots$ | $X_{199}$ | $X_{200}$ | $\bar X$ |
+|---|---:|---:|---|---:|---:|---:|
+| 1 | 3 | 5 | $\cdots$ | 2 | 6 | 3.45 |
+| 2 | 1 | 4 | $\cdots$ | 5 | 3 | 3.52 |
+| $\cdots$ | $\cdots$ | $\cdots$ | $\cdots$ | $\cdots$ | $\cdots$ | $\cdots$ |
+| 99 | 6 | 2 | $\cdots$ | 4 | 1 | 3.48 |
+| 100 | 4 | 3 | $\cdots$ | 6 | 2 | 3.51 |
+
+
+Consider the uniform distribution over $\{1,2,3,4,5,6\}$:
+
+1. In theory,
 
 $$
-Consider the uniform distribution over \{1, 2, 3, 4, 5, 6\}:
+\mu=E(X)=\frac{1+2+3+4+5+6}{6}=3.5
 $$
 
-1. In theory, $\mu=E(X)=1+2+3+4+5+6$
-6 = 3.5
+2. In practice, the sample mean $\bar X$ can be used to estimate the mean $\mu=E(X)$ by performing the random experiment of drawing random sample of size n for very large n
 
-2. In practice, the sample mean X can be used to estimate the
-mean $\mu=E(X)$ by performing the random experiment of drawing random sample of size n for very large n
+Table: Values of Random Samples and Sample Mean for $n=2000$
+
+| N | $X_1$ | $X_2$ | $\cdots$ | $X_{1999}$ | $X_{2000}$ | $\bar X$ |
+|---|---:|---:|---|---:|---:|---:|
+| 1 | 3 | 5 | $\cdots$ | 2 | 4 | 3.512 |
+| 2 | 1 | 6 | $\cdots$ | 3 | 5 | 3.498 |
+| $\cdots$ | $\cdots$ | $\cdots$ | $\cdots$ | $\cdots$ | $\cdots$ | $\cdots$ |
+| 99 | 4 | 2 | $\cdots$ | 6 | 1 | 3.505 |
+| 100 | 5 | 3 | $\cdots$ | 4 | 2 | 3.501 |
+
+
+Consider the uniform distribution over $\{1,2,3,4,5,6\}$:
+
+1. In theory,
+
+$$
+\mu=E(X)=\frac{1+2+3+4+5+6}{6}=3.5
+$$
+
+2. In practice, the sample mean $\bar X$ can be used to estimate the mean $\mu=E(X)$ by performing the random experiment of drawing random sample of size n for very large n
 
 
 ## Section 5.4 Moment generating function technique
@@ -5726,82 +7337,125 @@ mean $\mu=E(X)$ by performing the random experiment of drawing random sample of 
 
 ### Motivation and Goal
 
-Motivation Mgf, if exists, uniquely determines the distribution of the RV. Therefore, the distribution of a RV can be equivalently found via its mgf. Goal To derive the distribution of functions of multivariate $RVs X_1, \cdots$ , Xn with mgf technique, where the function takes the form of
+Motivation
+
+Mgf, if exists, uniquely determines the distribution of the RV. Therefore, the distribution of a RV can be equivalently found via its mgf.
+
+Goal
+
+To derive the distribution of functions of multivariate RVs $X_1,\cdots,X_n$ with mgf technique, where the function takes the form of
 
 $$
-Y=\sum_{i=1}^{n} ai X_i
+Y=\sum_{i=1}^{n}a_iX_i
 $$
 
 
 ### Example 1, page 195
 
-Example Let X1 and X2 be independent RVs with uniform distribution
+Example
+
+Let $X_1$ and $X_2$ be independent RVs with uniform distribution on $\{1,2,3,4\}$. Let $Y=X_1+X_2$. What is the distribution of Y, i.e., pmf of Y?
+
+
+Example
+
+Let $X_1$ and $X_2$ be independent RVs with uniform distribution on $\{1,2,3,4\}$. Let $Y=X_1+X_2$. What is the distribution of Y, i.e., pmf of Y?
 
 $$
-on \{1, 2, 3, 4\}. Let Y=X_1+X_2. What is the distribution of Y, i.e., pmf of Y ?
+M_Y(t)=E(e^{tY})=E[e^{t(X_1+X_2)}]=E[e^{tX_1}e^{tX_2}]
+=E(e^{tX_1})\cdot E(e^{tX_2})=M_{X_1}(t)\cdot M_{X_2}(t)
+$$
+
+$$
+f(x)=\frac{1}{4},\quad x=1,2,3,4
+$$
+
+$$
+\Rightarrow M_X(t)=E(e^{tX})=\sum_{x=1}^{4}f(x)e^{tx}=\frac{1}{4}\sum_{x=1}^{4}e^{tx}
 $$
 
 
-Example Let X1 and X2 be independent RVs with uniform distribution
+$$
+\begin{aligned}
+M_Y(t)&=M_{X_1}(t)\cdot M_{X_2}(t)\\
+&=\left(\frac{1}{4}\sum_{x_1=1}^{4}e^{tx_1}\right)
+\left(\frac{1}{4}\sum_{x_2=1}^{4}e^{tx_2}\right)\\
+&=\frac{1}{16}e^{2t}+\frac{2}{16}e^{3t}+\frac{3}{16}e^{4t}+\frac{4}{16}e^{5t}
++\frac{3}{16}e^{6t}+\frac{2}{16}e^{7t}+\frac{1}{16}e^{8t}\\
+&=\sum_{y\in S_Y}e^{ty}g(y)
+\end{aligned}
+$$
+
+Then the pmf of Y can be derived as follows
 
 $$
-on \{1, 2, 3, 4\}. Let Y=X_1+X_2. What is the distribution of Y, i.e., pmf of Y ? MY (t)=E(etY)=E[et(X_1+X_2) ]=E[etX1 etX2=E(etX1) \cdot E(etX2=MX1 (t) \cdot MX2 (t) f (x)=1 4, x=1, 2, 3, 4\Rightarrow MX (t)=E(etX)=\sum_{x=1}^{4} f (x)etx=1 4 \sum_{x=1}^{4} etx
+S_Y=\{2,3,\cdots,8\}
 $$
 
-
-$MY (t)=MX1 (t) \cdot MX2 (t)=1 4 4 X x_1=1$ etx1 ! 1 4 4 X x2=1 etx2 ! = 1 16 e2t + 2 16 e3t + 3 16 e4t + 4 16 e5t + 3 16 e6t + 2 16 e7t + 1 16 e8t $=\sum_{y\in SY}$ ety g(y) Then the pmf of Y can be derived as follows
-
 $$
-SY=\{2, 3, \cdots, 8\} g(y)=P(Y=y)=the coefficient of eyt, y\in SY.
+g(y)=P(Y=y)=\text{the coefficient of }e^{yt},\quad y\in S_Y.
 $$
 
 
 ### Theorem 5.4-1, page 196
 
-[Theorem 5.4-1, page 196] If $X_1, X_2, \cdots$ , Xn are independent RVs with respective mgfs MXi
+[Theorem 5.4-1, page 196] If $X_1,X_2,\cdots,X_n$ are independent RVs with respective mgfs $M_{X_i}(t)$, where $|t|<h_i$ for $h_i>0$, $i=1,2,\cdots,n$.
 
 $$
-(t), where |t| < hi for hi > 0, i=1, 2, \cdots, n.
+M_Y(t)=\prod_{i=1}^{n}M_{X_i}(a_it)
 $$
 
-Then the mgf of Y = Pn i=1 ai Xi is MY (t) = n Y i=1 MXi (ai t), where |ai t| < hi , $i=1, \cdots$ , n.
+where $|a_it|<h_i$, $i=1,\cdots,n$.
 
 
 ### Proof of Theorem 5.4-1, page 196
 
-MY (t) = E[etY ] = E[et Pn i=1 ai Xi = E[eta1X1 eta2X2 $\cdots$ etanXn by Thm5.3-1 page $191===============E[ea1tX1 ] \cdots E[eantXn MX (t)=E[etX ]==========n Y i=1 MXi (ai t) MXi$
+$$
+\begin{aligned}
+M_Y(t)&=E[e^{tY}]=E\left[e^{t\sum_{i=1}^{n}a_iX_i}\right]\\
+&=E[e^{ta_1X_1}e^{ta_2X_2}\cdots e^{ta_nX_n}]\\
+&=E[e^{a_1tX_1}]\cdots E[e^{a_ntX_n}]\\
+&=\prod_{i=1}^{n}M_{X_i}(a_it)
+\end{aligned}
+$$
 
 $$
-(t) is defined for |t| < hi, MXi (ai t) is defined for |ai t| < hi.
+M_{X_i}(t)\text{ is defined for }|t|<h_i,\quad M_{X_i}(a_it)\text{ is defined for }|a_it|<h_i.
 $$
 
 
 ### Corollary 5.4-1, page 197
 
-[Corollary 5.4-1, page 197] If $X_1, X_2, \cdots$ , Xn is a random sample of size n from a distri-
+[Corollary 5.4-1, page 197] If $X_1,X_2,\cdots,X_n$ is a random sample of size n from a distribution with mgf $M(t)$, where $|t|<h$, then
+
+(a) The mgf of $Y=\sum_{i=1}^{n}X_i$, is
 
 $$
-bution with mgf M(t), where |t| < h, then (a) The mgf of Y=
+M_Y(t)=\prod_{i=1}^{n}M(t)=(M(t))^n,\quad |t|<h
 $$
 
-Pn i=1 Xi , is MY (t) = n Y i=1
+(b) The mgf of $\bar X=\sum_{i=1}^{n}\frac{1}{n}X_i$ is
 
 $$
-M(t)=(M(t))n, |t| < h (b) The mgf of X=
+M_{\bar X}(t)=\prod_{i=1}^{n}M\left(\frac{1}{n}t\right)=\left[M\left(\frac{t}{n}\right)\right]^n,\quad \frac{t}{n}<h
 $$
-
-Pn i=1 1 n Xi is MX (t) = n Y i=1 M 1 n t = h M ( t n )in , t n < h
 
 
 ### Example 2, page 197
 
-Let $X_1, X_2, \cdots$ , Xn denote the outcome of n Bernoulli trials each with probability of success p. Let Y = Pn i=1 Xi , then what is the distribution of Y ? Recall that the mgf of Xi , $i=1, 2, \cdots$ , n is
+Let $X_1,X_2,\cdots,X_n$ denote the outcome of n Bernoulli trials each with probability of success p. Let $Y=\sum_{i=1}^{n}X_i$, then what is the distribution of Y?
+
+Recall that the mgf of $X_i$, $i=1,2,\cdots,n$ is
 
 $$
-M(t)=1 - p+pet, -\infty < t < \infty
+M(t)=1-p+pe^t,\quad -\infty<t<\infty
 $$
 
-Then by Corollary $5.4-1, MY (t)=n Y i=1 (1 - p+$ pet $)=(1 - p+$ pet $)n=\Rightarrow Y\sim b(n, p)$
+Then by Corollary 5.4-1,
+
+$$
+M_Y(t)=\prod_{i=1}^{n}(1-p+pe^t)=(1-p+pe^t)^n\Rightarrow Y\sim b(n,p)
+$$
 
 
 ### Theorem 5.4-2, page 198
