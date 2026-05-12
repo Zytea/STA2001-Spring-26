@@ -1,7 +1,4 @@
-# The Chinese University of Hong Kong, Shenzhen STA2001 - Probability and Statistics I Notes
-
-These notes cover the content of this course in the 2025 summer term.
-Some basic knowledge has already been covered in DDA2001, so it is not repeated here.
+# STA2001 Review
 
 - Some basic concepts
 
